@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="%%DESCRIPTION%%">
+<link rel="canonical" href="%%CANONICAL%%">
+<title>%%TITLE%% · Dilation Catalogue</title>
+<style>
+%%STYLE%%
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#results">Skip to the proof index</a>
+<header><div class="wrap mast">
+  <a class="brand" href="%%CAT%%"><span aria-hidden="true">𝒱</span>Dilation Catalogue</a>
+  <nav aria-label="Research">
+    <a href="https://arxiv.org/abs/2611.10615v5">Paper ↗</a>
+    <a href="%%CAT%%accuracy/">Accuracy bounds</a>
+    <a href="%%CAT%%optimality/">Original proof</a>
+    <a href="%%REPO%%">Lean repository ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="edition"><span>%%EDITION%%</span><a href="%%REPO%%/tree/%%REV%%">Revision %%SHORT%% ↗</a></div>
+    <h1>%%TITLE%%</h1>
+    <p class="lead">%%LEAD%%</p>
+    <div class="quick-links"><a href="#results">Browse %%TOTAL%% results ↓</a><a href="#checks">Verification tests ↓</a>%%SIBLINGS%%</div>
+  </div>
+%%INTRO%%
+  <section class="checks" id="checks" aria-labelledby="checks-title">
+    <div class="titleline"><h2 id="checks-title">Verification tests</h2><a href="%%BLOB%%VERIFICATION.md">Reproduce the checks ↗</a></div>
+    <ol class="test-list">
+      <li><h3>Source correspondence</h3>
+        <p>%%MATCHED%% Each entry pairs the original page with a Lean theorem. AI compared the hypotheses, quantifiers and proof route. This part requires mathematical judgment.</p>
+        <a href="%%BLOB%%Blueprint/README.md">Proof guides</a> · <a href="%%BLOB%%CORRECTIONS.md">Differences</a></li>
+      <li><h3>Kernel and axioms</h3>
+        <p>Lean 4.34.0 checked %%WITNESSES%% named proof declarations. %%ACCOUNTING%% The audit rejects gaps and any axiom beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+        <a href="%%BLOB%%evidence/targets.md">Dependency records</a> · <a href="%%BLOB%%scripts/test_records.py">Test code</a></li>
+      <li><h3>Statement comparison</h3>
+        <p>Comparator checked %%COMPARED%% public statements against a separate set of declarations and replayed the submitted proofs with Lean’s kernel. The two sides share a pinned model.</p>
+        <a href="%%BLOB%%ComparatorChallenges/model.json">Model fingerprints</a> · %%STATEMENTS%%</li>
+      <li><h3>Independent replay</h3>
+        <p>%%REPLAY%%</p>
+        %%REPLAY_LINK%%
+      </li>
+    </ol>
+    <p class="hint">The reporting tests reject altered copies of the records, including an extra axiom, a missing theorem, an incomplete replay and a missing Comparator acceptance message.</p>
+    <div class="build-record">%%RECEIPT%%<a href="%%RUN%%">%%RUN_LABEL%% ↗</a></div>
+  </section>
+  <section id="results" aria-labelledby="index-title">
+    <div class="titleline"><h2 id="index-title">Proof index</h2><span class="count" role="status">%%TOTAL%% of %%TOTAL%% results</span></div>
+    <div class="filters" hidden>
+      %%FILTERS%%
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" aria-label="Search by number, topic or Lean name" placeholder="Search by number or topic" spellcheck="false"></label>
+    </div>
+    <p class="hint">%%HINT%% Open a result for its statement, proof and dependencies.</p>
+    <p class="empty" hidden>No results match these filters. <button type="button" id="reset">Show all results</button></p>
+%%GROUPS%%
+  </section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Reproduce the checks</strong>
+    <a href="%%BLOB%%README.md">Build instructions</a>
+    <a href="%%BLOB%%CORRECTIONS.md">Differences in derivation</a>
+    <a href="%%BLOB%%evidence/targets.md">Theorem records</a>
+    <a href="%%RUN%%">GitHub Actions ↗</a>
+  </div>
+  <a href="#top">Back to top ↑</a>
+</div></footer>
+<script>
+%%SCRIPT%%
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.Letter",
+  "solution_module": "Specifications.ProvedLetter",
+  "theorem_names": [
+    "QuantumSwitch.Specifications.exactSwitch",
+    "QuantumSwitch.Specifications.exactDilation",
+    "QuantumSwitch.Specifications.approximateSwitch",
+    "QuantumSwitch.Specifications.approximateDilation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

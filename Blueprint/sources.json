@@ -1,0 +1,295 @@
+{
+  "sources": {
+    "paper": {
+      "url": "https://arxiv.org/src/2611.10615v5",
+      "archiveSHA256": "678af72bcf8bc6b56a4fde0f330fbe7142f3ce485c1ef8180854d7fb88e7592b"
+    },
+    "note": {
+      "url": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex",
+      "gitBlob": "016e0de6b8b63d7e085ad7624793d4f372a89b21"
+    }
+  },
+  "texSha256LF": {
+    "aba.tex": "a8e9e7fb9a05ea74261afd3c407dc9b4220975cbe22bd96694233ded991f34c5",
+    "ABA_CAPTION.tex": "7b7355cfd801cfe5a262744a95d5cf604a00780203fe046a7856ec94c455d505",
+    "abstract.tex": "4d5363c56123f149dfec8d439c764d7067d4cdae4b8a1ead260b5d50186fa414",
+    "acknowledgments-related-work.tex": "052bc7814af25422d6818d2b947b800b3db3cf42287f856e074e8e6045f67dc4",
+    "applications.tex": "c503f55352874f926a1fc7170591f06c04d82e5594c2678342a981f2c5d4aa50",
+    "approx.tex": "1e7e9be262288c643fa9290a9630f52a0b43bb8e146b434f834139567d0b4154",
+    "classical-record-contraction.tex": "33c4e79b86d6da8b8be71e2b36829db01925b386ecc155721735bf1b23853fd5",
+    "discussion.tex": "ecd3ca13c1e75915b97f80ddeba79df4cc18168f6fd97a8ace3db2c8fbaeb2ad",
+    "exact.tex": "ae8aae8e4c5114577f43ced5ac9312bf98d5a5c3b915cc026e7a900090174787",
+    "front-matter.tex": "7182dc4fbe6fac5e95ec83609c9dce5da7a7f1ef23f45bbfd3e0225f95b6692a",
+    "graphical-rules.tex": "4dd296c27e5153063d957bb778592153d59d4d124f2bdf46c73d42c5f17b9f46",
+    "intro.tex": "0f235ae4d13b11cfbbdde570279e59c731e688b0fe3493782378e7e550868675",
+    "main.tex": "231de3afc96b3de4d405205d476920f3b13769b9b4259013816815ff834c7d43",
+    "review-macros.tex": "1e6b2811103751f1beff9d30e8d11e2c60a8d25568f8a295d0e46981eca47950",
+    "s4-applications.tex": "dc154d920a394a72c25e60deff369bdade76e6514da6afb582b12d0127da1900",
+    "s4-approximate-simulation.tex": "9e71e6f919853fda1d8ee48328e203a871a99e64bc0c3ac982c3577e06fd381c",
+    "s4-circuit-macros.tex": "d0cb85f023101a1f5b9c7dafe2b81ad9d33fcc8c419a75334fca2bd0203bcef2",
+    "setup.tex": "b4277a10f74a6a275f321345f746f088f7b29ba612234b34df77f289bbe9a396",
+    "supp.tex": "e921114a93e388aa735a3b95d4a4ba5d5899b1ad859175421a6db8f792032ef1",
+    "accuracy-note.tex": "119aaf50342a610b442e4e4e714f72d94ed293753c8a410fcc007d03c6b30d97"
+  },
+  "statements": {
+    "P.T2": {
+      "file": "approx.tex",
+      "line": 11,
+      "kind": "theorem",
+      "label": null,
+      "sha256": "6f629279cf5d25265ca40ec8c68016320faf5d5d24a67503772d417c81da1a3e"
+    },
+    "P.C2": {
+      "file": "approx.tex",
+      "line": 29,
+      "kind": "corollary",
+      "label": null,
+      "sha256": "9f29cab6647b98d17b8c8ab9b402e8404d820fa094da901c2ef8ad489541e175"
+    },
+    "P.T1": {
+      "file": "exact.tex",
+      "line": 4,
+      "kind": "theorem",
+      "label": null,
+      "sha256": "99f2c82fcb94450f75371a886547051331c39d65cbf7ac223d575a0e89be7843"
+    },
+    "P.C1": {
+      "file": "exact.tex",
+      "line": 17,
+      "kind": "corollary",
+      "label": null,
+      "sha256": "b6e586603a5d19e8c237a31d4740737bc53ed2aa1eb282eb3810624768f50548"
+    },
+    "P.S4.1": {
+      "file": "s4-applications.tex",
+      "line": 43,
+      "kind": "corollary",
+      "label": "cor:quad-dilation",
+      "sha256": "9fc48ef23fd57b37c673b3ee09b59a593866883638943be4b4cc39c24e24a155"
+    },
+    "P.S3.1": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 91,
+      "kind": "lemma",
+      "label": "lem:shared",
+      "sha256": "99b14ec4ee8111e03f40a4ac21d674c80db729829fec34c071970e7deb4d5a90"
+    },
+    "P.S3.2": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 164,
+      "kind": "theorem",
+      "label": "thm:upper",
+      "sha256": "40c65f52f16d31205fabae90e47b155cf1e2c5bcf3ca04f1c06613b9fdc52613"
+    },
+    "P.S3.3": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 453,
+      "kind": "corollary",
+      "label": "cor:finite",
+      "sha256": "7e761d217b9f4c9ea3611e4ace158cd701f07046b30b59b061480e7fc7aa4028"
+    },
+    "P.S3.4": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 483,
+      "kind": "theorem",
+      "label": "thm:s4d-lower",
+      "sha256": "67e2596d8870caeedd4b6664f69eed19808b4fae1f427757ca772ec58d536fb3"
+    },
+    "P.S3.5": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 576,
+      "kind": "lemma",
+      "label": "lem:quad-gram",
+      "sha256": "9fec3427545fdfabb48747e09c574fce28fc478a1a690f96e314830b89b24c53"
+    },
+    "P.S3.6": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 1002,
+      "kind": "lemma",
+      "label": "lem:quad-haar",
+      "sha256": "1fefd0e10cce915629bf7e89de4fdff7372a0682989d1bc7903bd1145f9d7181"
+    },
+    "P.S3.7": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 1390,
+      "kind": "lemma",
+      "label": "lem:quad-bell",
+      "sha256": "fac46115f952c76a11fb7b1d897a560b385e8e73002df1d2a2b3e95eb2b9d90e"
+    },
+    "P.S3.8": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 1521,
+      "kind": "lemma",
+      "label": "lem:quad-env",
+      "sha256": "8425107e276ceccd365f1446288903895438c7d03fd4f0298fa02810c862bf30"
+    },
+    "P.S3.9": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 1756,
+      "kind": "lemma",
+      "label": "lem:quad-reverse",
+      "sha256": "659c72043b50cb82a1ab744dcf9ad5fea0ab007562064f6325c00c0970dd7441"
+    },
+    "P.S3.10": {
+      "file": "s4-approximate-simulation.tex",
+      "line": 1980,
+      "kind": "corollary",
+      "label": "cor:exponential",
+      "sha256": "7e354afb5d08e4d1520e5cf87916bb33dc491203ff5ccc56be0f09cd4a8a419e"
+    },
+    "P.S2.1": {
+      "file": "supp.tex",
+      "line": 297,
+      "kind": "proposition",
+      "label": "prop:extraction",
+      "sha256": "c94a05d89124cbc53422225a985e049893b99a794c84a5526931f29ef5587694"
+    },
+    "P.S2.2": {
+      "file": "supp.tex",
+      "line": 449,
+      "kind": "corollary",
+      "label": "cor:positive-average",
+      "sha256": "c7fdf91b4039100b420bd55e9966169477dc1a4542855aca22ad0bcad92bd197"
+    },
+    "P.S2.3": {
+      "file": "supp.tex",
+      "line": 557,
+      "kind": "lemma",
+      "label": "lem:physical",
+      "sha256": "a136dc999c1835dad6a3f9e3b1d44a4aec78917d07fefbf547f534d7202b4bde"
+    },
+    "P.S2.4": {
+      "file": "supp.tex",
+      "line": 668,
+      "kind": "theorem",
+      "label": "thm:one-use",
+      "sha256": "2750d8098b7c79b9cbd8ea21cfbb93cf6dea06e875a6bb96f64e730daa13e4e1"
+    },
+    "P.S2.5": {
+      "file": "supp.tex",
+      "line": 937,
+      "kind": "proposition",
+      "label": "prop:supp_dimension_transfer",
+      "sha256": "bfc66c119b0e8b7cbee1050e614e32d096cac7adeffa1310375958c36a1fab21"
+    },
+    "P.S2.6": {
+      "file": "supp.tex",
+      "line": 1023,
+      "kind": "lemma",
+      "label": "lem:supp_omitted_binary",
+      "sha256": "e14a5ca9588f9cb690375f1846e3f581e2b62edc4989d390c70fce98e25ae28a"
+    },
+    "P.S2.7": {
+      "file": "supp.tex",
+      "line": 1040,
+      "kind": "theorem",
+      "label": "thm:supp_all_finite_binary",
+      "sha256": "9a012556b7be9930ba3b8a399abfa31cff89167ec4658371f3b6bb814adfcc7c"
+    },
+    "P.S2.8": {
+      "file": "supp.tex",
+      "line": 1056,
+      "kind": "corollary",
+      "label": "cor:supp_all_finite_r",
+      "sha256": "ebbcbce38794ecf4f049e21ce62a541ba84b5f4d8808a5b29281d334df387b22"
+    },
+    "A.S2.1": {
+      "file": "accuracy-note.tex",
+      "line": 345,
+      "kind": "lemma",
+      "label": "lem:score",
+      "sha256": "8b8d3783b3780983eeb0620adb0fdc6ad72371847dbef344b9c5a2f1168a9b74"
+    },
+    "A.S2.2": {
+      "file": "accuracy-note.tex",
+      "line": 700,
+      "kind": "theorem",
+      "label": "thm:one",
+      "sha256": "e41c5dd9e41220aa551622ae48e8d9246b82b5b9c5a480ebb729a1952319483f"
+    },
+    "A.S3.1": {
+      "file": "accuracy-note.tex",
+      "line": 849,
+      "kind": "theorem",
+      "label": "thm:blocks",
+      "sha256": "1d35f20387413fdfe80fb23ea343b27c22c3abfd080e72bf51ab806d625e8515"
+    },
+    "A.S3.2": {
+      "file": "accuracy-note.tex",
+      "line": 1015,
+      "kind": "theorem",
+      "label": "thm:allocation",
+      "sha256": "bdf9d5e408d7f4222cec0998dc715d45c1f6c7ff855bcd5728b7e4444cb2c0d5"
+    },
+    "A.S4.1": {
+      "file": "accuracy-note.tex",
+      "line": 1252,
+      "kind": "theorem",
+      "label": "thm:two",
+      "sha256": "d71af4faaf6c161c0308b1abbb7047c19ff4dc646e707b0d302078ce4ce302c7"
+    },
+    "A.S4.2": {
+      "file": "accuracy-note.tex",
+      "line": 1340,
+      "kind": "lemma",
+      "label": "lem:two-port",
+      "sha256": "58498507f384af63cef6a4d0131563397044ea0527afff62b2f7895d8adb6b97"
+    },
+    "A.S4.3": {
+      "file": "accuracy-note.tex",
+      "line": 1592,
+      "kind": "lemma",
+      "label": "lem:two-products",
+      "sha256": "8575f5ddb7e8e6697f30b90dfd4efd4b438b61ac752edafb5fb6bbd91f90e836"
+    },
+    "A.S4.4": {
+      "file": "accuracy-note.tex",
+      "line": 2006,
+      "kind": "lemma",
+      "label": "lem:two-amplitude",
+      "sha256": "573ff2d0eb68bda950d495cebf1709262d1d7d493b0c6870e35d090009bf651a"
+    },
+    "A.S5.1": {
+      "file": "accuracy-note.tex",
+      "line": 2227,
+      "kind": "lemma",
+      "label": "lem:qubit",
+      "sha256": "197a092db3a1a1f7d6560299988fa6a58627f98ac498a3e67bf957c811bb25a0"
+    },
+    "A.S5.2": {
+      "file": "accuracy-note.tex",
+      "line": 2327,
+      "kind": "theorem",
+      "label": "thm:frame",
+      "sha256": "c67cb57bfdeb3cd15e7b7c42ee8e32471de3165873c11b651f47f39d4c4bc426"
+    },
+    "A.S5.3": {
+      "file": "accuracy-note.tex",
+      "line": 3071,
+      "kind": "theorem",
+      "label": "thm:rare",
+      "sha256": "177c9092b85f16be9e9372fde1d06972ecc04270e9620ab9481d8681733613b6"
+    },
+    "A.S5.Haar": {
+      "file": "accuracy-note.tex",
+      "line": 3413,
+      "kind": "haarlemma",
+      "label": null,
+      "sha256": "f3314e18b601ca316d698bc2fe1638835883b092b6be86bf71f2d428d7098df8"
+    },
+    "A.S5.4": {
+      "file": "accuracy-note.tex",
+      "line": 3921,
+      "kind": "proposition",
+      "label": "prop:rare-limitation",
+      "sha256": "cfa7caa2a4c51ef2c37bcb656ce2721a8eff0fc04d8f002713db8063ac17e3e0"
+    },
+    "A.S6.1": {
+      "file": "accuracy-note.tex",
+      "line": 4109,
+      "kind": "corollary",
+      "label": "cor:separation",
+      "sha256": "20a96f50cc4782153b443e377c8847a812e99d5088f73f7afeabda75b81db9a9"
+    }
+  }
+}

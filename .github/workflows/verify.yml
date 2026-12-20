@@ -1,0 +1,97 @@
+name: Lean verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Paper, Accuracy and independent replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LEAN_NUM_THREADS: "2"
+      GOMAXPROCS: "2"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check source coverage, models and the result inventory
+        run: |
+          python3 scripts/modules.py --tracked
+          python3 scripts/contracts.py --tracked
+          python3 scripts/targets.py
+      - name: Install pinned Lean and Go toolchains
+        run: bash scripts/ci/toolchain.sh
+      - name: Fetch pinned dependencies and the selected Mathlib cache
+        run: |
+          mkdir -p .lake/reports
+          lean --version
+          lake --version
+          python3 scripts/bootstrap.py --fetch --cache
+          df -h .
+      - name: Build the Letter and Supplement
+        shell: bash
+        run: lake --no-cache build Paper 2>&1 | tee .lake/reports/paper.log
+      - name: Build Draft 2
+        shell: bash
+        run: lake --no-cache build Accuracy 2>&1 | tee .lake/reports/accuracy.log
+      - name: Audit every declaration and verify the source index
+        shell: bash
+        run: |
+          lake --no-cache build Verification 2>&1 | tee .lake/reports/verification.log
+          python3 scripts/targets.py --log .lake/reports/verification.log
+          python3 scripts/report.py --log .lake/reports/verification.log
+          python3 scripts/bootstrap.py
+          git diff --exit-code
+      - name: Replay the project through Lean4Lean
+        run: bash scripts/replay/run.sh
+      - name: Build pinned Lean Comparator, Lean4Export and Landrun
+        run: bash scripts/comparator/prepare.sh
+      - name: Compare the two sets of public statements and replay the exports
+        run: bash scripts/comparator/run.sh
+      - name: Reconcile the audit, replay and public comparisons
+        shell: bash
+        run: |
+          if [[ ! -e evidence/checks.json && ! -e evidence/replay.tsv ]]; then
+            python3 scripts/receipts.py --write
+          fi
+          python3 scripts/receipts.py
+          python3 scripts/receipts.py --check-sources
+          python3 scripts/test_records.py --full
+          python3 scripts/publication.py
+          python3 scripts/reader.py "$GITHUB_SHA" --release
+      - name: Record verified totals
+        shell: bash
+        run: |
+          git diff --exit-code
+          {
+            echo "Verified $GITHUB_SHA"
+            echo
+            echo '~~~'
+            grep -E 'Verified [0-9]+ modules|Transitive closure of|compiler companions' .lake/reports/verification.log
+            tail -1 .lake/replay/log.txt
+            grep -H -F "Lean default kernel accepts the solution" .lake/reports/comparator-*.log
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the build and verification records
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: verification-${{ github.sha }}
+          include-hidden-files: true
+          path: |
+            .lake/reports/*.log
+            .lake/replay/*.txt
+            .lake/reader/**/*.html
+            evidence/checks.json
+            evidence/replay.tsv
+          if-no-files-found: ignore
+          retention-days: 30

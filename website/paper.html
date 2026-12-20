@@ -1,0 +1,16 @@
+  <div class="findings">
+    <a href="#p-t1"><div><span class="caps">Theorem 1 · d ≥ 2</span><h2>Exact simulation is impossible</h2>
+      <p>No finite pair of query counts works for all channels, even when classical outcomes determine the next call.</p></div>
+      <div class="formula" aria-label="Q at zero error is infinite"><i>Q</i><sub><i>d</i></sub>(0) = ∞</div></a>
+    <a href="#p-t2"><div><span class="caps">Theorem 2 · 0 &lt; ε &lt; 1/2 fixed</span><h2>Approximation has quadratic cost</h2>
+      <p>The lower bound applies to adaptive circuits. A parallel program for A followed by one call to B gives the upper bound.</p></div>
+      <div class="formula" aria-label="Theta of d squared">Θ(<i>d</i><sup>2</sup>)</div></a>
+  </div>
+  <section class="credits" aria-label="Main implications and authorship">
+    <div><h2>Why two uses of a dilation matter</h2>
+      <p><a href="#p-s3-1">Lemma S3.1</a> exchanges the two accessible environment records so that the two orders interfere correctly. A procedure giving two uses of a common random dilation would therefore simulate the switch. <a href="#p-c1">Corollary 1</a> rules out exact access. <a href="#p-c2">Corollary 2</a> gives the fixed-error cost for the common Haar law.</p>
+      <p>The boundary is sharp. A measurement of the control achieves error 1/2 with one call to each input. <a href="%%BLOB%%Verification/Threshold.lean">Check the endpoint</a>.</p></div>
+    <div><h2>Scope and credit</h2>
+      <p><a href="https://arxiv.org/abs/2611.10615v5">Caisheng Cheng and Chenxu Li</a> worked out and verified the paper’s proofs. Their acknowledgments credit Astra for suggesting the hard family. The fixed-accuracy proof also appears in <a href="%%CAT%%optimality/">Cheng’s 12 December research note</a>.</p>
+      <p>AI produced the Lean code and correspondence review. These cover the Letter and its Supplement. They do not certify the 150 entries in the application catalogue.</p></div>
+  </section>

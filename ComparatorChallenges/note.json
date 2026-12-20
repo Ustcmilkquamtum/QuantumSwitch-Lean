@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.Note",
+  "solution_module": "Specifications.ProvedNote",
+  "theorem_names": [
+    "QuantumSwitch.Specifications.oneQuery",
+    "QuantumSwitch.Specifications.twoBlocks",
+    "QuantumSwitch.Specifications.allocation",
+    "QuantumSwitch.Specifications.twoSided",
+    "QuantumSwitch.Specifications.mixed",
+    "QuantumSwitch.Specifications.frame",
+    "QuantumSwitch.Specifications.rare",
+    "QuantumSwitch.Specifications.separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

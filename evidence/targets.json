@@ -1,0 +1,1262 @@
+{
+  "QuantumSwitch.ABA.circuit_exact_with_reference": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 116,
+    "module": "QuantumSwitch.Stinespring.ABA",
+    "modules": 7,
+    "name": "QuantumSwitch.ABA.circuit_exact_with_reference",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Allocation.allocation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5362,
+    "module": "Accuracy.Allocation.Theorem",
+    "modules": 518,
+    "name": "QuantumSwitch.Accuracy.Allocation.allocation",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Allocation.bounded": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5365,
+    "module": "Accuracy.Allocation.Theorem",
+    "modules": 519,
+    "name": "QuantumSwitch.Accuracy.Allocation.bounded",
+    "uses": [
+      "QuantumSwitch.Accuracy.Allocation.allocation",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Blocks.cost_supported": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 121,
+    "module": "Accuracy.Blocks.Support",
+    "modules": 16,
+    "name": "QuantumSwitch.Accuracy.Blocks.cost_supported",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Blocks.uniform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5378,
+    "module": "Accuracy.Blocks.Theorem",
+    "modules": 492,
+    "name": "QuantumSwitch.Accuracy.Blocks.uniform",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Erasure.Direct.dilation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1327,
+    "module": "Accuracy.Erasure.Direct.Theorem",
+    "modules": 118,
+    "name": "QuantumSwitch.Accuracy.Erasure.Direct.dilation",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.lower"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Erasure.score": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1064,
+    "module": "Accuracy.Erasure.Theorem",
+    "modules": 89,
+    "name": "QuantumSwitch.Accuracy.Erasure.score",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.lower"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Lower.Frame.frame_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5247,
+    "module": "Accuracy.Lower.Frame.Result",
+    "modules": 469,
+    "name": "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Lower.Rare.Encoded.encoded_family": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1243,
+    "module": "Accuracy.Lower.Encoded.Result",
+    "modules": 121,
+    "name": "QuantumSwitch.Accuracy.Lower.Rare.Encoded.encoded_family",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Lower.Rare.rare_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 6349,
+    "module": "Accuracy.Lower.Rare.Result",
+    "modules": 572,
+    "name": "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 654,
+    "module": "Accuracy.Lower.Sharp.Theorem",
+    "modules": 52,
+    "name": "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Lower.mixed_response_lower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 566,
+    "module": "Accuracy.Lower.QubitBound",
+    "modules": 41,
+    "name": "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.OneQuery.circuit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4994,
+    "module": "Accuracy.OneQuery",
+    "modules": 445,
+    "name": "QuantumSwitch.Accuracy.OneQuery.circuit",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.OneQuery.uniform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 6027,
+    "module": "Accuracy.OneQuery",
+    "modules": 525,
+    "name": "QuantumSwitch.Accuracy.OneQuery.uniform",
+    "uses": [
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Score.Wirtinger.obstruction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 736,
+    "module": "Accuracy.Score.Wirtinger.Theorem",
+    "modules": 69,
+    "name": "QuantumSwitch.Accuracy.Score.Wirtinger.obstruction",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Score.Wirtinger.score_parts": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 488,
+    "module": "Accuracy.Score.Wirtinger.PhysicalLaw",
+    "modules": 50,
+    "name": "QuantumSwitch.Accuracy.Score.Wirtinger.score_parts",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Score.lower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 807,
+    "module": "Accuracy.Score.Lower",
+    "modules": 68,
+    "name": "QuantumSwitch.Accuracy.Score.lower",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Separation.dilation_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 6036,
+    "module": "Accuracy.Separation.Bounds",
+    "modules": 526,
+    "name": "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+    "uses": [
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Separation.fixed_dimension": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 8652,
+    "module": "Accuracy.Separation.Ratio",
+    "modules": 762,
+    "name": "QuantumSwitch.Accuracy.Separation.fixed_dimension",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Separation.switch_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 8648,
+    "module": "Accuracy.Separation.Bounds",
+    "modules": 761,
+    "name": "QuantumSwitch.Accuracy.Separation.switch_bounds",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Separation.uniform_ratio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 10385,
+    "module": "Accuracy.Separation.Ratio",
+    "modules": 886,
+    "name": "QuantumSwitch.Accuracy.Separation.uniform_ratio",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.compressed_two": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 62,
+    "module": "Accuracy.TwoSidedCorrection.ProductBounds",
+    "modules": 11,
+    "name": "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.compressed_two",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.product_chain": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 276,
+    "module": "Accuracy.TwoSidedCorrection.ProductChains",
+    "modules": 23,
+    "name": "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.product_chain",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.two_insertions": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 237,
+    "module": "Accuracy.TwoSidedCorrection.ProductChains",
+    "modules": 20,
+    "name": "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.two_insertions",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.TwoSided.Q_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2954,
+    "module": "Accuracy.TwoSidedCorrection.Theorem",
+    "modules": 239,
+    "name": "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.TwoSided.port_amplitude": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2036,
+    "module": "Accuracy.TwoSidedCorrection.PortWitness",
+    "modules": 155,
+    "name": "QuantumSwitch.Accuracy.TwoSided.port_amplitude",
+    "uses": [
+      "QuantumSwitch.Accuracy.TwoSided.port_witness"
+    ]
+  },
+  "QuantumSwitch.Accuracy.TwoSided.port_witness": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1183,
+    "module": "Accuracy.TwoSidedCorrection.PortWitness",
+    "modules": 90,
+    "name": "QuantumSwitch.Accuracy.TwoSided.port_witness",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.TwoSided.two_sided": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2937,
+    "module": "Accuracy.TwoSidedCorrection.Theorem",
+    "modules": 238,
+    "name": "QuantumSwitch.Accuracy.TwoSided.two_sided",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Upper.port_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1569,
+    "module": "Accuracy.Upper.Ports",
+    "modules": 126,
+    "name": "QuantumSwitch.Accuracy.Upper.port_bound",
+    "uses": []
+  },
+  "QuantumSwitch.Circuit.extraction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 55,
+    "module": "QuantumSwitch.Circuits.Retention",
+    "modules": 2,
+    "name": "QuantumSwitch.Circuit.extraction",
+    "uses": []
+  },
+  "QuantumSwitch.Gaussian.log_gram_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 412,
+    "module": "QuantumSwitch.Gaussian.LogGram",
+    "modules": 55,
+    "name": "QuantumSwitch.Gaussian.log_gram_bound",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.Dual.direct_content": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1256,
+    "module": "QuantumSwitch.Haar.Dual.Content",
+    "modules": 117,
+    "name": "QuantumSwitch.Haar.Dual.direct_content",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.Dual.direct_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1259,
+    "module": "QuantumSwitch.Haar.Dual.Content",
+    "modules": 117,
+    "name": "QuantumSwitch.Haar.Dual.direct_zero",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.Dual.vector_residual_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1069,
+    "module": "QuantumSwitch.Haar.Dual.Estimate",
+    "modules": 101,
+    "name": "QuantumSwitch.Haar.Dual.vector_residual_bound",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.gram_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 397,
+    "module": "QuantumSwitch.Haar.Gram",
+    "modules": 49,
+    "name": "QuantumSwitch.Haar.gram_bound",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.projections_content": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 660,
+    "module": "QuantumSwitch.Haar.ShapeProjection",
+    "modules": 52,
+    "name": "QuantumSwitch.Haar.projections_content",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.projections_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 672,
+    "module": "QuantumSwitch.Haar.ShapeProjection",
+    "modules": 54,
+    "name": "QuantumSwitch.Haar.projections_zero",
+    "uses": []
+  },
+  "QuantumSwitch.Haar.vector_projection": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 268,
+    "module": "QuantumSwitch.Haar.VectorProjection",
+    "modules": 25,
+    "name": "QuantumSwitch.Haar.vector_projection",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Exact.costFor_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 730,
+    "module": "Paper.Exact.Dilation",
+    "modules": 51,
+    "name": "QuantumSwitch.Paper.Exact.costFor_zero",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_dilation",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Paper.Exact.dimension_transfer": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 209,
+    "module": "Paper.Exact.Dimension",
+    "modules": 15,
+    "name": "QuantumSwitch.Paper.Exact.dimension_transfer",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Exact.exact_both_queries": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 92,
+    "module": "Paper.Exact.Omitted",
+    "modules": 10,
+    "name": "QuantumSwitch.Paper.Exact.exact_both_queries",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Exact.no_exact_dilation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 724,
+    "module": "Paper.Exact.Dilation",
+    "modules": 50,
+    "name": "QuantumSwitch.Paper.Exact.no_exact_dilation",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Paper.Exact.no_exact_switch": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 552,
+    "module": "Paper.Exact.Binary",
+    "modules": 38,
+    "name": "QuantumSwitch.Paper.Exact.no_exact_switch",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Paper.Exact.no_one_each": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 361,
+    "module": "Paper.Exact.QubitExact",
+    "modules": 20,
+    "name": "QuantumSwitch.Paper.Exact.no_one_each",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary"
+    ]
+  },
+  "QuantumSwitch.Paper.Exact.no_one_use": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 348,
+    "module": "Paper.Exact.QubitExact",
+    "modules": 18,
+    "name": "QuantumSwitch.Paper.Exact.no_one_use",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary"
+    ]
+  },
+  "QuantumSwitch.Paper.Exact.no_one_use_unitary": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 345,
+    "module": "Paper.Exact.Impossible",
+    "modules": 17,
+    "name": "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Exact.no_qubit_exact": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 401,
+    "module": "Paper.Exact.QubitExact",
+    "modules": 21,
+    "name": "QuantumSwitch.Paper.Exact.no_qubit_exact",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Exact.no_single_isometry": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 658,
+    "module": "Paper.Exact.SingleProvider",
+    "modules": 46,
+    "name": "QuantumSwitch.Paper.Exact.no_single_isometry",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Paper.Exact.physical_vector": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 174,
+    "module": "Paper.Exact.OpenTensor",
+    "modules": 6,
+    "name": "QuantumSwitch.Paper.Exact.physical_vector",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Exact.selected_pair_average": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 158,
+    "module": "Paper.Exact.Average",
+    "modules": 12,
+    "name": "QuantumSwitch.Paper.Exact.selected_pair_average",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Lower.Environment.haar_bad_d": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 334,
+    "module": "Paper.Lower.Environment.Degree",
+    "modules": 58,
+    "name": "QuantumSwitch.Paper.Lower.Environment.haar_bad_d",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Lower.Environment.uniform_tails": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1129,
+    "module": "Paper.Lower.Environment.Uniform",
+    "modules": 124,
+    "name": "QuantumSwitch.Paper.Lower.Environment.uniform_tails",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Lower.Reverse.reverse": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 697,
+    "module": "Paper.Lower.Reverse.Theorem",
+    "modules": 56,
+    "name": "QuantumSwitch.Paper.Lower.Reverse.reverse",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Lower.Reverse.reverse_prepared": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 704,
+    "module": "Paper.Lower.Reverse.Theorem",
+    "modules": 57,
+    "name": "QuantumSwitch.Paper.Lower.Reverse.reverse_prepared",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse"
+    ]
+  },
+  "QuantumSwitch.Paper.Lower.Sharp.physical_interference": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3198,
+    "module": "Paper.Lower.Sharp.Asymptotic",
+    "modules": 318,
+    "name": "QuantumSwitch.Paper.Lower.Sharp.physical_interference",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.Lower.Sharp.physical_limits": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3419,
+    "module": "Paper.Lower.Sharp.Result",
+    "modules": 341,
+    "name": "QuantumSwitch.Paper.Lower.Sharp.physical_limits",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.Lower.Sharp.quadratic_cost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3431,
+    "module": "Paper.Lower.Sharp.Result",
+    "modules": 342,
+    "name": "QuantumSwitch.Paper.Lower.Sharp.quadratic_cost",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.Lower.bell_insertion": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 441,
+    "module": "Paper.Lower.Bell",
+    "modules": 34,
+    "name": "QuantumSwitch.Paper.Lower.bell_insertion",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.output_sector",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.Lower.haar_estimate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1347,
+    "module": "Paper.Lower.HaarEstimate",
+    "modules": 129,
+    "name": "QuantumSwitch.Paper.Lower.haar_estimate",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Lower.output_sector": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 299,
+    "module": "Paper.Lower.Bell",
+    "modules": 26,
+    "name": "QuantumSwitch.Paper.Lower.output_sector",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Lower.quadratic_cost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3376,
+    "module": "Paper.Lower.Quadratic",
+    "modules": 332,
+    "name": "QuantumSwitch.Paper.Lower.quadratic_cost",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.Orders.no_exact_r": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 654,
+    "module": "Paper.Exact.Many",
+    "modules": 45,
+    "name": "QuantumSwitch.Paper.Orders.no_exact_r",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Paper.Upper.finite_switch": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 958,
+    "module": "Paper.Upper.Program",
+    "modules": 75,
+    "name": "QuantumSwitch.Paper.Upper.finite_switch",
+    "uses": [
+      "QuantumSwitch.Paper.Upper.one_query"
+    ]
+  },
+  "QuantumSwitch.Paper.Upper.one_query": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 945,
+    "module": "Paper.Upper.Program",
+    "modules": 74,
+    "name": "QuantumSwitch.Paper.Upper.one_query",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Upper.parallel_switch": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 784,
+    "module": "Paper.Upper.Program",
+    "modules": 65,
+    "name": "QuantumSwitch.Paper.Upper.parallel_switch",
+    "uses": []
+  },
+  "QuantumSwitch.Paper.Upper.qubits": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 785,
+    "module": "Paper.Upper.Program",
+    "modules": 65,
+    "name": "QuantumSwitch.Paper.Upper.qubits",
+    "uses": [
+      "QuantumSwitch.Paper.Upper.parallel_switch"
+    ]
+  },
+  "QuantumSwitch.Paper.common_dilation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4557,
+    "module": "Paper.CommonDilation",
+    "modules": 415,
+    "name": "QuantumSwitch.Paper.common_dilation",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.costFor_zero",
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_dilation",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.exponential": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4125,
+    "module": "Paper.Approximate",
+    "modules": 385,
+    "name": "QuantumSwitch.Paper.exponential",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Paper.Lower.quadratic_cost",
+      "QuantumSwitch.Paper.Upper.one_query",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.qubit_theta": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4135,
+    "module": "Paper.Approximate",
+    "modules": 386,
+    "name": "QuantumSwitch.Paper.qubit_theta",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Paper.Lower.quadratic_cost",
+      "QuantumSwitch.Paper.Upper.one_query",
+      "QuantumSwitch.Paper.exponential",
+      "QuantumSwitch.Paper.theta",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.theorem_two": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4140,
+    "module": "Paper.Approximate",
+    "modules": 386,
+    "name": "QuantumSwitch.Paper.theorem_two",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Paper.Lower.quadratic_cost",
+      "QuantumSwitch.Paper.Upper.one_query",
+      "QuantumSwitch.Paper.exponential",
+      "QuantumSwitch.Paper.theta",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Paper.theta": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4134,
+    "module": "Paper.Approximate",
+    "modules": 386,
+    "name": "QuantumSwitch.Paper.theta",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Paper.Lower.quadratic_cost",
+      "QuantumSwitch.Paper.Upper.one_query",
+      "QuantumSwitch.Paper.exponential",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.allocation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5368,
+    "module": "Specifications.ProvedNote",
+    "modules": 521,
+    "name": "QuantumSwitch.Specifications.allocation",
+    "uses": [
+      "QuantumSwitch.Accuracy.Allocation.allocation",
+      "QuantumSwitch.Accuracy.Allocation.bounded",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.approximateDilation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4560,
+    "module": "Specifications.ProvedLetter",
+    "modules": 417,
+    "name": "QuantumSwitch.Specifications.approximateDilation",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.costFor_zero",
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_dilation",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Paper.common_dilation",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.approximateSwitch": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4143,
+    "module": "Specifications.ProvedLetter",
+    "modules": 388,
+    "name": "QuantumSwitch.Specifications.approximateSwitch",
+    "uses": [
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Paper.Lower.quadratic_cost",
+      "QuantumSwitch.Paper.Upper.one_query",
+      "QuantumSwitch.Paper.exponential",
+      "QuantumSwitch.Paper.theorem_two",
+      "QuantumSwitch.Paper.theta",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.exactDilation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 727,
+    "module": "Specifications.ProvedLetter",
+    "modules": 52,
+    "name": "QuantumSwitch.Specifications.exactDilation",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_dilation",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Specifications.exactSwitch": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 554,
+    "module": "Specifications.ProvedLetter",
+    "modules": 40,
+    "name": "QuantumSwitch.Specifications.exactSwitch",
+    "uses": [
+      "QuantumSwitch.Paper.Exact.dimension_transfer",
+      "QuantumSwitch.Paper.Exact.exact_both_queries",
+      "QuantumSwitch.Paper.Exact.no_exact_switch",
+      "QuantumSwitch.Paper.Exact.no_one_each",
+      "QuantumSwitch.Paper.Exact.no_one_use",
+      "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+      "QuantumSwitch.Paper.Exact.selected_pair_average"
+    ]
+  },
+  "QuantumSwitch.Specifications.frame": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5251,
+    "module": "Specifications.ProvedNote",
+    "modules": 471,
+    "name": "QuantumSwitch.Specifications.frame",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.mixed": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 658,
+    "module": "Specifications.ProvedNote",
+    "modules": 54,
+    "name": "QuantumSwitch.Specifications.mixed",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower"
+    ]
+  },
+  "QuantumSwitch.Specifications.oneQuery": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 6031,
+    "module": "Specifications.ProvedNote",
+    "modules": 527,
+    "name": "QuantumSwitch.Specifications.oneQuery",
+    "uses": [
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.rare": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 6352,
+    "module": "Specifications.ProvedNote",
+    "modules": 574,
+    "name": "QuantumSwitch.Specifications.rare",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.separation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 10400,
+    "module": "Specifications.ProvedNote",
+    "modules": 888,
+    "name": "QuantumSwitch.Specifications.separation",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.fixed_dimension",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.Separation.uniform_ratio",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Specifications.oneQuery",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.twoBlocks": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5365,
+    "module": "Specifications.ProvedNote",
+    "modules": 492,
+    "name": "QuantumSwitch.Specifications.twoBlocks",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.twoSided": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2955,
+    "module": "Specifications.ProvedNote",
+    "modules": 240,
+    "name": "QuantumSwitch.Specifications.twoSided",
+    "uses": [
+      "QuantumSwitch.Accuracy.TwoSided.two_sided"
+    ]
+  },
+  "QuantumSwitch.Young.Bell.gram_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 386,
+    "module": "QuantumSwitch.Young.Bell.Domain",
+    "modules": 29,
+    "name": "QuantumSwitch.Young.Bell.gram_bounds",
+    "uses": []
+  }
+}

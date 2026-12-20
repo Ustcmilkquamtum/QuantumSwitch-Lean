@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+*.prof.json
+.scratch/

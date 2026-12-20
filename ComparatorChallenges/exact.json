@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ComparatorChallenges.Letter",
+  "solution_module": "Specifications.ProvedLetter",
+  "theorem_names": [
+    "QuantumSwitch.Specifications.exactSwitch"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "project": "QuantumSwitch-Lean",
+  "repository": "https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "manuscripts": [
+    {
+      "id": "P",
+      "edition": "arXiv:2611.10615v5",
+      "source": "https://arxiv.org/src/2611.10615v5",
+      "build": "Paper",
+      "statements": "Specifications/Letter.lean",
+      "proofs": "Specifications/ProvedLetter.lean",
+      "comparison": "ComparatorChallenges/letter.json",
+      "results": 23
+    },
+    {
+      "id": "A",
+      "edition": "Draft 2, 2026-12-17",
+      "source": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex",
+      "build": "Accuracy",
+      "statements": "Specifications/Note.lean",
+      "proofs": "Specifications/ProvedNote.lean",
+      "comparison": "ComparatorChallenges/note.json",
+      "results": 14
+    }
+  ],
+  "inventory": "Blueprint/sources.json",
+  "correspondence": "Blueprint/targets.json",
+  "model": "ComparatorChallenges/model.json",
+  "audit": "Verification",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": "evidence/targets.json",
+  "summary": "evidence/checks.json",
+  "replay": "evidence/replay.tsv",
+  "workflow": ".github/workflows/verify.yml",
+  "instructions": "VERIFICATION.md",
+  "formalization": "AI-generated",
+  "correspondence_review": "AI-assisted, with no author sign-off implied"
+}

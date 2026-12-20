@@ -1,0 +1,936 @@
+{
+  "documents": {
+    "P": {
+      "title": "Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible",
+      "edition": "arXiv:2611.10615v5",
+      "pages": 55,
+      "pdf": "https://arxiv.org/pdf/2611.10615v5",
+      "sha256": "6b3522d4f1a059796bc5228a06c197e9a92f1ed3c9fb4c7a1f02174ec9df15ef"
+    },
+    "A": {
+      "title": "Accuracy dependence of quantum switch simulation and Stinespring dilation",
+      "edition": "Draft 2, 17 December 2026",
+      "pages": 52,
+      "pdf": "https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf",
+      "blob": "60124af0f9f67526a3bf646a7fedd54f6809cd86",
+      "sha256": "d9a5268c32deab068dc5f3970e145e9870593a7120c65df75f7d261370252a90"
+    }
+  },
+  "targets": {
+    "P.T1": {
+      "page": 3,
+      "title": "Exact simulation is impossible",
+      "claim": "For every d ≥ 2 and every finite pair M, N, no deterministic circuit gives the complete switch for all channels.",
+      "route": "The qubit obstruction survives dimension reduction. Omission of either input is ruled out separately.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_exact_switch",
+          "module": "Paper.Exact.Binary"
+        }
+      ],
+      "audits": [
+        "Binary",
+        "Named"
+      ],
+      "review": "ReviewExact",
+      "related": [
+        "P.S2.7"
+      ],
+      "specification": "exactSwitch"
+    },
+    "P.C1": {
+      "page": 4,
+      "title": "No exact common dilation",
+      "claim": "A circuit cannot supply a deterministic isometric dilation, even for one use. Two successive uses of a common random dilation are also impossible for every finite budget.",
+      "route": "The public statement covers two uses of one random draw. The separate one-use theorem runs a proposed deterministic isometry routine twice with disjoint slot names. Each route would give an exact switch.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_single_isometry",
+          "module": "Paper.Exact.SingleProvider"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_exact_dilation",
+          "module": "Paper.Exact.Dilation"
+        }
+      ],
+      "audits": [
+        "SingleProvider",
+        "Dilation",
+        "JointReference"
+      ],
+      "review": "Applications",
+      "related": [
+        "P.T1",
+        "P.S3.1"
+      ],
+      "specification": "exactDilation"
+    },
+    "P.T2": {
+      "page": 4,
+      "title": "Optimal cost at fixed accuracy",
+      "claim": "For every ε > 0 a finite construction costs O(d²/ε). For each fixed 0 < ε < 1/2 the optimum is Θ(d²).",
+      "route": "The construction has a dimension-independent constant. Fixed-accuracy constants are chosen before the dimension. A zero-query bound covers ε ≥ 1.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.theorem_two",
+          "module": "Paper.Approximate"
+        }
+      ],
+      "audits": [
+        "Approximate",
+        "Upper",
+        "Quadratic",
+        "PaperSharp",
+        "Threshold",
+        "InducedDiamond"
+      ],
+      "review": "ReviewPaperLower",
+      "related": [
+        "P.S3.2",
+        "P.S3.3",
+        "P.S3.4",
+        "P.S3.10"
+      ],
+      "specification": "approximateSwitch"
+    },
+    "P.C2": {
+      "page": 4,
+      "title": "Optimal cost of the common Haar dilation",
+      "claim": "At fixed 0 < ε < 1/2 any common law costs Ω(d²). For one shared Haar draw the optimal cost is Θ(d²).",
+      "route": "The lower bound transfers through the two-time test. A joint retrieval program gives the Haar upper bound.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.common_dilation",
+          "module": "Paper.CommonDilation"
+        }
+      ],
+      "audits": [
+        "Approximate",
+        "Dilation",
+        "JointReference"
+      ],
+      "review": "Applications",
+      "related": [
+        "P.S4.1"
+      ],
+      "specification": "approximateDilation"
+    },
+    "P.S2.1": {
+      "page": 14,
+      "title": "Extraction of named slots",
+      "claim": "Retain an arbitrary nonempty inventory, fill every deleted slot with identity and add fixed input and output channels.",
+      "route": "The construction preserves arbitrary independent fillings and their complete action. Each retained name occurs once.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Circuit.extraction",
+          "module": "QuantumSwitch.Circuits.Retention"
+        }
+      ],
+      "audits": [
+        "Binary",
+        "Named"
+      ],
+      "review": "ReviewExact",
+      "related": []
+    },
+    "P.S2.2": {
+      "page": 18,
+      "title": "Uniform mixture of retained pairs",
+      "claim": "An exact qubit circuit with positive counts gives a one-use circuit for the two diluted inputs, with weights 1/M and 1/N.",
+      "route": "Extract each pair and mix with positive weights. The mixed coefficient identifies the complete map.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.selected_pair_average",
+          "module": "Paper.Exact.Average"
+        }
+      ],
+      "audits": [
+        "Binary"
+      ],
+      "review": "ReviewExact",
+      "related": [
+        "P.S2.1"
+      ]
+    },
+    "P.S2.3": {
+      "page": 20,
+      "title": "Fixed tensor decomposition",
+      "claim": "Membership in the span of the four specified matrices for every unitary pair forces a unique fixed switch coefficient and three fixed tensors.",
+      "route": "Extend the matrix identities and recover the tensors by contractions on basis matrices. Degenerate pairs are included.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.physical_vector",
+          "module": "Paper.Exact.OpenTensor"
+        }
+      ],
+      "audits": [
+        "Binary"
+      ],
+      "review": "ReviewExact",
+      "related": []
+    },
+    "P.S2.4": {
+      "page": 23,
+      "title": "One-use obstruction for diluted inputs",
+      "claim": "No one-use circuit works for any pair of positive dilution factors up to one. Agreement on all unitaries already suffices for a contradiction.",
+      "route": "The per-branch decomposition and the two causal orders give incompatible trace constraints.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_one_use_unitary",
+          "module": "Paper.Exact.Impossible"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_one_use",
+          "module": "Paper.Exact.QubitExact"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_one_each",
+          "module": "Paper.Exact.QubitExact"
+        }
+      ],
+      "audits": [
+        "Binary"
+      ],
+      "review": "ReviewExact",
+      "related": [
+        "P.S2.3"
+      ]
+    },
+    "P.S2.5": {
+      "page": 28,
+      "title": "Dimension reduction",
+      "claim": "An exact higher-dimensional circuit yields a qubit circuit with unchanged call counts.",
+      "route": "An isometric encoding and a trace-preserving extension transfer the entire channel, including coherences.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.dimension_transfer",
+          "module": "Paper.Exact.Dimension"
+        }
+      ],
+      "audits": [
+        "Binary"
+      ],
+      "review": "ReviewExact",
+      "related": []
+    },
+    "P.S2.6": {
+      "page": 29,
+      "title": "Both inputs are necessary",
+      "claim": "An exact simulator must query each channel at least once for d ≥ 2.",
+      "route": "If a label is absent, indistinguishable fillings for that circuit give perfectly distinguishable ideal outputs.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.exact_both_queries",
+          "module": "Paper.Exact.Omitted"
+        }
+      ],
+      "audits": [
+        "Binary"
+      ],
+      "review": "ReviewExact",
+      "related": []
+    },
+    "P.S2.7": {
+      "page": 29,
+      "title": "All finite binary inventories",
+      "claim": "Exact equality of complete channels fails for every finite M, N, including zero counts.",
+      "route": "The main proof uses the physical normalized mixture. A second proof works with the unnormalized coefficient.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_exact_switch",
+          "module": "Paper.Exact.Binary"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Exact.no_qubit_exact",
+          "module": "Paper.Exact.QubitExact"
+        }
+      ],
+      "audits": [
+        "Binary"
+      ],
+      "review": "Exact",
+      "related": [
+        "P.S2.2",
+        "P.S2.4",
+        "P.S2.5",
+        "P.S2.6"
+      ]
+    },
+    "P.S2.8": {
+      "page": 29,
+      "title": "More than two channels",
+      "claim": "For r ≥ 2 arbitrary channels, no fixed finite vector of query counts gives an exact complete r-switch.",
+      "route": "Fill the other labels with identities and recover the two relevant order states. Zero entries in the inventory remain allowed.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Orders.no_exact_r",
+          "module": "Paper.Exact.Many"
+        }
+      ],
+      "audits": [
+        "Many"
+      ],
+      "review": "ReviewExact",
+      "related": [
+        "P.S2.1",
+        "P.S2.7"
+      ]
+    },
+    "P.S3.1": {
+      "page": 31,
+      "title": "The shared-isometry construction",
+      "claim": "Two uses of the same isometry with accessible environments and a single intervening call to the other channel implement the switch.",
+      "route": "A controlled permutation aligns the two copies of the environment. The factorization includes an untouched reference.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.ABA.circuit_exact_with_reference",
+          "module": "QuantumSwitch.Stinespring.ABA"
+        }
+      ],
+      "audits": [
+        "Dilation",
+        "OrdinaryABA"
+      ],
+      "review": "Upper",
+      "related": []
+    },
+    "P.S3.2": {
+      "page": 32,
+      "title": "Parallel construction with explicit count",
+      "claim": "For d = 2ⁿ and 0 < ε ≤ 1, at most 2⌈4π²d²/ε⌉ calls to A in parallel and one later call to B suffice.",
+      "route": "The prepared program and its physical retrieval circuit have a joint error bound under every intervention.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Upper.qubits",
+          "module": "Paper.Upper.Program"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Upper.parallel_switch",
+          "module": "Paper.Upper.Program"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Upper.one_query",
+          "module": "Paper.Upper.Program"
+        }
+      ],
+      "audits": [
+        "Upper"
+      ],
+      "review": "Upper",
+      "related": [
+        "P.S3.1"
+      ]
+    },
+    "P.S3.3": {
+      "page": 35,
+      "title": "Finite simulation at every tolerance",
+      "claim": "Every positive tolerance is achievable with a finite number of ordinary queries.",
+      "route": "The construction applies to every finite nonempty register. In particular it includes all qubit targets.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Upper.finite_switch",
+          "module": "Paper.Upper.Program"
+        }
+      ],
+      "audits": [
+        "Upper"
+      ],
+      "review": "Upper",
+      "related": [
+        "P.S3.2"
+      ]
+    },
+    "P.S3.4": {
+      "page": 35,
+      "title": "Quadratic lower bound",
+      "claim": "For each 0 < ε < 1/2, all sufficiently large d obey Q ≥ c(ε)d² with c(ε) > 0.",
+      "route": "For a hypothetical subquadratic sequence, control the two interference terms at fixed parameters and take the limits in order. The simultaneous-parameter proof is also retained.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Lower.Sharp.quadratic_cost",
+          "module": "Paper.Lower.Sharp.Result"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Lower.Sharp.physical_limits",
+          "module": "Paper.Lower.Sharp.Result"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Lower.Sharp.physical_interference",
+          "module": "Paper.Lower.Sharp.Asymptotic"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Lower.quadratic_cost",
+          "module": "Paper.Lower.Quadratic"
+        }
+      ],
+      "audits": [
+        "PaperSharp",
+        "Quadratic"
+      ],
+      "review": "ReviewPaperLower",
+      "related": [
+        "P.S3.5",
+        "P.S3.6",
+        "P.S3.7",
+        "P.S3.8",
+        "P.S3.9"
+      ]
+    },
+    "P.S3.5": {
+      "page": 36,
+      "title": "Expected Gram norms in both orders",
+      "claim": "Each independent Haar order has expected Gram norm excess between zero and C(r/d + 1/r).",
+      "route": "The logarithmic moment proof recovers the single-net estimate. A separate proof uses a higher even moment. Both apply for 1 ≤ r ≤ d.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Gaussian.log_gram_bound",
+          "module": "QuantumSwitch.Gaussian.LogGram"
+        },
+        {
+          "name": "QuantumSwitch.Haar.gram_bound",
+          "module": "QuantumSwitch.Haar.Gram"
+        }
+      ],
+      "audits": [
+        "LogGram",
+        "Gram",
+        "Polar"
+      ],
+      "review": "ReviewGram",
+      "related": []
+    },
+    "P.S3.6": {
+      "page": 40,
+      "title": "Haar projection error for a replacement pattern",
+      "claim": "For both orders the root-mean-square error is bounded by C times r/d + (mA + mB)/(dr) + mA mB/(dr)².",
+      "route": "The polynomial bound is instantiated on the actual circuit histories. The content correction keeps cross terms between shapes, with a constant independent of memory.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Lower.haar_estimate",
+          "module": "Paper.Lower.HaarEstimate"
+        },
+        {
+          "name": "QuantumSwitch.Haar.Dual.vector_residual_bound",
+          "module": "QuantumSwitch.Haar.Dual.Estimate"
+        }
+      ],
+      "audits": [
+        "HaarPatterns",
+        "Haar",
+        "ShapeProjection",
+        "DualHaar",
+        "DualContent"
+      ],
+      "review": "ReviewPaperLower",
+      "related": []
+    },
+    "P.S3.7": {
+      "page": 44,
+      "title": "Bell insertion and Young sectors",
+      "claim": "The insertion Gram operator reduces the occupied Young sectors and satisfies the row and column bounds. The output sectors have the stated one-sided bound.",
+      "route": "The calculation includes singular sectors, the empty diagram for one slot, the window norm and the unrestricted operator bound.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Lower.bell_insertion",
+          "module": "Paper.Lower.Bell"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Lower.output_sector",
+          "module": "Paper.Lower.Bell"
+        },
+        {
+          "name": "QuantumSwitch.Young.Bell.gram_bounds",
+          "module": "QuantumSwitch.Young.Bell.Domain"
+        }
+      ],
+      "audits": [
+        "Bell"
+      ],
+      "review": "ReviewPaperLower",
+      "related": []
+    },
+    "P.S3.8": {
+      "page": 46,
+      "title": "Uniform environment tails",
+      "claim": "Outside a set of Haar probability at most Ce⁻ᶜᵈ, the two Young tails are uniformly small for all circuits. Both decay as 2⁻ᵏ above the stated threshold.",
+      "route": "The exceptional set is fixed before the circuit. The column calculation includes the degree-d moment and the separate deterministic estimates.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Lower.Environment.uniform_tails",
+          "module": "Paper.Lower.Environment.Uniform"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Lower.Environment.haar_bad_d",
+          "module": "Paper.Lower.Environment.Degree"
+        }
+      ],
+      "audits": [
+        "Environment",
+        "LogColumn"
+      ],
+      "review": "ReviewGram",
+      "related": [
+        "P.S3.7"
+      ]
+    },
+    "P.S3.9": {
+      "page": 48,
+      "title": "Reverse chronological Bell tests",
+      "claim": "For disjoint lists of replaced slots, the reverse-ordered sum is at most C(|A| + |B|)/d².",
+      "route": "The chronological argument allows arbitrary fillings of the remaining slots, with the input reference untouched.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.Lower.Reverse.reverse",
+          "module": "Paper.Lower.Reverse.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Lower.Reverse.reverse_prepared",
+          "module": "Paper.Lower.Reverse.Theorem"
+        }
+      ],
+      "audits": [
+        "Reverse"
+      ],
+      "review": "ReviewPaperLower",
+      "related": [
+        "P.S3.7"
+      ]
+    },
+    "P.S3.10": {
+      "page": 51,
+      "title": "Dimension and qubit scaling",
+      "claim": "At fixed 0 < ε < 1/2 the optimal cost is Θ(d²), hence Θ(4ⁿ) for n qubits.",
+      "route": "Integer ceilings and floors give finite bounds on the extended-natural minimum before passing to the powers of two.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.exponential",
+          "module": "Paper.Approximate"
+        },
+        {
+          "name": "QuantumSwitch.Paper.theta",
+          "module": "Paper.Approximate"
+        },
+        {
+          "name": "QuantumSwitch.Paper.qubit_theta",
+          "module": "Paper.Approximate"
+        }
+      ],
+      "audits": [
+        "Approximate"
+      ],
+      "review": "ReviewPaperLower",
+      "related": [
+        "P.S3.2",
+        "P.S3.4"
+      ]
+    },
+    "P.S4.1": {
+      "page": 51,
+      "title": "Exact and approximate two-time access",
+      "claim": "No law gives exact finite access. At fixed high accuracy every law costs Ω(d²) and the common Haar law attains Θ(d²).",
+      "route": "The joint error is measured after averaging the two uses of one draw. The tester can process the first environment and retain arbitrary memory.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Paper.common_dilation",
+          "module": "Paper.CommonDilation"
+        },
+        {
+          "name": "QuantumSwitch.Paper.Exact.costFor_zero",
+          "module": "Paper.Exact.Dilation"
+        }
+      ],
+      "audits": [
+        "Approximate",
+        "Dilation",
+        "JointReference",
+        "Applications"
+      ],
+      "review": "Applications",
+      "related": [
+        "P.S2.7",
+        "P.S3.1",
+        "P.S3.2",
+        "P.S3.4"
+      ]
+    },
+    "A.S2.1": {
+      "page": 7,
+      "title": "Traceless erasure response",
+      "claim": "Under the three score hypotheses and initial success mass at least 1/3, n ≥ c k²/√ε for small positive ε. Both constants depend only on the error coefficient.",
+      "route": "The physical erasure records supply the polynomial hypotheses. A second calculation differentiates in K, retains the complex score and interchanges the derivative with the Haar average.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Erasure.score",
+          "module": "Accuracy.Erasure.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.lower",
+          "module": "Accuracy.Score.Lower"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Wirtinger.obstruction",
+          "module": "Accuracy.Score.Wirtinger.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Wirtinger.score_parts",
+          "module": "Accuracy.Score.Wirtinger.PhysicalLaw"
+        }
+      ],
+      "audits": [
+        "Erasure",
+        "Score",
+        "ScoreDirections",
+        "ScoreParts"
+      ],
+      "review": "Erasure",
+      "related": []
+    },
+    "A.S2.2": {
+      "page": 10,
+      "title": "One call to the other channel",
+      "claim": "The one-query switch and common Haar dilation each have optimal cost Θ(d²/√ε), uniformly for d ≥ 2 and 0 < ε ≤ 1/4.",
+      "route": "The lower bound charges only the repeated label and allows adaptive timing. The optimum counts the extra call. A direct provider proof checks the first-return argument separately.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.OneQuery.uniform",
+          "module": "Accuracy.OneQuery"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.OneQuery.circuit",
+          "module": "Accuracy.OneQuery"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Erasure.Direct.dilation",
+          "module": "Accuracy.Erasure.Direct.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Upper.port_bound",
+          "module": "Accuracy.Upper.Ports"
+        }
+      ],
+      "audits": [
+        "OneQuery",
+        "DirectDilation",
+        "PortUpper"
+      ],
+      "review": "ReviewAccuracy",
+      "related": [
+        "A.S2.1",
+        "A.S5.1",
+        "P.S3.1",
+        "P.S3.4"
+      ],
+      "specification": "oneQuery"
+    },
+    "A.S3.1": {
+      "page": 12,
+      "title": "Two consecutive query blocks",
+      "claim": "The optimal total cost is Θ(d²/√ε), whether an initial instrument selects the order or either order is prescribed.",
+      "route": "The proof follows every classical history. A decay test handles the qubit case. A circuit for each prescribed order attains the upper bound.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Blocks.uniform",
+          "module": "Accuracy.Blocks.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Blocks.cost_supported",
+          "module": "Accuracy.Blocks.Support"
+        }
+      ],
+      "audits": [
+        "Blocks",
+        "NullBranches"
+      ],
+      "review": "ReviewAccuracy",
+      "related": [
+        "A.S2.1",
+        "P.S3.4"
+      ],
+      "specification": "twoBlocks"
+    },
+    "A.S3.2": {
+      "page": 14,
+      "title": "Allocation without order restrictions",
+      "claim": "Every simulator satisfies MN√ε ≥ c d². Bounding either query count forces total cost at least of order d²/√ε.",
+      "route": "Two calculations supply the physical moment bounds. The marked prefix tests, response estimate, Gaussian integration and exchange of labels close the product inequality.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Allocation.allocation",
+          "module": "Accuracy.Allocation.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Allocation.bounded",
+          "module": "Accuracy.Allocation.Theorem"
+        }
+      ],
+      "audits": [
+        "Allocation",
+        "AllocationTests",
+        "Factorial",
+        "HaarPhase",
+        "HaarX"
+      ],
+      "review": "ReviewAccuracy",
+      "related": [
+        "P.S3.4",
+        "A.S5.1"
+      ],
+      "specification": "allocation"
+    },
+    "A.S4.1": {
+      "page": 18,
+      "title": "Fixed-order two-sided correction",
+      "claim": "A fixed schedule uses at most Cd²L queries and has error at most C/L³, giving Q = O(d²/ε¹ᐟ³).",
+      "route": "A batch of B calls precedes the A calls, followed by the remaining B calls. The same circuit handles every channel pair and reference.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.two_sided",
+          "module": "Accuracy.TwoSidedCorrection.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+          "module": "Accuracy.TwoSidedCorrection.Theorem"
+        }
+      ],
+      "audits": [
+        "TwoSided"
+      ],
+      "review": "ReviewTwoSided",
+      "related": [
+        "A.S4.2",
+        "A.S4.3",
+        "A.S4.4",
+        "P.S3.1"
+      ],
+      "specification": "twoSided"
+    },
+    "A.S4.2": {
+      "page": 19,
+      "title": "Corrected port resource",
+      "claim": "A normalized pair of port resources admits the required isometric readout with cubic error, moments through degree four and both commutations.",
+      "route": "The construction supplies a Hermitian correction with norm at most four and the required sender symmetry, with O(d²L) ports.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.port_witness",
+          "module": "Accuracy.TwoSidedCorrection.PortWitness"
+        }
+      ],
+      "audits": [
+        "TwoSidedLemmas"
+      ],
+      "review": "ReviewTwoSided",
+      "related": []
+    },
+    "A.S4.3": {
+      "page": 22,
+      "title": "Products with auxiliary contractions",
+      "claim": "The two-insertion bound has order t². Compressed products have bound 2h for two insertions and C4ʲt³ for j ≥ 3.",
+      "route": "The contraction chain allows the auxiliary dimension to change between factors. Sender and receiver registers are left untouched.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.product_chain",
+          "module": "Accuracy.TwoSidedCorrection.ProductChains"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.two_insertions",
+          "module": "Accuracy.TwoSidedCorrection.ProductChains"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.Auxiliary.ResourceMoments.compressed_two",
+          "module": "Accuracy.TwoSidedCorrection.ProductBounds"
+        }
+      ],
+      "audits": [
+        "TwoSidedLemmas"
+      ],
+      "review": "ReviewTwoSided",
+      "related": [
+        "A.S4.2"
+      ]
+    },
+    "A.S4.4": {
+      "page": 26,
+      "title": "Cubic amplitude error",
+      "claim": "For every isometry V in the parallel channel the compressed amplitude differs from V by at most Ct³.",
+      "route": "Compressed second-order terms cancel the normalization correction. The exponential remainder is controlled by insertion estimates on the actual input.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.TwoSided.port_amplitude",
+          "module": "Accuracy.TwoSidedCorrection.PortWitness"
+        }
+      ],
+      "audits": [
+        "TwoSidedLemmas"
+      ],
+      "review": "ReviewTwoSided",
+      "related": [
+        "A.S4.2",
+        "A.S4.3"
+      ]
+    },
+    "A.S5.1": {
+      "page": 28,
+      "title": "Mixed qubit response",
+      "claim": "An absolute positive constant bounds MN(M + N)ε from below for every simulator.",
+      "route": "The exact mixed coefficient obeys the 2MNε estimate. The full first-order vector calculation gives the 9mn bound, in both orders.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+          "module": "Accuracy.Lower.Sharp.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+          "module": "Accuracy.Lower.QubitBound"
+        }
+      ],
+      "audits": [
+        "SharpQubit",
+        "QubitBound"
+      ],
+      "review": "ReviewLower",
+      "related": [
+        "P.S2.6"
+      ],
+      "specification": "mixed"
+    },
+    "A.S5.2": {
+      "page": 30,
+      "title": "Output-frame lower bound",
+      "claim": "Every simulator needs at least c max(d², d⁴ᐟ³/ε¹ᐟ³) queries.",
+      "route": "The output-frame test and differentiated projection give the cubic inequality. The fixed-accuracy bound and small-dimension argument complete the uniform estimate.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+          "module": "Accuracy.Lower.Frame.Result"
+        }
+      ],
+      "audits": [
+        "Frame",
+        "FrameReduction"
+      ],
+      "review": "ReviewLower",
+      "related": [
+        "A.S5.1",
+        "P.S3.4",
+        "P.S3.7"
+      ],
+      "specification": "frame"
+    },
+    "A.S5.3": {
+      "page": 39,
+      "title": "Rare-activation lower bound",
+      "claim": "Every simulator needs at least c d²/ε¹ᐟ⁴ queries for a universal c > 0.",
+      "route": "The proof controls the two Haar frames, rare histories, forward error and reverse-ordered contractions. The frame estimate covers the complementary regime.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+          "module": "Accuracy.Lower.Rare.Result"
+        }
+      ],
+      "audits": [
+        "Rare",
+        "HaarPatterns"
+      ],
+      "review": "ReviewLower",
+      "related": [
+        "A.S5.2",
+        "A.S5.Haar",
+        "P.S3.7",
+        "P.S3.9"
+      ],
+      "specification": "rare"
+    },
+    "A.S5.Haar": {
+      "page": 43,
+      "title": "Multiplication by a conjugate entry",
+      "claim": "The orthogonal residual has squared norm at most the coefficient mass divided by D − k. Shape projections use the stated content denominator.",
+      "route": "Both projections vanish off the one-box branches. The differential and tensor calculations treat the same shape projections. The vector estimate includes degree zero. The lemma is unnumbered in Draft 2.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Haar.vector_projection",
+          "module": "QuantumSwitch.Haar.VectorProjection"
+        },
+        {
+          "name": "QuantumSwitch.Haar.projections_content",
+          "module": "QuantumSwitch.Haar.ShapeProjection"
+        },
+        {
+          "name": "QuantumSwitch.Haar.projections_zero",
+          "module": "QuantumSwitch.Haar.ShapeProjection"
+        },
+        {
+          "name": "QuantumSwitch.Haar.Dual.vector_residual_bound",
+          "module": "QuantumSwitch.Haar.Dual.Estimate"
+        },
+        {
+          "name": "QuantumSwitch.Haar.Dual.direct_content",
+          "module": "QuantumSwitch.Haar.Dual.Content"
+        },
+        {
+          "name": "QuantumSwitch.Haar.Dual.direct_zero",
+          "module": "QuantumSwitch.Haar.Dual.Content"
+        }
+      ],
+      "audits": [
+        "ShapeProjection",
+        "Haar",
+        "DualHaar",
+        "DualContent"
+      ],
+      "review": "ReviewDual",
+      "related": []
+    },
+    "A.S5.4": {
+      "page": 49,
+      "title": "Simulation of the encoded family",
+      "claim": "For known activation probability p, two banks of size ⌈2⌈αk²⌉/p⌉ and two live calls give error at most Cα(p⁴ + exp(−cαk)).",
+      "route": "The construction uses the common reset and known encoding. This upper bound is restricted to that family.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Lower.Rare.Encoded.encoded_family",
+          "module": "Accuracy.Lower.Encoded.Result"
+        }
+      ],
+      "audits": [
+        "Encoded"
+      ],
+      "review": "ReviewLower",
+      "related": []
+    },
+    "A.S6.1": {
+      "page": 51,
+      "title": "Separation and the uniform ratio",
+      "claim": "At fixed dimension the optimal switch cost is Θ(ε⁻¹ᐟ³). The supremum over d ≥ 2 of the switch-to-dilation ratio is O(ε¹ᐟ⁶).",
+      "route": "The two joint lower bounds and the constructive upper bound remain distinct. Finite optima are proved before converting to real-valued costs.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+          "module": "Accuracy.Separation.Bounds"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Separation.switch_bounds",
+          "module": "Accuracy.Separation.Bounds"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Separation.fixed_dimension",
+          "module": "Accuracy.Separation.Ratio"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Separation.uniform_ratio",
+          "module": "Accuracy.Separation.Ratio"
+        }
+      ],
+      "audits": [
+        "Separation"
+      ],
+      "review": "ReviewAccuracy",
+      "related": [
+        "A.S2.2",
+        "A.S4.1",
+        "A.S5.2",
+        "A.S5.3"
+      ],
+      "specification": "separation"
+    }
+  }
+}
