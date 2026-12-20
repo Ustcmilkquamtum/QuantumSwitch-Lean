@@ -9,8 +9,8 @@ import Accuracy.Erasure.Direct.Theorem
 import Accuracy.Lower.Encoded.KnownBudget
 import Accuracy.Lower.Past
 import Accuracy.Lower.Sharp.Theorem
-import Accuracy.Score.Polar.ByParts
-import Accuracy.Score.Wirtinger.Observed
+import Accuracy.Score.Polar.Physical
+import Accuracy.Score.Polar.Singular
 import Accuracy.Score.Wirtinger.Translation
 import Accuracy.Separation.Crossover
 import Accuracy.TwoSidedCorrection.PortWitness

@@ -55,6 +55,12 @@ I checked `lower.tex` lines 6–410 against [Score](../Accuracy/Score),
   under the Haar average for arbitrary continuously differentiable
   responses. The weighted trace estimate also controls the centered
   error before removing its scalar part.
+* A [second measure construction](ScoreDensity.md) proves the flat
+  volume formula, conditional Haar law and smooth cutoff estimate.
+  It applies the pointwise low-spectrum hypothesis before integration.
+  [ScorePhysical](../Verification/ScorePhysical.lean) checks that
+  the density argument ends at the same physical theorem and never
+  invokes the earlier query lower bound.
 * The monomial Gram matrix in `Score.HaarGram` and the reduction
   in `Score.Kernel` handle dependent columns without an independence
   premise. The variation of the success and erasure factors has

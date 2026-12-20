@@ -2,6 +2,12 @@
 
 The [source inventory](Blueprint/sources.json) fixes the two manuscripts. The [index](THEOREMS.md) and [witness records](evidence/targets.md) connect those texts to the formal development. No mathematical counterexample or required weakening of a target statement was found in this work. This conclusion includes an AI review of the translation. It is open to further mathematical review.
 
+## Replay of generated equations
+
+In the [first public build](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/runs/50570299706), Lean accepted the proofs and the separate replay stopped at `Cut.Prescribed.eq_def`. A scan of all compiled modules found a second occurrence of the same issue for `Cut.Prefix.mark.eq_def`. For each name two importing files generated the same proposition with different proof terms. Replaying only the first occurrence would have left the second term unchecked.
+
+[Cut.Cost](Accuracy/Cut/Cost.lean) now proves the query and empty-prefix equations before the consuming files are compiled. [Cut.Prune](Accuracy/Cut/Prune.lean) imports the common file. The original definitions, the model fingerprints, the twelve public propositions and the replay comparison are unchanged. [FullAudit](Verification/FullAudit.lean) also compares the declarations from each file before consulting the merged environment.
+
 ## Letter and Supplement
 
 * **P.C1.** The [public statement](Specifications/Letter.lean) treats two uses of a common random draw. The [other proof](Paper/Exact/SingleProvider.lean) treats a deterministic single-use isometric output. Two disjoint copies of a proposed deterministic routine yield a forbidden provider. See the [two readings](Blueprint/Applications.md).
@@ -11,7 +17,7 @@ The [source inventory](Blueprint/sources.json) fixes the two manuscripts. The [i
 
 ## Accuracy note
 
-* **A.S2.1.** The [erasure experiment](Blueprint/Erasure.md) supplies the hypotheses for the score inequality. One proof uses a Gram kernel and integration by parts in Gaussian coordinates. The [physical score proof](Blueprint/ScoreDirections.md) retains the Wirtinger derivative in the success matrix and differentiates through the Haar average. The estimates use the same erasure and query conditions.
+* **A.S2.1.** The [erasure experiment](Blueprint/Erasure.md) supplies the hypotheses for the score inequality. One proof uses a Gram kernel and integration by parts in Gaussian coordinates. The [physical score proof](Blueprint/ScoreDirections.md) retains the Wirtinger derivative in the success matrix and differentiates through the Haar average. The [smooth density proof](Blueprint/ScoreDensity.md) additionally derives the flat-volume pushforward, conditional Haar law, cutoff normalization, pointwise low-spectrum inequality and the score formula in Draft 2. [ScorePhysical](Verification/ScorePhysical.lean) compares the two complete physical propositions in Lean and traces the second proof to its integration and spectral estimates. It rejects use of the earlier lower bounds in that derivation.
 * **A.S2.2 and A.S3.2.** The [direct dilation test](Verification/DirectDilation.lean) and the deduction by reduction to a switch are both available. In the allocation proof, the [marked-call tests](Blueprint/AllocationTests.md) are derived for an actual adaptive circuit before the scalar obstruction is applied. The fixed-budget corollary allows its constant to depend on the fixed bound.
 * **A.S4.1–A.S4.4.** The [two-sided expansion](Blueprint/ReviewTwoSided.md) groups the exponential tail as $XTX^2$. The proof also controls the higher degrees left in the first three powers. It accounts for the auxiliary contractions, the case of two insertions and the longer products separately. The final circuit has a prescribed order and absolute constants.
 * **A.S5.1–A.S5.4.** The [lower-bound review](Blueprint/ReviewLower.md) identifies intermediate constants and equivalent representations. The uniform lower bounds have absolute constants. The encoded-family construction allows constants depending on its fixed parameter $\alpha$ and assumes that the activation probability is known. Its extra budget comparison states the positive lower ratio separately.

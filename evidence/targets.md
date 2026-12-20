@@ -456,11 +456,11 @@ The joint error is measured after averaging the two uses of one draw. The tester
 
 ## A.S2.1 · Traceless erasure response
 
-[PDF p. 7](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=7) · [accuracy-note.tex L345](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L345) · [Proof guide](../Blueprint/Erasure.md)
+[PDF p. 7](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=7) · [accuracy-note.tex L345](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L345) · [Proof guide](../Blueprint/ScoreDensity.md)
 
 Under the three score hypotheses and initial success mass at least 1/3, n ≥ c k²/√ε for small positive ε. Both constants depend only on the error coefficient.
 
-The physical erasure records supply the polynomial hypotheses. A second calculation differentiates in K, retains the complex score and interchanges the derivative with the Haar average.
+The two proofs use the same physical tests. One uses a Gaussian Gram kernel. The other works with a smooth density on the success matrix K and proves the low-spectrum bound pointwise. Lean compares their final theorem types.
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
@@ -468,8 +468,15 @@ The physical erasure records supply the polynomial hypotheses. A second calculat
 | [`Accuracy.Score.lower`](../Accuracy/Score/Lower.lean#L83) | 68 | 807 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Score.Wirtinger.obstruction`](../Accuracy/Score/Wirtinger/Theorem.lean#L57) | 69 | 736 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Score.Wirtinger.score_parts`](../Accuracy/Score/Wirtinger/PhysicalLaw.lean#L73) | 50 | 488 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Erasure.score_by_density`](../Accuracy/Score/Polar/Physical.lean#L66) | 130 | 1,481 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Score.Polar.lower`](../Accuracy/Score/Polar/Lower.lean#L38) | 108 | 1,226 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Score.Polar.obstruction`](../Accuracy/Score/Polar/Compare.lean#L52) | 95 | 990 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Score.Polar.score_parts`](../Accuracy/Score/Polar/Theorem.lean#L28) | 52 | 479 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Score.Polar.scorelow`](../Accuracy/Score/Polar/Pointwise.lean#L127) | 68 | 674 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Score.Polar.flat_polar`](../Accuracy/Score/Polar/Haar.lean#L95) | 15 | 167 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Score.Polar.note_tail`](../Accuracy/Score/Polar/Net.lean#L84) | 18 | 122 | `Classical.choice`, `Quot.sound`, `propext` |
 
-**Audit modules**  [Erasure](../Verification/Erasure.lean) · [Score](../Verification/Score.lean) · [ScoreDirections](../Verification/ScoreDirections.lean) · [ScoreParts](../Verification/ScoreParts.lean)
+**Audit modules**  [Erasure](../Verification/Erasure.lean) · [Score](../Verification/Score.lean) · [ScoreDirections](../Verification/ScoreDirections.lean) · [ScoreParts](../Verification/ScoreParts.lean) · [ScoreDensity](../Verification/ScoreDensity.lean) · [ScorePhysical](../Verification/ScorePhysical.lean)
 
 <a id="a-s2-2"></a>
 
@@ -513,7 +520,7 @@ The proof follows every classical history. A decay test handles the qubit case. 
 | --- | ---: | ---: | --- |
 | [`Specifications.twoBlocks`](../Specifications/ProvedNote.lean#L14) | 492 | 5,365 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Blocks.uniform`](../Accuracy/Blocks/Theorem.lean#L49) | 492 | 5,378 | `Classical.choice`, `Quot.sound`, `propext` |
-| [`Accuracy.Blocks.cost_supported`](../Accuracy/Blocks/Support.lean#L50) | 16 | 121 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Blocks.cost_supported`](../Accuracy/Blocks/Support.lean#L50) | 16 | 122 | `Classical.choice`, `Quot.sound`, `propext` |
 
 **Audit modules**  [Blocks](../Verification/Blocks.lean) · [NullBranches](../Verification/NullBranches.lean)
 

@@ -43,8 +43,10 @@ import Verification.QubitBound
 import Verification.Rare
 import Verification.Reverse
 import Verification.Score
+import Verification.ScoreDensity
 import Verification.ScoreDirections
 import Verification.ScoreParts
+import Verification.ScorePhysical
 import Verification.Separation
 import Verification.ShapeProjection
 import Verification.SharpPositive

@@ -22,7 +22,8 @@ def check_manifest():
     paths = {"inventory": "Blueprint/sources.json", "correspondence": "Blueprint/targets.json",
              "model": "ComparatorChallenges/model.json", "targets": "evidence/targets.json",
              "workflow": ".github/workflows/verify.yml", "instructions": "VERIFICATION.md",
-             "summary": "evidence/checks.json", "replay": "evidence/replay.tsv"}
+             "summary": "evidence/checks.json", "replay": "evidence/replay.tsv",
+             "named_checks": "evidence/audits.tsv"}
     for name, path in paths.items():
         if m[name] != path or not (ROOT / path).is_file():
             raise ValueError(f"missing or unexpected manifest path for {name}")

@@ -48,7 +48,7 @@
       "Quot.sound",
       "propext"
     ],
-    "declarations": 121,
+    "declarations": 122,
     "module": "Accuracy.Blocks.Support",
     "modules": 16,
     "name": "QuantumSwitch.Accuracy.Blocks.cost_supported",
@@ -96,6 +96,24 @@
     "name": "QuantumSwitch.Accuracy.Erasure.score",
     "uses": [
       "QuantumSwitch.Accuracy.Score.lower"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Erasure.score_by_density": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1481,
+    "module": "Accuracy.Score.Polar.Physical",
+    "modules": 130,
+    "name": "QuantumSwitch.Accuracy.Erasure.score_by_density",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.Polar.lower",
+      "QuantumSwitch.Accuracy.Score.Polar.note_tail",
+      "QuantumSwitch.Accuracy.Score.Polar.obstruction",
+      "QuantumSwitch.Accuracy.Score.Polar.score_parts",
+      "QuantumSwitch.Accuracy.Score.Polar.scorelow"
     ]
   },
   "QuantumSwitch.Accuracy.Lower.Frame.frame_bound": {
@@ -198,6 +216,89 @@
       "QuantumSwitch.Paper.Lower.Reverse.reverse",
       "QuantumSwitch.Young.Bell.gram_bounds"
     ]
+  },
+  "QuantumSwitch.Accuracy.Score.Polar.flat_polar": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 167,
+    "module": "Accuracy.Score.Polar.Haar",
+    "modules": 15,
+    "name": "QuantumSwitch.Accuracy.Score.Polar.flat_polar",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Score.Polar.lower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1226,
+    "module": "Accuracy.Score.Polar.Lower",
+    "modules": 108,
+    "name": "QuantumSwitch.Accuracy.Score.Polar.lower",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.Polar.note_tail",
+      "QuantumSwitch.Accuracy.Score.Polar.obstruction",
+      "QuantumSwitch.Accuracy.Score.Polar.score_parts",
+      "QuantumSwitch.Accuracy.Score.Polar.scorelow"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Score.Polar.note_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 122,
+    "module": "Accuracy.Score.Polar.Net",
+    "modules": 18,
+    "name": "QuantumSwitch.Accuracy.Score.Polar.note_tail",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Score.Polar.obstruction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 990,
+    "module": "Accuracy.Score.Polar.Compare",
+    "modules": 95,
+    "name": "QuantumSwitch.Accuracy.Score.Polar.obstruction",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.Polar.note_tail",
+      "QuantumSwitch.Accuracy.Score.Polar.score_parts",
+      "QuantumSwitch.Accuracy.Score.Polar.scorelow"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Score.Polar.score_parts": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 479,
+    "module": "Accuracy.Score.Polar.Theorem",
+    "modules": 52,
+    "name": "QuantumSwitch.Accuracy.Score.Polar.score_parts",
+    "uses": [
+      "QuantumSwitch.Accuracy.Score.Polar.note_tail"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Score.Polar.scorelow": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 674,
+    "module": "Accuracy.Score.Polar.Pointwise",
+    "modules": 68,
+    "name": "QuantumSwitch.Accuracy.Score.Polar.scorelow",
+    "uses": []
   },
   "QuantumSwitch.Accuracy.Score.Wirtinger.obstruction": {
     "axioms": [

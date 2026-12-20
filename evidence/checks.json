@@ -1,0 +1,131 @@
+{
+  "sources": {
+    "files": 1501,
+    "sha256LF": "459b51d96a2dace81358e06a3dffc5af03b39cbb432b236a15d698084023d079"
+  },
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "results": {
+    "Paper": {
+      "entries": 23,
+      "witnesses": 43,
+      "importedProjectModules": 509
+    },
+    "Accuracy": {
+      "entries": 14,
+      "witnesses": 49,
+      "importedProjectModules": 1230
+    }
+  },
+  "witnesses": 91,
+  "modules": 1427,
+  "namedChecks": {
+    "checks": 1483,
+    "distinctTheorems": 1379,
+    "byFile": {
+      "Allocation": 61,
+      "AllocationTests": 56,
+      "Applications": 69,
+      "Approximate": 9,
+      "Bell": 14,
+      "Binary": 15,
+      "Blocks": 34,
+      "Dilation": 17,
+      "DirectDilation": 40,
+      "DualContent": 55,
+      "DualHaar": 79,
+      "Encoded": 11,
+      "Environment": 31,
+      "Erasure": 25,
+      "Factorial": 28,
+      "Frame": 4,
+      "FrameReduction": 13,
+      "Gram": 30,
+      "Haar": 24,
+      "HaarPatterns": 20,
+      "HaarPhase": 23,
+      "HaarX": 30,
+      "InducedDiamond": 16,
+      "JointReference": 17,
+      "LogColumn": 18,
+      "LogGram": 22,
+      "Many": 6,
+      "Multiplicity": 26,
+      "Named": 56,
+      "NullBranches": 16,
+      "OneQuery": 26,
+      "OrdinaryABA": 7,
+      "PaperSharp": 41,
+      "Polar": 29,
+      "PortUpper": 16,
+      "Quadratic": 30,
+      "QubitBound": 13,
+      "Rare": 7,
+      "Reverse": 8,
+      "Score": 18,
+      "ScoreDensity": 73,
+      "ScoreDirections": 42,
+      "ScoreParts": 41,
+      "ScorePhysical": 3,
+      "Separation": 11,
+      "ShapeProjection": 13,
+      "SharpPositive": 7,
+      "SharpQubit": 42,
+      "SingleProvider": 4,
+      "Specifications": 12,
+      "TargetMap": 91,
+      "Threshold": 13,
+      "TwoSided": 17,
+      "TwoSidedLemmas": 13,
+      "Upper": 17,
+      "Young": 24
+    }
+  },
+  "logicalConstants": 20223,
+  "theoremDeclarations": 15529,
+  "compilerCompanions": 54,
+  "transitiveDeclarations": 91598,
+  "identicalRepeats": 148,
+  "projectRepeats": 147,
+  "libraryMatches": {
+    "QIT.ReferenceIsometry.mk.congr_simp": [
+      [
+        "Accuracy.TwoSidedCorrection.ArmPair",
+        "QIT.Channels.Diamond"
+      ],
+      [
+        "Accuracy.TwoSidedCorrection.ArmPair",
+        "QIT.States.Purification.Uhlmann"
+      ]
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean4lean": {
+    "modules": 1427,
+    "logicalConstants": 20075,
+    "declarations": 19818,
+    "identicalRepeats": 148,
+    "compilerCompanions": 54
+  },
+  "comparator": {
+    "letter": [
+      "QuantumSwitch.Specifications.exactSwitch",
+      "QuantumSwitch.Specifications.exactDilation",
+      "QuantumSwitch.Specifications.approximateSwitch",
+      "QuantumSwitch.Specifications.approximateDilation"
+    ],
+    "note": [
+      "QuantumSwitch.Specifications.oneQuery",
+      "QuantumSwitch.Specifications.twoBlocks",
+      "QuantumSwitch.Specifications.allocation",
+      "QuantumSwitch.Specifications.twoSided",
+      "QuantumSwitch.Specifications.mixed",
+      "QuantumSwitch.Specifications.frame",
+      "QuantumSwitch.Specifications.rare",
+      "QuantumSwitch.Specifications.separation"
+    ]
+  }
+}

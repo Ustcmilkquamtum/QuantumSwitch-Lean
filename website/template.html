@@ -37,7 +37,7 @@
         <a href="%%BLOB%%Blueprint/README.md">Proof guides</a> · <a href="%%BLOB%%CORRECTIONS.md">Differences</a></li>
       <li><h3>Kernel and axioms</h3>
         <p>Lean 4.34.0 checked %%WITNESSES%% named proof declarations. %%ACCOUNTING%% The audit rejects gaps and any axiom beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
-        <a href="%%BLOB%%evidence/targets.md">Dependency records</a> · <a href="%%BLOB%%scripts/test_records.py">Test code</a></li>
+        <a href="%%BLOB%%evidence/targets.md">Dependency records</a> · <a href="%%BLOB%%Verification/FullAudit.lean">Kernel audit</a></li>
       <li><h3>Statement comparison</h3>
         <p>Comparator checked %%COMPARED%% public statements against a separate set of declarations and replayed the submitted proofs with Lean’s kernel. The two sides share a pinned model.</p>
         <a href="%%BLOB%%ComparatorChallenges/model.json">Model fingerprints</a> · %%STATEMENTS%%</li>
@@ -46,7 +46,10 @@
         %%REPLAY_LINK%%
       </li>
     </ol>
-    <p class="hint">The reporting tests reject altered copies of the records, including an extra axiom, a missing theorem, an incomplete replay and a missing Comparator acceptance message.</p>
+    <div class="examples">
+%%EXAMPLES%%
+    </div>
+    <p class="hint">%%NAMED_CHECKS%% The 18 <a href="%%BLOB%%scripts/test_records.py">reporting tests</a> reject altered copies of the records, including an extra axiom, a missing theorem, an incomplete replay and a missing Comparator acceptance message.</p>
     <div class="build-record">%%RECEIPT%%<a href="%%RUN%%">%%RUN_LABEL%% ↗</a></div>
   </section>
   <section id="results" aria-labelledby="index-title">

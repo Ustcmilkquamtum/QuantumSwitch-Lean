@@ -28,6 +28,10 @@ jobs:
           python3 scripts/modules.py --tracked
           python3 scripts/contracts.py --tracked
           python3 scripts/targets.py
+          python3 scripts/report.py
+          python3 scripts/receipts.py --check-sources
+          python3 scripts/publication.py
+          python3 scripts/test_reader.py
       - name: Install pinned Lean and Go toolchains
         run: bash scripts/ci/toolchain.sh
       - name: Fetch pinned dependencies and the selected Mathlib cache
@@ -60,12 +64,9 @@ jobs:
       - name: Reconcile the audit, replay and public comparisons
         shell: bash
         run: |
-          if [[ ! -e evidence/checks.json && ! -e evidence/replay.tsv ]]; then
-            python3 scripts/receipts.py --write
-          fi
           python3 scripts/receipts.py
           python3 scripts/receipts.py --check-sources
-          python3 scripts/test_records.py --full
+          python3 scripts/test_records.py --full | tee .lake/reports/controls.log
           python3 scripts/publication.py
           python3 scripts/reader.py "$GITHUB_SHA" --release
       - name: Record verified totals
@@ -76,7 +77,7 @@ jobs:
             echo "Verified $GITHUB_SHA"
             echo
             echo '~~~'
-            grep -E 'Verified [0-9]+ modules|Transitive closure of|compiler companions' .lake/reports/verification.log
+            grep -E 'Verified [0-9]+ modules|Transitive closure of|compiler companions|identical repeated theorem declarations|project theorem names already present' .lake/reports/verification.log
             tail -1 .lake/replay/log.txt
             grep -H -F "Lean default kernel accepts the solution" .lake/reports/comparator-*.log
             echo '~~~'
@@ -92,6 +93,8 @@ jobs:
             .lake/replay/*.txt
             .lake/reader/**/*.html
             evidence/checks.json
+            evidence/audits.tsv
             evidence/replay.tsv
+            evidence/targets.json
           if-no-files-found: ignore
           retention-days: 30

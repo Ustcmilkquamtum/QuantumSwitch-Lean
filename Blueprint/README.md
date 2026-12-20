@@ -20,7 +20,7 @@ These guides and the first-person reviews were written by AI agents working on t
 | How does the exact obstruction work? | [Binary and multiple switches](ReviewExact.md), [single-use dilation](Applications.md) |
 | How is the approximation built? | [ABA and the port construction](Upper.md), [applications](Applications.md) |
 | Why must the cost be quadratic? | [Lower bound](ReviewPaperLower.md), [Wishart and Gram estimates](ReviewGram.md), [Haar contractions](ReviewDual.md) |
-| How does the accuracy proof connect to a physical circuit? | [Overview](Accuracy.md), [erasure tests](Erasure.md), [Wirtinger score](ScoreDirections.md), [allocation](AllocationTests.md) |
+| How does the accuracy proof connect to a physical circuit? | [Overview](Accuracy.md), [erasure tests](Erasure.md), [Wirtinger score](ScoreDirections.md), [smooth density](ScoreDensity.md), [allocation](AllocationTests.md) |
 | What gives the accuracy exponents? | [One query and unrestricted allocation](ReviewAccuracy.md), [three-block construction](ReviewTwoSided.md), [lower bounds](Lower.md), [frame, activation and encoded family](ReviewLower.md) |
 
 The [per-result records](../evidence/targets.md) distinguish related manuscript entries from dependencies the kernel actually reaches. Some routes are additional proofs of an estimate and are checked separately.

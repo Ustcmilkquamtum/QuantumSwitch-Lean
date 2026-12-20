@@ -38,3 +38,7 @@ for revision-specific checks and [GAPS.md](GAPS.md) for scope.
 | `0941fa0`, `6649d7f`, `362aefe` | Derived the mixed twirl, multiplicity, dual Pieri projection and direct Haar estimate. |
 | `9559d8b` | Pinned the independent replay tool and added kernel and replay record reconciliation. |
 | `580cafe` | Checked the direct content formula, uniqueness of formal representatives and flat integration by parts. Added the short-product witnesses of A.S4.3 and the direct Haar witnesses of A.S5.Haar. |
+| `4a71a9e` | Published the first snapshot with all 37 results, witness records and checks for altered records. |
+| `4042100` | Proved the smooth density bound in A.S2.1 through the physical experiment and compared the two theorem types. |
+| `453e7ba` | Centralized two generated equations and added strict comparison of duplicate theorem declarations to the project audit. |
+| `64a863d`, `42ced1e` | Cross-checked all 1,427 mathematical modules with Lean4Lean, compared the 12 public statements, and matched the named checks and proof dependencies. The [summary](evidence/checks.json) records the totals. |

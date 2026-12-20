@@ -557,7 +557,7 @@
       "page": 7,
       "title": "Traceless erasure response",
       "claim": "Under the three score hypotheses and initial success mass at least 1/3, n ≥ c k²/√ε for small positive ε. Both constants depend only on the error coefficient.",
-      "route": "The physical erasure records supply the polynomial hypotheses. A second calculation differentiates in K, retains the complex score and interchanges the derivative with the Haar average.",
+      "route": "The two proofs use the same physical tests. One uses a Gaussian Gram kernel. The other works with a smooth density on the success matrix K and proves the low-spectrum bound pointwise. Lean compares their final theorem types.",
       "witnesses": [
         {
           "name": "QuantumSwitch.Accuracy.Erasure.score",
@@ -574,15 +574,45 @@
         {
           "name": "QuantumSwitch.Accuracy.Score.Wirtinger.score_parts",
           "module": "Accuracy.Score.Wirtinger.PhysicalLaw"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Erasure.score_by_density",
+          "module": "Accuracy.Score.Polar.Physical"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Polar.lower",
+          "module": "Accuracy.Score.Polar.Lower"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Polar.obstruction",
+          "module": "Accuracy.Score.Polar.Compare"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Polar.score_parts",
+          "module": "Accuracy.Score.Polar.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Polar.scorelow",
+          "module": "Accuracy.Score.Polar.Pointwise"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Polar.flat_polar",
+          "module": "Accuracy.Score.Polar.Haar"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Score.Polar.note_tail",
+          "module": "Accuracy.Score.Polar.Net"
         }
       ],
       "audits": [
         "Erasure",
         "Score",
         "ScoreDirections",
-        "ScoreParts"
+        "ScoreParts",
+        "ScoreDensity",
+        "ScorePhysical"
       ],
-      "review": "Erasure",
+      "review": "ScoreDensity",
       "related": []
     },
     "A.S2.2": {

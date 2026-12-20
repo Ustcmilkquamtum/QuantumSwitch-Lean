@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import audits
 from targets import ROOT, reports
 from receipts import read, comparator
 from replay.validate import validate
@@ -56,14 +57,35 @@ def audit_controls():
         rejected(lambda: parse([dict(first, **entry), *others]), label, reason)
 
 
-def replay_controls(temp):
-    replay = ROOT / ".lake/replay"
-    validate(replay)
+def named_controls(log):
+    targets = reports(log)
+    counts, table = audits.extract(log, targets)
+    print("Matched {checks} named checks on {distinctTheorems} distinct theorems".format(**counts))
+    rows = table.splitlines(keepends=True)
+
+    def check(lines):
+        return audits.summarize("".join(lines), targets)
+
+    rejected(lambda: check([r for r in rows if not r.startswith("ScoreDensity\t")]),
+             "an omitted audit file", "incomplete set of named audit files")
+    rejected(lambda: check([rows[0], rows[1], *rows[1:]]),
+             "a duplicate named check", "repeated named check")
+    rejected(lambda: check([rows[0], rows[1].replace("\n", ",unapproved\n"), *rows[2:]]),
+             "an altered named axiom list", "unexpected axiom in named check")
+    rejected(lambda: audits.extract(audits.PHYSICAL.sub("", log), targets),
+             "a missing A.S2.1 comparison", "A.S2.1 type and dependency comparison")
+
+
+def replay_controls(temp, replay):
+    data = validate(replay)
     text = read(replay / "modules.txt")
     (temp / "modules.txt").write_text(text, encoding="utf-8")
-    data = read(replay / "log.txt").splitlines()
+    timing = "ReplayAudit:thmDecl Example: lean4lean took "
     for label, lines, reason in (
         ("an incomplete replay", data[1:], "incomplete replay log"),
+        ("an unknown replay message", ["unexpected message", *data], "incomplete replay log"),
+        ("a spurious timing diagnostic", [timing + "20", *data], "invalid replay timing"),
+        ("impossible declaration time", [timing + "999999999", *data], "impossible replay time"),
         ("a reordered replay", [data[1], data[0], *data[2:]], "missing replay of"),
         ("a changed replay count", [*data[:-1], data[-1].replace("DONE ", "DONE 9", 1)],
          "invalid totals"),
@@ -72,8 +94,7 @@ def replay_controls(temp):
         rejected(lambda: validate(temp), label, reason)
 
 
-def comparison_controls(temp):
-    reports_dir = ROOT / ".lake/reports"
+def comparison_controls(temp, reports_dir):
     for group in ("letter", "note"):
         comparator(reports_dir, group)
         file = "comparator-" + group + ".log"
@@ -86,12 +107,18 @@ def comparison_controls(temp):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--reports", type=Path)
+    parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
+    if (args.reports or args.replay) and not args.full:
+        parser.error("custom logs require --full")
     audit_controls()
     if args.full:
+        reports_dir = args.reports or ROOT / ".lake/reports"
+        named_controls(read(reports_dir / "verification.log"))
         with TemporaryDirectory() as folder:
-            replay_controls(Path(folder))
-            comparison_controls(Path(folder))
+            replay_controls(Path(folder), args.replay or ROOT / ".lake/replay")
+            comparison_controls(Path(folder), reports_dir)
 
 
 if __name__ == "__main__":

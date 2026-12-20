@@ -166,12 +166,12 @@ $$
 \int\|T(K)\|_{\rm op}\,d\nu(K)\le 4096/p.
 $$
 
-The note obtains a test law from a smooth density using the
-polar-coordinate Jacobian. The Lean proof constructs its law through
-Gaussian and Haar draws. It proves the support and integration
-properties used in the argument. It makes no claim that the two laws
-have the same density or that this pushforward has a smooth density
-with respect to flat complex matrix volume.
+The note also specifies a smooth density with respect to flat complex
+matrix volume. [ScoreDensity](ScoreDensity.md) verifies that construction
+independently, including the two real Jacobians, the Gaussian cutoff on
+Hermitian matrices, the physical gradient and both comparison estimates
+for this one smooth density. The two constructions can choose different
+test laws. Each fixes its law and score before the response is chosen.
 
 ## Final comparison
 

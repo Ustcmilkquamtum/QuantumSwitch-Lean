@@ -1,4 +1,4 @@
-import Accuracy.Cut.Order
+import Accuracy.Cut.Cost
 import QuantumSwitch.Circuits.Retention
 import QuantumSwitch.Circuits.Named.Total
 import QuantumSwitch.Channels.Wires
@@ -34,7 +34,7 @@ theorem order_query (a : S → Bool) (free : Bool) (s : S) (hs : s ∉ Ω) (H : 
       if initial a free s s then order (initial a free s) false d
       else num a Ω = 0 := by
   cases free <;> cases ha : a s <;>
-    simp [order, Consecutive, Prescribed, initial, other, ha]
+    simp [order, Consecutive, prescribed_query, initial, other, ha]
 
 theorem order_branch {ι : Type} [Fintype ι] {Z : ι → Register}
     (a : S → Bool) (free : Bool) (M : Instrument X Z)
@@ -103,7 +103,7 @@ theorem fallback [Nonempty T] [Nonempty Y] (a : S → Bool)
     let q := Circuit.query (p := homPorts S T) s (Finset.notMem_erase _ _) H d
     have hq : Prescribed a q := by
       unfold q
-      rw [Prescribed]
+      rw [prescribed_query]
       split
       · exact hd
       · rename_i e

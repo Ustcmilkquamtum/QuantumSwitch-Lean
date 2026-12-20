@@ -34,6 +34,7 @@
     "Quot.sound"
   ],
   "targets": "evidence/targets.json",
+  "named_checks": "evidence/audits.tsv",
   "summary": "evidence/checks.json",
   "replay": "evidence/replay.tsv",
   "workflow": ".github/workflows/verify.yml",

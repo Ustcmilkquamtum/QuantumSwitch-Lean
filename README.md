@@ -1,7 +1,7 @@
 # Quantum switch proofs in Lean
 
 [![Lean verification](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/actions/workflows/verify.yml)
-[Theorem index](THEOREMS.md) · [Proof guides](Blueprint/README.md) · [Verification](VERIFICATION.md) · [Dilation Catalogue](https://ustcmilkquamtum.github.io/dilation-catalogue/)
+[Paper in Lean](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/paper/) · [Accuracy note in Lean](https://ustcmilkquamtum.github.io/dilation-catalogue/lean/accuracy/) · [Theorem index](THEOREMS.md) · [Proof guides](Blueprint/README.md) · [Verification](VERIFICATION.md) · [Catalogue](https://ustcmilkquamtum.github.io/dilation-catalogue/)
 
 How many calls to two unknown quantum channels are needed to simulate their quantum switch? This Lean 4 development studies two regimes. In the first, the error is fixed and the dimension grows. In the second, the error tends to zero. Access to two successive uses of a common random Stinespring dilation connects the two problems.
 
@@ -34,7 +34,13 @@ The first two targets build the mathematical developments. The third imports bot
 
 ## What was checked
 
-The [source inventory](Blueprint/sources.json) fixes 36 numbered results and one unnumbered Haar lemma. The separate Comparator check covers 12 public statements in this inventory. It uses the [same pinned model](ComparatorChallenges/model.json) on both sides. The project-wide audit accepts only `propext`, `Classical.choice` and `Quot.sound`. The replay driver uses a second checker on the project's mathematical declarations, starting from the external libraries.
+The [source inventory](Blueprint/sources.json) fixes 36 numbered results and one unnumbered Haar lemma. The [dependency records](evidence/targets.json) cover 91 distinct proof declarations. The paper uses 43 and the note uses 49, with one shared Haar bound.
+
+The [verification summary](evidence/checks.json) covers 1,427 mathematical modules and 15,529 theorem declarations. The two checkers agree on 147 repeated declarations within the project and one theorem also present in the external libraries. The [named checks](evidence/audits.tsv) record the transitive axioms for 1,379 distinct theorems across 56 verification files. The [replay table](evidence/replay.tsv) reports each module separately.
+
+Two examples illustrate the level of detail. [P.S3.4](Verification/PaperSharp.lean) tests the order of limits in the paper’s lower bound. [A.S2.1](Verification/ScorePhysical.lean) compares the theorem types of a [Gaussian proof](Blueprint/ScoreDirections.md) and a [smooth density proof](Blueprint/ScoreDensity.md). It also checks that the second derivation reaches the required estimates without appealing to the first lower bound.
+
+The separate Comparator check covers 12 public statements in this inventory. It uses the [same pinned model](ComparatorChallenges/model.json) on both sides. The project-wide audit accepts only `propext`, `Classical.choice` and `Quot.sound`. The replay driver uses Lean4Lean as a second checker on the project’s mathematical declarations, starting from the external libraries.
 
 The kernel checks formal propositions and their proofs. Matching those propositions to the physical model and to each manuscript requires mathematical judgment. The [scope](GAPS.md), [protocol](PLAN.md) and [dependency notes](DEPENDENCIES.md) describe the boundaries of the checks.
 

@@ -99,6 +99,14 @@ footer .wrap,footer .wrap>div{flex-wrap:wrap;gap:.65rem 1.35rem;font-size:.9rem}
 .build-record{background:#efece5;color:#494449;justify-content:space-between;padding:.85rem 1rem;gap:.65rem;align-items:center;line-height:1.45}
 .build-record a{max-width:100%;min-width:0;overflow-wrap:anywhere}
 .passed{font-weight:650;color:var(--green)}
+.audit-files{margin-top:1.35rem;border-top:1px solid var(--line);padding-top:.72rem}
+.audit-files .jump,.audit-files .footnote{margin-top:.4rem}
+.audit-files .jump a{max-width:100%;font-variant-numeric:tabular-nums}
+.examples{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2.5rem;border-block:1px solid var(--line);padding-block:1.18rem}
+.examples h3{font:1.22rem/1.32 var(--serif);letter-spacing:-.015em;color:var(--ink)}
+.examples article{color:var(--muted);font-size:.93rem}
+.examples p{margin:.46rem 0}
+.examples article>a{display:inline-block;margin-right:1rem;font-size:.91rem}
 .findings sup{letter-spacing:0}
 @media(max-width:1050px){
   .test-list{grid-template-columns:1fr 1fr}
@@ -109,6 +117,7 @@ footer .wrap,footer .wrap>div{flex-wrap:wrap;gap:.65rem 1.35rem;font-size:.9rem}
 @media(max-width:860px){
   .mast{gap:.75rem}
   .findings,.credits,.detail-body{grid-template-columns:1fr}
+  .examples{grid-auto-flow:row;gap:1.2rem}
   .findings a,.findings a+a{padding:1.18rem 0;border-left:0}
   .findings a+a{border-top:1px solid var(--line)}
   .credits{gap:1rem;padding-bottom:2rem}

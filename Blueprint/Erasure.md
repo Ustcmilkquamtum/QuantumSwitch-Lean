@@ -6,7 +6,9 @@ The physical theorem is `QuantumSwitch.Accuracy.Erasure.score` in
 check the expanded three-hypothesis signature and the transitive axiom
 audit in [Verification/Erasure.lean](../Verification/Erasure.lean).
 [Verification/Score.lean](../Verification/Score.lean) checks the
-analytical score bound used below.
+analytical score bound used below. The [second derivation](ScoreDensity.md)
+uses the note's smooth density on the physical matrix. The two physical
+theorem statements are compared in [ScorePhysical](../Verification/ScorePhysical.lean).
 
 ## Registers and hypotheses
 

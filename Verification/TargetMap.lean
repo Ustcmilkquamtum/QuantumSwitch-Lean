@@ -11,6 +11,13 @@ import Accuracy.Lower.Rare.Result
 import Accuracy.Lower.Sharp.Theorem
 import Accuracy.OneQuery
 import Accuracy.Score.Lower
+import Accuracy.Score.Polar.Compare
+import Accuracy.Score.Polar.Haar
+import Accuracy.Score.Polar.Lower
+import Accuracy.Score.Polar.Net
+import Accuracy.Score.Polar.Physical
+import Accuracy.Score.Polar.Pointwise
+import Accuracy.Score.Polar.Theorem
 import Accuracy.Score.Wirtinger.PhysicalLaw
 import Accuracy.Score.Wirtinger.Theorem
 import Accuracy.Separation.Bounds
@@ -99,6 +106,13 @@ run_cmd Verification.checkTargets #[
   ⟨``QuantumSwitch.Accuracy.Score.lower, `Accuracy.Score.Lower⟩,
   ⟨``QuantumSwitch.Accuracy.Score.Wirtinger.obstruction, `Accuracy.Score.Wirtinger.Theorem⟩,
   ⟨``QuantumSwitch.Accuracy.Score.Wirtinger.score_parts, `Accuracy.Score.Wirtinger.PhysicalLaw⟩,
+  ⟨``QuantumSwitch.Accuracy.Erasure.score_by_density, `Accuracy.Score.Polar.Physical⟩,
+  ⟨``QuantumSwitch.Accuracy.Score.Polar.lower, `Accuracy.Score.Polar.Lower⟩,
+  ⟨``QuantumSwitch.Accuracy.Score.Polar.obstruction, `Accuracy.Score.Polar.Compare⟩,
+  ⟨``QuantumSwitch.Accuracy.Score.Polar.score_parts, `Accuracy.Score.Polar.Theorem⟩,
+  ⟨``QuantumSwitch.Accuracy.Score.Polar.scorelow, `Accuracy.Score.Polar.Pointwise⟩,
+  ⟨``QuantumSwitch.Accuracy.Score.Polar.flat_polar, `Accuracy.Score.Polar.Haar⟩,
+  ⟨``QuantumSwitch.Accuracy.Score.Polar.note_tail, `Accuracy.Score.Polar.Net⟩,
   ⟨``QuantumSwitch.Accuracy.OneQuery.uniform, `Accuracy.OneQuery⟩,
   ⟨``QuantumSwitch.Accuracy.OneQuery.circuit, `Accuracy.OneQuery⟩,
   ⟨``QuantumSwitch.Accuracy.Erasure.Direct.dilation, `Accuracy.Erasure.Direct.Theorem⟩,

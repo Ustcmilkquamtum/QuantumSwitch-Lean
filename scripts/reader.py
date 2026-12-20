@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
+from urllib.request import Request, urlopen
 from report import anchor, items, source
 from targets import ROOT, TARGETS, SOURCES, declaration, validate, reports
 
@@ -20,6 +21,32 @@ def checked_id(rev):
     return rev
 
 
+def check_run(data, revision, run):
+    expected = {"id": run, "head_sha": revision, "status": "completed",
+                "conclusion": "success", "path": ".github/workflows/verify.yml",
+                "html_url": f"{REPO}/actions/runs/{run}"}
+    for key, value in expected.items():
+        if data.get(key) != value:
+            raise ValueError(f"GitHub run {run} has unexpected {key}: {data.get(key)!r}")
+    for repo in ("repository", "head_repository"):
+        if (data.get(repo) or {}).get("html_url") != REPO:
+            raise ValueError(f"GitHub run {run} belongs to a different repository")
+    if data.get("event") not in ("push", "workflow_dispatch") or data.get("head_branch") != "main":
+        raise ValueError(f"GitHub run {run} is not a verification of main")
+
+
+def verify_run(revision, run):
+    """Only the published success badge needs a network request."""
+    endpoint = REPO.replace("https://github.com/", "https://api.github.com/repos/")
+    request = Request(f"{endpoint}/actions/runs/{run}",
+                      headers={"Accept": "application/vnd.github+json",
+                               "User-Agent": "QuantumSwitch-Lean-reader"})
+    with urlopen(request, timeout=30) as response:
+        data = json.load(response)
+    check_run(data, revision, run)
+    print(f"Verified GitHub Actions run {run} for {revision}")
+
+
 def href(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
@@ -29,7 +56,7 @@ def number(key):
         ".C", " · C").replace(".S", " · S")
 
 
-def row_html(key, row, records, blob, group):
+def row_html(key, row, records, blob, group, checks):
     statement = SOURCES["statements"][key]
     tex = SOURCES["sources"]["paper"]["url"] if key.startswith("P.") else (
         SOURCES["sources"]["note"]["url"] + "#L" + str(statement["line"]))
@@ -52,7 +79,15 @@ def row_html(key, row, records, blob, group):
         related = '<p class="jump">See also &nbsp;' + "".join(
             href(("" if not group or k[0] == group else "../index.html") + "#" + anchor(k), k) for k in row["related"]) + "</p>"
     audits = [href(blob + "evidence/targets.md#" + anchor(key), "Dependencies and axioms")]
-    audits.extend(href(blob + f"Verification/{m}.lean", "Audit · " + m) for m in row["audits"])
+    counts = checks["namedChecks"]["byFile"] if checks else {}
+    tests = [href(blob + f"Verification/{m}.lean", f"{m} · {counts[m]}" if counts else m)
+             for m in row["audits"]]
+    used = sorted({ax for w in items(key) for ax in records[w["name"]]["axioms"]})
+    labels = [f"<code>{escape(ax)}</code>" for ax in used]
+    axiom_list = (", ".join(labels[:-1]) + " and " + labels[-1]
+                  if len(labels) > 1 else "".join(labels))
+    depends = ("These proofs use " + axiom_list + "." if labels
+               else "These proofs use no axioms.")
     if spec := row.get("specification"):
         module = "Letter" if key.startswith("P.") else "Note"
         path = f"Specifications/{module}.lean"
@@ -68,12 +103,17 @@ def row_html(key, row, records, blob, group):
       <p class="jump">{''.join(links)}</p>
       <p class="footnote">{escape(src)}</p>
       {related}
+      <div class="audit-files">
+        <span class="caps">{"Named checks per file" if counts else "Audit files"}</span>
+        <p class="jump">{''.join(tests)}</p>
+        <p class="footnote">Each file can check several related results.</p>
+      </div>
     </div>
     <div>
       <span class="caps">Lean declarations</span>
       <ul>{''.join(nodes)}</ul>
       <p class="jump">{''.join(audits)}</p>
-      <p class="footnote">Each count includes the named theorem and its local dependencies.</p>
+      <p class="footnote">Each count includes the named theorem and its local dependencies. {depends}</p>
       <p class="jump">{href('#' + anchor(key), 'Link to this result')}</p>
     </div>
   </div>
@@ -153,8 +193,13 @@ def test_text(group, keys, checks, blob):
                 raise ValueError("check the reader totals for " + label)
         replay = (f"Lean4Lean rechecked the mathematical declarations of all "
                   f"{checks['lean4lean']['modules']:,} local proof modules across both sources. "
-                  "It starts with the imported external libraries. Compiler-generated executable "
-                  "companions are excluded from proof dependencies.")
+                  "It starts with the imported external libraries. Both checkers also verified that "
+                  f"{checks['identicalRepeats']:,} repeated declarations had identical proof terms.")
+        named = checks["namedChecks"]
+        named_link = href(blob + "evidence/audits.tsv",
+                          f"{named['checks']:,} named checks on {named['distinctTheorems']:,} distinct theorems")
+        audit_detail = (f"Across both sources, {len(named['byFile'])} files record " + named_link
+                        + ". The same theorem can appear in several files.")
         replay_link = href(blob + "evidence/replay.tsv", "Per-module results")
         receipt = href(blob + "evidence/checks.json",
                        f"Project totals · {checks['theoremDeclarations']:,} theorem declarations"
@@ -163,11 +208,12 @@ def test_text(group, keys, checks, blob):
         replay = ("Lean4Lean starts from the external libraries and checks each local proof "
                   "module in dependency order. See the verification guide for the scope of replay.")
         replay_link = href(blob + "scripts/replay/Driver.lean", "Replay code")
+        audit_detail = ""
         receipt = "Local preview · replay data not attached"
     return {"WITNESSES": str(len(witnesses)), "TOTAL": str(total), "MATCHED": matched,
             "ACCOUNTING": accounting,
             "COMPARED": str(compared), "REPLAY": replay, "REPLAY_LINK": replay_link,
-            "RECEIPT": receipt}
+            "NAMED_CHECKS": audit_detail, "RECEIPT": receipt}
 
 
 def render(revision, records, group, checks, run):
@@ -178,7 +224,7 @@ def render(revision, records, group, checks, run):
     for code, (heading, url, link) in GROUPS.items():
         if group and code != group:
             continue
-        entries = [row_html(k, TARGETS[k], records, blob, group) for k in selected if k.startswith(code)]
+        entries = [row_html(k, TARGETS[k], records, blob, group, checks) for k in selected if k.startswith(code)]
         groups.append(f'<section class="group" aria-labelledby="heading-{code}">\n'
                       f'<div class="group-title"><h3 id="heading-{code}">{heading}</h3>'
                       f'{href(url, link)}</div>\n' + "\n".join(entries) + "\n</section>")
@@ -196,7 +242,10 @@ def render(revision, records, group, checks, run):
         if not group or code == group)
     if run is not None and (not checks or run < 1):
         raise ValueError("a run link requires the checked release records and a positive run ID")
+    examples = "".join((ASSETS / (code + "-check.html")).read_text(encoding="utf-8")
+                       for code in ("paper", "accuracy") if not group or key == code)
     subs = {"INTRO": (ASSETS / (key + ".html")).read_text(encoding="utf-8"),
+            "EXAMPLES": examples,
             "STATEMENTS": statements,
             "STYLE": (ASSETS / "reader.css").read_text(encoding="utf-8"),
             "SCRIPT": (ASSETS / "reader.js").read_text(encoding="utf-8"),
@@ -240,9 +289,10 @@ def main():
     path = ROOT / "evidence/checks.json"
     checks = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     if args.release:
-        from receipts import sources
-        if not checks or checks["sources"] != sources():
-            raise ValueError("missing or stale verification data")
+        from receipts import validate_saved
+        checks = validate_saved()
+    if args.run is not None:
+        verify_run(args.revision, args.run)
     out = args.output.resolve()
     if out.name != "index.html":
         parser.error("the output must be named index.html")
