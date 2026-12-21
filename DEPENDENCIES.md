@@ -19,7 +19,7 @@ The development proves the representation and query bounds it needs in Lean. For
 | Tool | Revision | Purpose |
 | --- | --- | --- |
 | [Lean4Lean](https://github.com/digama0/lean4lean/tree/d51e8adaabaaed19d838adbece49757d2a770b3c) | `d51e8ad` | A second checker for the local mathematical modules |
-| [Lean Comparator](https://github.com/leanprover/comparator/tree/d03acab154d269c06e60e4de7e4cc85deebff94b) | `d03acab` | Comparison of 12 public propositions and kernel checking of the solutions |
+| [Lean Comparator](https://github.com/leanprover/comparator/tree/d03acab154d269c06e60e4de7e4cc85deebff94b) | `d03acab` | Comparison of 16 public propositions and kernel checking of the solutions |
 | [Lean4Export](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680) | `076e8e5` | Export of statements and proof dependencies |
 | [Landrun](https://github.com/Zouuup/landrun/tree/573aa723afb16bb1da2dbe24fc00df46cd0ad13b) | `573aa72` | Linux process restrictions requested by Comparator |
 

@@ -256,7 +256,9 @@ The audits are [Allocation](../Verification/Allocation.lean),
 [HaarPhase](../Verification/HaarPhase.lean) and
 [SharpPositive](../Verification/SharpPositive.lean).
 
-## S6.1, separation and the final figure
+## Draft 2 S6.1, separation and the earlier figure
+
+[Draft 3 S6.1](ReviewOptimal.md) strengthens the following comparison to matching bounds in both variables. Its new figure plots the optimal powers. The account below concerns the original estimates and their crossover.
 
 I checked `separation.tex` against [Bounds](../Accuracy/Separation/Bounds.lean),
 [Ratio](../Accuracy/Separation/Ratio.lean) and

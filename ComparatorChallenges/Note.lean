@@ -2,9 +2,12 @@ import Specifications.Note
 import Accuracy.Blocks.Theorem
 import Accuracy.Allocation.Theorem
 import Accuracy.Separation.Ratio
+import Accuracy.Optimal.Consequences
+import Accuracy.Optimal.Moderate.Result
+import Accuracy.Optimal.Precision.Result
 
 /-!
-# Comparator input for Draft 2
+# Comparator input for Drafts 2 and 3
 
 Only one side is loaded at a time. In particular the product bound uses
 the tilted-history calculation here, and the mixed bound uses the first
@@ -52,5 +55,34 @@ theorem separation : Note.separation := by
   obtain ⟨b,hb,h⟩ := Separation.switch_bounds
   exact ⟨b,TwoSided.uniformConstant,hb,TwoSided.uniformConstant_pos,
     fun d ε hε he => h d ε hε he⟩
+
+/- Reassemble the two ranges with the earlier frame and mixed
+   witnesses. This side shares the estimates of the two experiments. -/
+theorem uniformLower : Note.uniformLower := by
+  refine Optimal.combine ?_ ?_ Optimal.Moderate.estimate Optimal.Precision.estimate
+  · obtain ⟨a,ha,h⟩ := mixed
+    refine ⟨4*a,by positivity,?_⟩
+    intro d M N ε hd hε hu c hc
+    have ht := mul_nonneg (sq_nonneg ((M : ℝ)-N))
+      (by positivity : 0 ≤ ((M : ℝ)+N)*ε)
+    rw [Nat.cast_add]
+    linarith only [h d M N hd ε hε hu c hc,ht]
+  · obtain ⟨b,hb,h⟩ := frame
+    refine ⟨b,hb,2,?_⟩
+    intro d M N ε hd hε hu c hc
+    exact (mul_le_mul_of_nonneg_left (le_max_left _ _) hb.le).trans (h d hd ε hε hu c hc)
+
+theorem optimalCost : Note.optimalCost := by
+  obtain ⟨b,hb,h⟩ := Optimal.UniformLower.bounds uniformLower
+  exact ⟨b,TwoSided.uniformConstant,hb,TwoSided.uniformConstant_pos,
+    fun d ε hε hu => h d ε hε hu⟩
+
+theorem pointwiseRatio : Note.pointwiseRatio := by
+  obtain ⟨a,b,ha,hb,h⟩ := Optimal.UniformLower.pointwise uniformLower
+  exact ⟨a,b,ha,hb,fun d ε hε hu => h d ε hε hu⟩
+
+theorem optimalSeparation : Note.optimalSeparation := by
+  refine ⟨oneQuery,optimalCost,pointwiseRatio,?_⟩
+  exact Optimal.UniformLower.supremum uniformLower
 
 end QuantumSwitch.Specifications

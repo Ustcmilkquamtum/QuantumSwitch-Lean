@@ -9,5 +9,6 @@ open QuantumSwitch.Specifications
 run_cmd do
   for n in [``exactSwitch,``exactDilation,``approximateSwitch,``approximateDilation,
     ``oneQuery,``twoBlocks,``allocation,``twoSided,
-    ``mixed,``frame,``rare,``separation] do
+    ``mixed,``frame,``rare,``separation,
+    ``uniformLower,``optimalCost,``pointwiseRatio,``optimalSeparation] do
     Verification.checkTheorem n

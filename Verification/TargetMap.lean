@@ -10,6 +10,39 @@ import Accuracy.Lower.QubitBound
 import Accuracy.Lower.Rare.Result
 import Accuracy.Lower.Sharp.Theorem
 import Accuracy.OneQuery
+import Accuracy.Optimal.Consequences
+import Accuracy.Optimal.Directional.AllCuts
+import Accuracy.Optimal.Directional.Complete
+import Accuracy.Optimal.Directional.Result
+import Accuracy.Optimal.Join
+import Accuracy.Optimal.Moderate.Deep.Break
+import Accuracy.Optimal.Moderate.Result
+import Accuracy.Optimal.Moderate.Witness
+import Accuracy.Optimal.Moments.Extra.Symbol
+import Accuracy.Optimal.Moments.LongMoment
+import Accuracy.Optimal.Moments.PrefixEstimate
+import Accuracy.Optimal.Moments.RecordEstimate
+import Accuracy.Optimal.Outcome.Kraus
+import Accuracy.Optimal.Precision.ActualRows
+import Accuracy.Optimal.Precision.FrontAResult
+import Accuracy.Optimal.Precision.HeadResult
+import Accuracy.Optimal.Precision.LinkResult
+import Accuracy.Optimal.Precision.PhysicalResult
+import Accuracy.Optimal.Precision.Program.Result
+import Accuracy.Optimal.Precision.Result
+import Accuracy.Optimal.Precision.SignedResult
+import Accuracy.Optimal.Precision.Uniform
+import Accuracy.Optimal.Program.Actual
+import Accuracy.Optimal.Program.Result
+import Accuracy.Optimal.Program.Simultaneous
+import Accuracy.Optimal.Sectors.Result
+import Accuracy.Optimal.Shared.Auxiliary.HaarMeasurement
+import Accuracy.Optimal.Shared.Auxiliary.Measurement
+import Accuracy.Optimal.Shared.Auxiliary.Retirement
+import Accuracy.Optimal.Shared.Auxiliary.RoutingLaw
+import Accuracy.Optimal.Shared.Calibration.Selection
+import Accuracy.Optimal.Shared.GoodTail
+import Accuracy.Optimal.Theorem
 import Accuracy.Score.Lower
 import Accuracy.Score.Polar.Compare
 import Accuracy.Score.Polar.Haar
@@ -138,6 +171,51 @@ run_cmd Verification.checkTargets #[
   ⟨``QuantumSwitch.Haar.Dual.direct_content, `QuantumSwitch.Haar.Dual.Content⟩,
   ⟨``QuantumSwitch.Haar.Dual.direct_zero, `QuantumSwitch.Haar.Dual.Content⟩,
   ⟨``QuantumSwitch.Accuracy.Lower.Rare.Encoded.encoded_family, `Accuracy.Lower.Encoded.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.uniform_lower, `Accuracy.Optimal.Theorem⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.cost_lower, `Accuracy.Optimal.Theorem⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.combine, `Accuracy.Optimal.Join⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.of_experiments, `Accuracy.Optimal.Consequences⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.retirement, `Accuracy.Optimal.Shared.Auxiliary.Retirement⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.operating, `Accuracy.Optimal.Shared.Auxiliary.Retirement⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.probabilities, `Accuracy.Optimal.Shared.Auxiliary.RoutingLaw⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.collective, `Accuracy.Optimal.Shared.Auxiliary.Measurement⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.layers, `Accuracy.Optimal.Shared.Auxiliary.Measurement⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.summand, `Accuracy.Optimal.Shared.Auxiliary.Measurement⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.haar_collective, `Accuracy.Optimal.Shared.Auxiliary.HaarMeasurement⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Program.program_bound, `Accuracy.Optimal.Program.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Program.actual_bound, `Accuracy.Optimal.Program.Actual⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Program.simultaneous, `Accuracy.Optimal.Program.Simultaneous⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Program.thresholds, `Accuracy.Optimal.Program.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Calibration.eight_measurable, `Accuracy.Optimal.Shared.Calibration.Selection⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.Calibration.select_code, `Accuracy.Optimal.Shared.Calibration.Selection⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Directional.all_cuts, `Accuracy.Optimal.Directional.AllCuts⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Directional.complete, `Accuracy.Optimal.Directional.Complete⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Directional.directional, `Accuracy.Optimal.Directional.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Directional.directional_finite, `Accuracy.Optimal.Directional.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable, `Accuracy.Optimal.Outcome.Kraus⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moderate.estimate, `Accuracy.Optimal.Moderate.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations, `Accuracy.Optimal.Moderate.Witness⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction, `Accuracy.Optimal.Moderate.Deep.Break⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moments.long_moment, `Accuracy.Optimal.Moments.LongMoment⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moments.log_prefix_estimate, `Accuracy.Optimal.Moments.PrefixEstimate⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moments.record_estimate, `Accuracy.Optimal.Moments.RecordEstimate⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Moments.Chain.DataBounds.word_symbol_moment, `Accuracy.Optimal.Moments.Extra.Symbol⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.directed_rows, `Accuracy.Optimal.Precision.ActualRows⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Sectors.spectral_sectors, `Accuracy.Optimal.Sectors.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Sectors.sectors, `Accuracy.Optimal.Sectors.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Shared.good_tail, `Accuracy.Optimal.Shared.GoodTail⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.estimate, `Accuracy.Optimal.Precision.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.physical_costs, `Accuracy.Optimal.Precision.PhysicalResult⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs, `Accuracy.Optimal.Precision.Uniform⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.program_price, `Accuracy.Optimal.Precision.Program.Result⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.signed_rows, `Accuracy.Optimal.Precision.SignedResult⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.head_price, `Accuracy.Optimal.Precision.HeadResult⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price, `Accuracy.Optimal.Precision.LinkResult⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.Precision.front_a_price, `Accuracy.Optimal.Precision.FrontAResult⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.optimal_cost, `Accuracy.Optimal.Theorem⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.pointwise_ratio, `Accuracy.Optimal.Theorem⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.supremum_bounds, `Accuracy.Optimal.Theorem⟩,
+  ⟨``QuantumSwitch.Accuracy.Optimal.supremum_ratio, `Accuracy.Optimal.Theorem⟩,
   ⟨``QuantumSwitch.Accuracy.Separation.dilation_bounds, `Accuracy.Separation.Bounds⟩,
   ⟨``QuantumSwitch.Accuracy.Separation.switch_bounds, `Accuracy.Separation.Bounds⟩,
   ⟨``QuantumSwitch.Accuracy.Separation.fixed_dimension, `Accuracy.Separation.Ratio⟩,
@@ -153,4 +231,8 @@ run_cmd Verification.checkTargets #[
   ⟨``QuantumSwitch.Specifications.mixed, `Specifications.ProvedNote⟩,
   ⟨``QuantumSwitch.Specifications.frame, `Specifications.ProvedNote⟩,
   ⟨``QuantumSwitch.Specifications.rare, `Specifications.ProvedNote⟩,
-  ⟨``QuantumSwitch.Specifications.separation, `Specifications.ProvedNote⟩]
+  ⟨``QuantumSwitch.Specifications.separation, `Specifications.ProvedNote⟩,
+  ⟨``QuantumSwitch.Specifications.uniformLower, `Specifications.ProvedNote⟩,
+  ⟨``QuantumSwitch.Specifications.optimalCost, `Specifications.ProvedNote⟩,
+  ⟨``QuantumSwitch.Specifications.pointwiseRatio, `Specifications.ProvedNote⟩,
+  ⟨``QuantumSwitch.Specifications.optimalSeparation, `Specifications.ProvedNote⟩]

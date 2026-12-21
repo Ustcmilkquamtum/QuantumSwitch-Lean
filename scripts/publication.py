@@ -46,6 +46,7 @@ def check_manifest():
 
 def check_docs():
     docs = sorted([*ROOT.glob("*.md"), *(ROOT / "Blueprint").glob("*.md"),
+                   *(ROOT / "Accuracy/Optimal").rglob("*.md"),
                    *(ROOT / "vendor").rglob("*.md"), *(ROOT / "evidence").glob("*.md")])
     evidence = ROOT / "evidence/targets.md"
     ids = re.findall(r'<a id="([^"]+)"', read(evidence))

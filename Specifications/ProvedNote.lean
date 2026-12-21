@@ -3,8 +3,9 @@ import Accuracy.Blocks.Theorem
 import Accuracy.Allocation.Theorem
 import Accuracy.Separation.Ratio
 import Accuracy.Lower.Sharp.Theorem
+import Accuracy.Optimal.Theorem
 
-/-! # Proofs of the Draft 2 specifications -/
+/-! # Proofs of the Drafts 2 and 3 specifications -/
 
 open QuantumSwitch.Accuracy
 namespace QuantumSwitch.Specifications
@@ -40,5 +41,14 @@ theorem separation : Note.separation := by
   obtain ⟨b,hb,h⟩ := Separation.switch_bounds
   exact ⟨oneQuery,⟨b,TwoSided.uniformConstant,hb,TwoSided.uniformConstant_pos,h⟩,
     Separation.fixed_dimension,Separation.uniform_ratio⟩
+
+theorem uniformLower : Note.uniformLower := Optimal.uniform_lower
+
+theorem optimalCost : Note.optimalCost := Optimal.optimal_cost
+
+theorem pointwiseRatio : Note.pointwiseRatio := Optimal.pointwise_ratio
+
+theorem optimalSeparation : Note.optimalSeparation :=
+  ⟨oneQuery,optimalCost,pointwiseRatio,Optimal.supremum_ratio⟩
 
 end QuantumSwitch.Specifications

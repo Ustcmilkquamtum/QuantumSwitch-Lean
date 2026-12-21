@@ -55,12 +55,12 @@ python3 scripts/test_records.py --full --reports /path/to/reports --replay /path
 
 ### 1. Manuscript and coverage
 
-[Blueprint/sources.json](Blueprint/sources.json) records the original sources. [Blueprint/targets.json](Blueprint/targets.json) links them to proofs, page numbers, related claims and focused audits. The [generated index](THEOREMS.md) includes 23 entries from the paper and 14 from the accuracy note, including the unnumbered Haar lemma. One result can need several declarations, and a declaration can contribute to several results.
+[Blueprint/sources.json](Blueprint/sources.json) records the original sources. [Blueprint/targets.json](Blueprint/targets.json) links them to proofs, page numbers, related claims and focused audits. The [generated index](THEOREMS.md) includes 23 entries from the paper and 24 from the accuracy note, including the unnumbered Haar lemma. One result can need several declarations, and a declaration can contribute to several results.
 
-To compare your own extracted [arXiv v5 archive](https://arxiv.org/src/2611.10615v5) and [Draft 2 source](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex), supply the directory containing the 19 TeX files and the separate note file. The second command takes the two original PDFs. These optional checks require the actual manuscripts. The regular CI job validates the recorded inventory and does not download the manuscripts.
+To compare your own extracted [arXiv v5 archive](https://arxiv.org/src/2611.10615v5) and [Draft 3 source](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex), supply the directory containing the 19 TeX files and the separate note file. The second command takes the two original PDFs. These optional checks require the actual manuscripts. The regular CI job validates the recorded inventory and does not download the manuscripts.
 
 ```bash
-python3 scripts/sources.py /path/to/flat-v5 /path/to/accuracy-note.tex --show A.S3.2
+python3 scripts/sources.py /path/to/flat-v5 /path/to/accuracy-note.tex --show A.S5.5
 python3 scripts/targets.py --paper-pdf /path/to/paper.pdf --note-pdf /path/to/accuracy-note.pdf
 ```
 
@@ -82,7 +82,7 @@ Count distinct witness names when comparing the two sources. For example, [P.S3.
 
 For each result the [index](THEOREMS.md) links the relevant files in `Verification/`. Their examples state concrete propositions, so a change to hypotheses or quantifiers can cause elaboration to fail. In addition, [`checkTheorem`](Verification/Audit.lean) looks up named declarations, requires them to be theorems and checks their transitive axioms.
 
-The [table of named checks](evidence/audits.tsv) has one row per **file and theorem**. The [reader](scripts/reader.py) shows the count for each linked file. A file may cover several results, and the same theorem can occur in several files. The totals include the 91 checks in `TargetMap` and the 12 in `Specifications`. Example terms and additional checks, such as the type comparison below, are separate from these counts.
+The [table of named checks](evidence/audits.tsv) has one row per **file and theorem**. The [reader](scripts/reader.py) shows the count for each linked file. A file may cover several results, and the same theorem can occur in several files. The totals include the 140 checks in `TargetMap` and the 16 in `Specifications`. Example terms and additional checks, such as the type comparison below, are separate from these counts.
 
 For [P.S3.4](Verification/PaperSharp.lean), the test keeps the rank fraction and the noise level independent while dimension tends to infinity. The upper and lower estimates for the interference statistic are checked before the final quadratic bound. See [the order of limits](Blueprint/ReviewPaperLower.md).
 
@@ -94,7 +94,7 @@ For A.S2.1, [ScorePhysical](Verification/ScorePhysical.lean) compares the actual
 
 [The log validator](scripts/replay/validate.py) requires an ordered entry per module. [The reconciliation script](scripts/receipts.py) compares that set with the import graph and checks the totals against the kernel audit. The counts of declarations and constants can differ because a single declaration can introduce several constants. The logical total in the kernel audit includes repeated entries across modules. The replay counts identical repeats separately. The two checkers must agree on the number of repeated declarations. The kernel audit counts repeated occurrences in project files and distinct names that also occur in the external environment. The latter count is per name because the external environment is already loaded when replay starts.
 
-In this revision, 147 repeats are internal. The congruence theorem `QIT.ReferenceIsometry.mk.congr_simp` in [ArmPair](Accuracy/TwoSidedCorrection/ArmPair.lean) is also present in the external libraries. The same proof appears in `QIT.Channels.Diamond` and `QIT.States.Purification.Uhlmann`. The kernel audit checks each match and counts that shared name once. This gives 148 repeats in the replay. See `projectRepeats` and `libraryMatches` in the [summary](evidence/checks.json).
+The replay matches 266 repeated declarations. Of these, 265 occur within the project. The [verification summary](evidence/checks.json) lists each name shared with a library and both of its source modules under `libraryMatches`. For example, the proof of `QIT.ReferenceIsometry.mk.congr_simp` in [ArmPair](Accuracy/TwoSidedCorrection/ArmPair.lean) also occurs in `QIT.Channels.Diamond` and `QIT.States.Purification.Uhlmann`. Both matches contribute one shared name in total.
 
 Lean4Lean [prints a diagnostic](https://github.com/digama0/lean4lean/blob/d51e8adaabaaed19d838adbece49757d2a770b3c/Lean4Lean/Replay.lean#L137-L148) for a declaration taking more than one second. The raw log preserves it. The validator requires an ordinary `OK` record for every module in order, checks the format of these timing lines, and rejects a total for slow declarations that exceeds the elapsed time of their containing module. Unknown messages fail the check.
 
@@ -102,22 +102,25 @@ This step uses a second implementation of the checker. It accepts the external s
 
 ### 4. Comparison of public statements
 
-The [Letter](Specifications/Letter.lean) and [note](Specifications/Note.lean) files state the public propositions without importing the bounds. [contracts.py](scripts/contracts.py) checks the correspondence of names, the pinned model source files and the two configurations. The comparison covers four statements for the Letter and eight for Draft 2. For instance, the public C1 statement concerns a common random draw used twice. The [deterministic one-use claim](Paper/Exact/SingleProvider.lean) has its own indexed proof.
+The [Letter](Specifications/Letter.lean) and [note](Specifications/Note.lean) files state the public propositions without importing the bounds. [contracts.py](scripts/contracts.py) checks the correspondence of names, the pinned model source files and the two configurations. The comparison covers four statements for the Letter and twelve for Draft 3. The earlier eight statements in the note are preserved. Four new statements fix the circuit lower bound, the optimal switch rate, the ratio at each dimension and the combined separation. For instance, the public C1 statement concerns a common random draw used twice. The [deterministic one-use claim](Paper/Exact/SingleProvider.lean) has its own indexed proof.
 
 Lean Comparator exports closed reference proofs and submitted proofs in separate environments. It compares the public statements and checks the submitted export with Lean's default kernel. Both configurations require explicit success from the tool. You can repeat one group with `bash scripts/comparator/run.sh letter` or `bash scripts/comparator/run.sh note`.
 
-The reference declarations were set up during this formalization. They share the definitions and can use the same proved lemmas. This check protects the recorded mathematical contract against drift. It is neither a blind test nor a second independent solution to the research problems.
+The reference declarations were set up during this formalization. They share the definitions and can use the same proved lemmas. This check protects the recorded mathematical contract against drift. The mathematical interpretation still requires review of the shared definitions and the source text.
 
 ### 5. Negative controls for the reports
 
-[test_records.py](scripts/test_records.py) first checks that the recorded dependencies, local counts and axiom sets are consistent along the transitive closure. It then checks that the validators reject modified **copies** of the data. Run `python3 scripts/test_records.py` for just the six witness checks. With `--full` it runs 18 controls using the kernel, replay and comparison logs.
+[test_records.py](scripts/test_records.py) first checks that the recorded dependencies, local counts and axiom sets are consistent along the transitive closure. It then checks that the validators reject modified **copies** of the data. Run `python3 scripts/test_records.py` for six general witness checks and twelve checks of Draft 3 proof dependencies. With `--full` it runs 30 controls using the kernel, replay and comparison logs.
 
 | Input copied for a test | Changes that must be rejected |
 | --- | --- |
 | Theorem records | Missing witness, conflicting duplicate, wrong module, extra axiom, invalid closure size or a reference to the witness itself |
+| Draft 3 public proofs | Removing either query range from S5.5, or one of the selected cost, dilation or ratio dependencies of S6.1 |
 | Named checks | Omitted audit file, duplicate check, unexpected axiom or missing A.S2.1 type and dependency comparison |
 | Lean4Lean output | Missing entry, reordered entries, inconsistent total, unknown message, spurious timing line or impossible elapsed time |
 | Comparator logs | Missing acceptance message in either the Letter or the note |
+
+The [dependency list](scripts/targets.py) identifies three transitive dependencies per new public proof. The controls remove one at a time from a copy of the kernel record. For example, a record for `uniformLower` must reach both `Moderate.estimate` and `Precision.estimate`. This documents the argument used in this edition. It does not imply that every possible proof needs those lemmas.
 
 These controls test the reporting code. The original records and mathematical hypotheses stay unchanged.
 

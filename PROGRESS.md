@@ -41,4 +41,8 @@ for revision-specific checks and [GAPS.md](GAPS.md) for scope.
 | `4a71a9e` | Published the first snapshot with all 37 results, witness records and checks for altered records. |
 | `4042100` | Proved the smooth density bound in A.S2.1 through the physical experiment and compared the two theorem types. |
 | `453e7ba` | Centralized two generated equations and added strict comparison of duplicate theorem declarations to the project audit. |
-| `64a863d`, `42ced1e` | Cross-checked all 1,427 mathematical modules with Lean4Lean, compared the 12 public statements, and matched the named checks and proof dependencies. The [summary](evidence/checks.json) records the totals. |
+| `64a863d`, `42ced1e` | Cross-checked all 1,427 mathematical modules with Lean4Lean, compared the 12 public statements, and matched the named checks and proof dependencies. The [Draft 2 summary](https://github.com/Ustcmilkquamtum/QuantumSwitch-Lean/blob/6fc3c9a41f4425700dde5cf492f35522c702248d/evidence/checks.json) records those totals. |
+
+## Draft 3
+
+The new [uniform switch lower bound](Accuracy/Optimal/Theorem.lean) combines two experiments. [The source guide](Blueprint/ReviewOptimal.md) covers S5.5–14 and S6.1. The earlier twelve public statements remain available alongside four additional comparisons. The new index covers 23 paper results and 24 note results. See the [current dependency records](evidence/targets.md) and [verification summary](evidence/checks.json) for the checked declarations.

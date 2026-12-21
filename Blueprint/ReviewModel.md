@@ -4,7 +4,7 @@ I checked the operational definitions against the source versions in
 [sources.json](sources.json). The main comparisons use the Letter's
 `setup.tex`, supplemental S1.B–C and S2.1 in `supp.tex`, S3 in
 `s4-approximate-simulation.tex`, S4 in `s4-applications.tex`, and the
-accuracy note at lines 82–133. I checked the LF-normalized SHA-256
+accuracy note in Section S1. I checked the LF-normalized SHA-256
 values for these sources, including `classical-record-contraction.tex`,
 `exact.tex` and `approx.tex`, against the manifest. The independent statements are
 [Letter](../Specifications/Letter.lean) and
@@ -16,7 +16,9 @@ I looked for a simulator that could escape the lower bounds through a
 choice of inventory, scheduling, private memory, intervention, error
 metric or hidden law. I also checked whether an upper-bound witness had
 access to resources beyond the stated ones. I found no unresolved
-difference in the twelve principal statements. Several formulations do
+difference in the original twelve principal statements. The four new
+Draft 3 specifications are covered by [the optimality review](ReviewOptimal.md).
+Several formulations do
 require equivalence arguments. The following sections identify those
 arguments and their scope. This is a source review. I also wrote the
 supplementary equivalence proofs discussed here and portions of the
@@ -260,7 +262,7 @@ under these two readings, for both prescribed orders and for the
 initial-instrument choice. The separate fixed-order certificate for the
 two-sided upper bound is a sufficient condition on its explicit witness.
 
-The twelve public specifications are an index of the main conclusions.
+The twelve specifications reviewed here index the original main conclusions.
 The supporting score lemma, correction lemmas and known-family result
 are separately checked in [Erasure](../Verification/Erasure.lean),
 [TwoSidedLemmas](../Verification/TwoSidedLemmas.lean) and

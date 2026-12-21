@@ -217,6 +217,751 @@
       "QuantumSwitch.Young.Bell.gram_bounds"
     ]
   },
+  "QuantumSwitch.Accuracy.Optimal.Directional.all_cuts": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3161,
+    "module": "Accuracy.Optimal.Directional.AllCuts",
+    "modules": 323,
+    "name": "QuantumSwitch.Accuracy.Optimal.Directional.all_cuts",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Directional.directional",
+      "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Directional.complete": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3144,
+    "module": "Accuracy.Optimal.Directional.Complete",
+    "modules": 322,
+    "name": "QuantumSwitch.Accuracy.Optimal.Directional.complete",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Directional.directional",
+      "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable",
+      "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.select_code"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Directional.directional": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2467,
+    "module": "Accuracy.Optimal.Directional.Result",
+    "modules": 243,
+    "name": "QuantumSwitch.Accuracy.Optimal.Directional.directional",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Directional.directional_finite": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2441,
+    "module": "Accuracy.Optimal.Directional.Result",
+    "modules": 237,
+    "name": "QuantumSwitch.Accuracy.Optimal.Directional.directional_finite",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 106,
+    "module": "Accuracy.Optimal.Moderate.Deep.Break",
+    "modules": 21,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4569,
+    "module": "Accuracy.Optimal.Moderate.Witness",
+    "modules": 408,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moderate.estimate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 4686,
+    "module": "Accuracy.Optimal.Moderate.Result",
+    "modules": 424,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moments.Chain.DataBounds.word_symbol_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1134,
+    "module": "Accuracy.Optimal.Moments.Extra.Symbol",
+    "modules": 132,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moments.Chain.DataBounds.word_symbol_moment",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moments.log_prefix_estimate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3244,
+    "module": "Accuracy.Optimal.Moments.PrefixEstimate",
+    "modules": 323,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moments.log_prefix_estimate",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moments.long_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3283,
+    "module": "Accuracy.Optimal.Moments.LongMoment",
+    "modules": 335,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moments.long_moment",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Moments.log_prefix_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 862,
+    "module": "Accuracy.Optimal.Moments.RecordEstimate",
+    "modules": 81,
+    "name": "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 13,
+    "module": "Accuracy.Optimal.Outcome.Kraus",
+    "modules": 5,
+    "name": "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 5086,
+    "module": "Accuracy.Optimal.Precision.ActualRows",
+    "modules": 485,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.estimate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 10315,
+    "module": "Accuracy.Optimal.Precision.Result",
+    "modules": 1009,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2508,
+    "module": "Accuracy.Optimal.Precision.FrontAResult",
+    "modules": 259,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.head_price": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2157,
+    "module": "Accuracy.Optimal.Precision.HeadResult",
+    "modules": 222,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2416,
+    "module": "Accuracy.Optimal.Precision.LinkResult",
+    "modules": 254,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3897,
+    "module": "Accuracy.Optimal.Precision.PhysicalResult",
+    "modules": 391,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.program_price": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3235,
+    "module": "Accuracy.Optimal.Precision.Program.Result",
+    "modules": 317,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3550,
+    "module": "Accuracy.Optimal.Precision.SignedResult",
+    "modules": 365,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 8156,
+    "module": "Accuracy.Optimal.Precision.Uniform",
+    "modules": 838,
+    "name": "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Program.actual_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2407,
+    "module": "Accuracy.Optimal.Program.Actual",
+    "modules": 237,
+    "name": "QuantumSwitch.Accuracy.Optimal.Program.actual_bound",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Program.simultaneous"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Program.program_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1534,
+    "module": "Accuracy.Optimal.Program.Result",
+    "modules": 158,
+    "name": "QuantumSwitch.Accuracy.Optimal.Program.program_bound",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Program.simultaneous"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Program.simultaneous": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 731,
+    "module": "Accuracy.Optimal.Program.Simultaneous",
+    "modules": 91,
+    "name": "QuantumSwitch.Accuracy.Optimal.Program.simultaneous",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Program.thresholds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3,
+    "module": "Accuracy.Optimal.Program.Result",
+    "modules": 3,
+    "name": "QuantumSwitch.Accuracy.Optimal.Program.thresholds",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Sectors.sectors": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3502,
+    "module": "Accuracy.Optimal.Sectors.Result",
+    "modules": 319,
+    "name": "QuantumSwitch.Accuracy.Optimal.Sectors.sectors",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Sectors.spectral_sectors": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3564,
+    "module": "Accuracy.Optimal.Sectors.Result",
+    "modules": 325,
+    "name": "QuantumSwitch.Accuracy.Optimal.Sectors.spectral_sectors",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.operating": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 789,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.Retirement",
+    "modules": 73,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.operating",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.probabilities": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 589,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.RoutingLaw",
+    "modules": 59,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.probabilities",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.collective": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 299,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.Measurement",
+    "modules": 38,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.collective",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.haar_collective": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 647,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.HaarMeasurement",
+    "modules": 69,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.haar_collective",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.layers"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.layers": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 335,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.Measurement",
+    "modules": 42,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.layers",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.retirement": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 1027,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.Retirement",
+    "modules": 95,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.retirement",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.summand": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 346,
+    "module": "Accuracy.Optimal.Shared.Auxiliary.Measurement",
+    "modules": 42,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.summand",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.eight_measurable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 782,
+    "module": "Accuracy.Optimal.Shared.Calibration.Selection",
+    "modules": 96,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.eight_measurable",
+    "uses": [
+      "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.select_code"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.select_code": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 34,
+    "module": "Accuracy.Optimal.Shared.Calibration.Selection",
+    "modules": 9,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.select_code",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.Shared.good_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 2203,
+    "module": "Accuracy.Optimal.Shared.GoodTail",
+    "modules": 220,
+    "name": "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.combine": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 90,
+    "module": "Accuracy.Optimal.Join",
+    "modules": 6,
+    "name": "QuantumSwitch.Accuracy.Optimal.combine",
+    "uses": []
+  },
+  "QuantumSwitch.Accuracy.Optimal.cost_lower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 16077,
+    "module": "Accuracy.Optimal.Theorem",
+    "modules": 1545,
+    "name": "QuantumSwitch.Accuracy.Optimal.cost_lower",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.of_experiments": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 3951,
+    "module": "Accuracy.Optimal.Consequences",
+    "modules": 377,
+    "name": "QuantumSwitch.Accuracy.Optimal.of_experiments",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.optimal_cost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 18357,
+    "module": "Accuracy.Optimal.Theorem",
+    "modules": 1730,
+    "name": "QuantumSwitch.Accuracy.Optimal.optimal_cost",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.pointwise_ratio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 22217,
+    "module": "Accuracy.Optimal.Theorem",
+    "modules": 2016,
+    "name": "QuantumSwitch.Accuracy.Optimal.pointwise_ratio",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.supremum_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 22222,
+    "module": "Accuracy.Optimal.Theorem",
+    "modules": 2016,
+    "name": "QuantumSwitch.Accuracy.Optimal.supremum_bounds",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.pointwise_ratio",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.supremum_ratio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 22223,
+    "module": "Accuracy.Optimal.Theorem",
+    "modules": 2016,
+    "name": "QuantumSwitch.Accuracy.Optimal.supremum_ratio",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.Separation.uniform_ratio",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Accuracy.Optimal.uniform_lower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 16067,
+    "module": "Accuracy.Optimal.Theorem",
+    "modules": 1544,
+    "name": "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
   "QuantumSwitch.Accuracy.Score.Polar.flat_polar": {
     "axioms": [
       "Classical.choice",
@@ -1274,6 +2019,133 @@
       "QuantumSwitch.Young.Bell.gram_bounds"
     ]
   },
+  "QuantumSwitch.Specifications.optimalCost": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 18363,
+    "module": "Specifications.ProvedNote",
+    "modules": 1732,
+    "name": "QuantumSwitch.Specifications.optimalCost",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.optimal_cost",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.optimalSeparation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 22243,
+    "module": "Specifications.ProvedNote",
+    "modules": 2018,
+    "name": "QuantumSwitch.Specifications.optimalSeparation",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.optimal_cost",
+      "QuantumSwitch.Accuracy.Optimal.pointwise_ratio",
+      "QuantumSwitch.Accuracy.Optimal.supremum_ratio",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.Separation.uniform_ratio",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Specifications.oneQuery",
+      "QuantumSwitch.Specifications.optimalCost",
+      "QuantumSwitch.Specifications.pointwiseRatio",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
+  "QuantumSwitch.Specifications.pointwiseRatio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 22227,
+    "module": "Specifications.ProvedNote",
+    "modules": 2018,
+    "name": "QuantumSwitch.Specifications.pointwiseRatio",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Frame.frame_bound",
+      "QuantumSwitch.Accuracy.Lower.Rare.rare_bound",
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Lower.mixed_response_lower",
+      "QuantumSwitch.Accuracy.OneQuery.circuit",
+      "QuantumSwitch.Accuracy.OneQuery.uniform",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.pointwise_ratio",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Accuracy.Score.lower",
+      "QuantumSwitch.Accuracy.Separation.dilation_bounds",
+      "QuantumSwitch.Accuracy.Separation.switch_bounds",
+      "QuantumSwitch.Accuracy.TwoSided.Q_bound",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
+    ]
+  },
   "QuantumSwitch.Specifications.rare": {
     "axioms": [
       "Classical.choice",
@@ -1346,6 +2218,39 @@
     "name": "QuantumSwitch.Specifications.twoSided",
     "uses": [
       "QuantumSwitch.Accuracy.TwoSided.two_sided"
+    ]
+  },
+  "QuantumSwitch.Specifications.uniformLower": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 16070,
+    "module": "Specifications.ProvedNote",
+    "modules": 1546,
+    "name": "QuantumSwitch.Specifications.uniformLower",
+    "uses": [
+      "QuantumSwitch.Accuracy.Lower.Sharp.mixed_response_lower",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+      "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+      "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+      "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+      "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+      "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+      "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+      "QuantumSwitch.Accuracy.Optimal.combine",
+      "QuantumSwitch.Accuracy.Optimal.of_experiments",
+      "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+      "QuantumSwitch.Paper.Lower.Reverse.reverse",
+      "QuantumSwitch.Young.Bell.gram_bounds"
     ]
   },
   "QuantumSwitch.Young.Bell.gram_bounds": {

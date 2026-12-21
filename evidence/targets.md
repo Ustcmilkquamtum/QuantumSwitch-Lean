@@ -14,7 +14,7 @@ For every d ≥ 2 and every finite pair M, N, no deterministic circuit gives the
 
 The qubit obstruction survives dimension reduction. Omission of either input is ruled out separately.
 
-[Public statement](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
+[Public statements](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
@@ -37,7 +37,7 @@ A circuit cannot supply a deterministic isometric dilation, even for one use. Tw
 
 The public statement covers two uses of one random draw. The separate one-use theorem runs a proposed deterministic isometry routine twice with disjoint slot names. Each route would give an exact switch.
 
-[Public statement](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
+[Public statements](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
@@ -61,7 +61,7 @@ For every ε > 0 a finite construction costs O(d²/ε). For each fixed 0 < ε < 
 
 The construction has a dimension-independent constant. Fixed-accuracy constants are chosen before the dimension. A zero-query bound covers ε ≥ 1.
 
-[Public statement](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
+[Public statements](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
@@ -84,7 +84,7 @@ At fixed 0 < ε < 1/2 any common law costs Ω(d²). For one shared Haar draw the
 
 The lower bound transfers through the two-time test. A joint retrieval program gives the Haar upper bound.
 
-[Public statement](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
+[Public statements](../Specifications/Letter.lean) · [Comparator configuration](../ComparatorChallenges/letter.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
@@ -456,7 +456,7 @@ The joint error is measured after averaging the two uses of one draw. The tester
 
 ## A.S2.1 · Traceless erasure response
 
-[PDF p. 7](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=7) · [accuracy-note.tex L345](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L345) · [Proof guide](../Blueprint/ScoreDensity.md)
+[PDF p. 7](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=7) · [accuracy-note.tex L358](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L358) · [Proof guide](../Blueprint/ScoreDensity.md)
 
 Under the three score hypotheses and initial success mass at least 1/3, n ≥ c k²/√ε for small positive ε. Both constants depend only on the error coefficient.
 
@@ -482,17 +482,17 @@ The two proofs use the same physical tests. One uses a Gaussian Gram kernel. The
 
 ## A.S2.2 · One call to the other channel
 
-[PDF p. 10](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=10) · [accuracy-note.tex L700](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L700) · [Proof guide](../Blueprint/ReviewAccuracy.md)
+[PDF p. 10](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=10) · [accuracy-note.tex L713](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L713) · [Proof guide](../Blueprint/ReviewAccuracy.md)
 
 The one-query switch and common Haar dilation each have optimal cost Θ(d²/√ε), uniformly for d ≥ 2 and 0 < ε ≤ 1/4.
 
 The lower bound charges only the repeated label and allows adaptive timing. The optimum counts the extra call. A direct provider proof checks the first-return argument separately.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.oneQuery`](../Specifications/ProvedNote.lean#L12) | 527 | 6,031 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.oneQuery`](../Specifications/ProvedNote.lean#L13) | 527 | 6,031 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.OneQuery.uniform`](../Accuracy/OneQuery.lean#L67) | 525 | 6,027 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.OneQuery.circuit`](../Accuracy/OneQuery.lean#L30) | 445 | 4,994 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Erasure.Direct.dilation`](../Accuracy/Erasure/Direct/Theorem.lean#L64) | 118 | 1,327 | `Classical.choice`, `Quot.sound`, `propext` |
@@ -508,17 +508,17 @@ The lower bound charges only the repeated label and allows adaptive timing. The 
 
 ## A.S3.1 · Two consecutive query blocks
 
-[PDF p. 12](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=12) · [accuracy-note.tex L849](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L849) · [Proof guide](../Blueprint/ReviewAccuracy.md)
+[PDF p. 12](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=12) · [accuracy-note.tex L862](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L862) · [Proof guide](../Blueprint/ReviewAccuracy.md)
 
 The optimal total cost is Θ(d²/√ε), whether an initial instrument selects the order or either order is prescribed.
 
 The proof follows every classical history. A decay test handles the qubit case. A circuit for each prescribed order attains the upper bound.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.twoBlocks`](../Specifications/ProvedNote.lean#L14) | 492 | 5,365 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.twoBlocks`](../Specifications/ProvedNote.lean#L15) | 492 | 5,365 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Blocks.uniform`](../Accuracy/Blocks/Theorem.lean#L49) | 492 | 5,378 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Blocks.cost_supported`](../Accuracy/Blocks/Support.lean#L50) | 16 | 122 | `Classical.choice`, `Quot.sound`, `propext` |
 
@@ -532,17 +532,17 @@ The proof follows every classical history. A decay test handles the qubit case. 
 
 ## A.S3.2 · Allocation without order restrictions
 
-[PDF p. 14](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=14) · [accuracy-note.tex L1015](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1015) · [Proof guide](../Blueprint/ReviewAccuracy.md)
+[PDF p. 14](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=14) · [accuracy-note.tex L1028](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L1028) · [Proof guide](../Blueprint/ReviewAccuracy.md)
 
 Every simulator satisfies MN√ε ≥ c d². Bounding either query count forces total cost at least of order d²/√ε.
 
 Two calculations supply the physical moment bounds. The marked prefix tests, response estimate, Gaussian integration and exchange of labels close the product inequality.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.allocation`](../Specifications/ProvedNote.lean#L21) | 521 | 5,368 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.allocation`](../Specifications/ProvedNote.lean#L22) | 521 | 5,368 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Allocation.allocation`](../Accuracy/Allocation/Theorem.lean#L40) | 518 | 5,362 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Allocation.bounded`](../Accuracy/Allocation/Theorem.lean#L46) | 519 | 5,365 | `Classical.choice`, `Quot.sound`, `propext` |
 
@@ -556,17 +556,17 @@ Two calculations supply the physical moment bounds. The marked prefix tests, res
 
 ## A.S4.1 · Fixed-order two-sided correction
 
-[PDF p. 18](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=18) · [accuracy-note.tex L1252](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1252) · [Proof guide](../Blueprint/ReviewTwoSided.md)
+[PDF p. 18](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=18) · [accuracy-note.tex L1265](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L1265) · [Proof guide](../Blueprint/ReviewTwoSided.md)
 
 A fixed schedule uses at most Cd²L queries and has error at most C/L³, giving Q = O(d²/ε¹ᐟ³).
 
 A batch of B calls precedes the A calls, followed by the remaining B calls. The same circuit handles every channel pair and reference.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.twoSided`](../Specifications/ProvedNote.lean#L23) | 240 | 2,955 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.twoSided`](../Specifications/ProvedNote.lean#L24) | 240 | 2,955 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.TwoSided.two_sided`](../Accuracy/TwoSidedCorrection/Theorem.lean#L41) | 238 | 2,937 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.TwoSided.Q_bound`](../Accuracy/TwoSidedCorrection/Theorem.lean#L74) | 239 | 2,954 | `Classical.choice`, `Quot.sound`, `propext` |
 
@@ -578,7 +578,7 @@ A batch of B calls precedes the A calls, followed by the remaining B calls. The 
 
 ## A.S4.2 · Corrected port resource
 
-[PDF p. 19](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=19) · [accuracy-note.tex L1340](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1340) · [Proof guide](../Blueprint/ReviewTwoSided.md)
+[PDF p. 19](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=19) · [accuracy-note.tex L1353](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L1353) · [Proof guide](../Blueprint/ReviewTwoSided.md)
 
 A normalized pair of port resources admits the required isometric readout with cubic error, moments through degree four and both commutations.
 
@@ -594,7 +594,7 @@ The construction supplies a Hermitian correction with norm at most four and the 
 
 ## A.S4.3 · Products with auxiliary contractions
 
-[PDF p. 22](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=22) · [accuracy-note.tex L1592](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L1592) · [Proof guide](../Blueprint/ReviewTwoSided.md)
+[PDF p. 22](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=22) · [accuracy-note.tex L1605](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L1605) · [Proof guide](../Blueprint/ReviewTwoSided.md)
 
 The two-insertion bound has order t². Compressed products have bound 2h for two insertions and C4ʲt³ for j ≥ 3.
 
@@ -614,7 +614,7 @@ The contraction chain allows the auxiliary dimension to change between factors. 
 
 ## A.S4.4 · Cubic amplitude error
 
-[PDF p. 26](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=26) · [accuracy-note.tex L2006](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L2006) · [Proof guide](../Blueprint/ReviewTwoSided.md)
+[PDF p. 26](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=26) · [accuracy-note.tex L2019](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L2019) · [Proof guide](../Blueprint/ReviewTwoSided.md)
 
 For every isometry V in the parallel channel the compressed amplitude differs from V by at most Ct³.
 
@@ -634,17 +634,17 @@ Compressed second-order terms cancel the normalization correction. The exponenti
 
 ## A.S5.1 · Mixed qubit response
 
-[PDF p. 28](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=28) · [accuracy-note.tex L2227](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L2227) · [Proof guide](../Blueprint/ReviewLower.md)
+[PDF p. 28](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=28) · [accuracy-note.tex L2240](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L2240) · [Proof guide](../Blueprint/ReviewLower.md)
 
 An absolute positive constant bounds MN(M + N)ε from below for every simulator.
 
 The exact mixed coefficient obeys the 2MNε estimate. The full first-order vector calculation gives the 9mn bound, in both orders.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.mixed`](../Specifications/ProvedNote.lean#L30) | 54 | 658 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.mixed`](../Specifications/ProvedNote.lean#L31) | 54 | 658 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Lower.Sharp.mixed_response_lower`](../Accuracy/Lower/Sharp/Theorem.lean#L110) | 52 | 654 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Lower.mixed_response_lower`](../Accuracy/Lower/QubitBound.lean#L126) | 41 | 566 | `Classical.choice`, `Quot.sound`, `propext` |
 
@@ -656,57 +656,57 @@ The exact mixed coefficient obeys the 2MNε estimate. The full first-order vecto
 
 ## A.S5.2 · Output-frame lower bound
 
-[PDF p. 30](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=30) · [accuracy-note.tex L2327](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L2327) · [Proof guide](../Blueprint/ReviewLower.md)
+[PDF p. 30](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=30) · [accuracy-note.tex L2340](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L2340) · [Proof guide](../Blueprint/ReviewLower.md)
 
 Every simulator needs at least c max(d², d⁴ᐟ³/ε¹ᐟ³) queries.
 
 The output-frame test and differentiated projection give the cubic inequality. The fixed-accuracy bound and small-dimension argument complete the uniform estimate.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.frame`](../Specifications/ProvedNote.lean#L35) | 471 | 5,251 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.frame`](../Specifications/ProvedNote.lean#L36) | 471 | 5,251 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Lower.Frame.frame_bound`](../Accuracy/Lower/Frame/Result.lean#L14) | 469 | 5,247 | `Classical.choice`, `Quot.sound`, `propext` |
 
 **Audit modules**  [Frame](../Verification/Frame.lean) · [FrameReduction](../Verification/FrameReduction.lean)
 
 **Other indexed dependencies reached in Lean**  [`Accuracy.Lower.mixed_response_lower`](../Accuracy/Lower/QubitBound.lean#L126), [`Paper.Lower.Reverse.reverse`](../Paper/Lower/Reverse/Theorem.lean#L83), [`Young.Bell.gram_bounds`](../QuantumSwitch/Young/Bell/Domain.lean#L24)
 
-**Related manuscript results**  [A.S5.1](#a-s5-1) · [P.S3.4](#p-s3-4) · [P.S3.7](#p-s3-7)
+**Related manuscript results**  [A.S5.1](#a-s5-1) · [P.S3.4](#p-s3-4) · [P.S3.7](#p-s3-7) · [A.S5.5](#a-s5-5)
 
 <a id="a-s5-3"></a>
 
 ## A.S5.3 · Rare-activation lower bound
 
-[PDF p. 39](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=39) · [accuracy-note.tex L3071](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L3071) · [Proof guide](../Blueprint/ReviewLower.md)
+[PDF p. 39](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=39) · [accuracy-note.tex L3084](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L3084) · [Proof guide](../Blueprint/ReviewLower.md)
 
 Every simulator needs at least c d²/ε¹ᐟ⁴ queries for a universal c > 0.
 
 The proof controls the two Haar frames, rare histories, forward error and reverse-ordered contractions. The frame estimate covers the complementary regime.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.rare`](../Specifications/ProvedNote.lean#L37) | 574 | 6,352 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.rare`](../Specifications/ProvedNote.lean#L38) | 574 | 6,352 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Lower.Rare.rare_bound`](../Accuracy/Lower/Rare/Result.lean#L11) | 572 | 6,349 | `Classical.choice`, `Quot.sound`, `propext` |
 
 **Audit modules**  [Rare](../Verification/Rare.lean) · [HaarPatterns](../Verification/HaarPatterns.lean)
 
 **Other indexed dependencies reached in Lean**  [`Accuracy.Lower.mixed_response_lower`](../Accuracy/Lower/QubitBound.lean#L126), [`Paper.Lower.Reverse.reverse`](../Paper/Lower/Reverse/Theorem.lean#L83), [`Young.Bell.gram_bounds`](../QuantumSwitch/Young/Bell/Domain.lean#L24)
 
-**Related manuscript results**  [A.S5.2](#a-s5-2) · [A.S5.Haar](#a-s5-haar) · [P.S3.7](#p-s3-7) · [P.S3.9](#p-s3-9)
+**Related manuscript results**  [A.S5.2](#a-s5-2) · [A.S5.Haar](#a-s5-haar) · [P.S3.7](#p-s3-7) · [P.S3.9](#p-s3-9) · [A.S5.5](#a-s5-5)
 
 <a id="a-s5-haar"></a>
 
 ## A.S5.Haar · Multiplication by a conjugate entry
 
-[PDF p. 43](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=43) · [accuracy-note.tex L3413](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L3413) · [Proof guide](../Blueprint/ReviewDual.md)
+[PDF p. 43](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=43) · [accuracy-note.tex L3426](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L3426) · [Proof guide](../Blueprint/ReviewDual.md)
 
 The orthogonal residual has squared norm at most the coefficient mass divided by D − k. Shape projections use the stated content denominator.
 
-Both projections vanish off the one-box branches. The differential and tensor calculations treat the same shape projections. The vector estimate includes degree zero. The lemma is unnumbered in Draft 2.
+Both projections vanish off the one-box branches. The differential and tensor calculations treat the same shape projections. The vector estimate includes degree zero. The lemma is unnumbered in Draft 3.
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
@@ -723,7 +723,7 @@ Both projections vanish off the one-box branches. The differential and tensor ca
 
 ## A.S5.4 · Simulation of the encoded family
 
-[PDF p. 49](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=49) · [accuracy-note.tex L3921](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L3921) · [Proof guide](../Blueprint/ReviewLower.md)
+[PDF p. 49](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=49) · [accuracy-note.tex L3934](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L3934) · [Proof guide](../Blueprint/ReviewLower.md)
 
 For known activation probability p, two banks of size ⌈2⌈αk²⌉/p⌉ and two live calls give error at most Cα(p⁴ + exp(−cαk)).
 
@@ -735,28 +735,257 @@ The construction uses the common reset and known encoding. This upper bound is r
 
 **Audit modules**  [Encoded](../Verification/Encoded.lean)
 
-<a id="a-s6-1"></a>
+<a id="a-s5-5"></a>
 
-## A.S6.1 · Separation and the uniform ratio
+## A.S5.5 · Uniform lower bound for the quantum switch
 
-[PDF p. 51](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf#page=51) · [accuracy-note.tex L4109](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex#L4109) · [Proof guide](../Blueprint/ReviewAccuracy.md)
+[PDF p. 51](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=51) · [accuracy-note.tex L4122](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L4122) · [Proof guide](../Blueprint/ReviewOptimal.md)
 
-At fixed dimension the optimal switch cost is Θ(ε⁻¹ᐟ³). The supremum over d ≥ 2 of the switch-to-dilation ratio is O(ε¹ᐟ⁶).
+A single constant a > 0 gives (M + N)³ε ≥ a d⁶ for every adaptive switch simulator, every d ≥ 2 and 0 < ε ≤ 1/4.
 
-The two joint lower bounds and the constructive upper bound remain distinct. Finite optima are proved before converting to real-valued costs.
+Pad the two-channel circuit, apply the overlapping estimates of S5.11 and S5.14, then recover the original cost M + N. The fixed-error and mixed-response bounds cover the endpoints of the reduction.
 
-[Public statement](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
 
 | Checked witness | Modules | Declarations | Axioms |
 | --- | ---: | ---: | --- |
-| [`Specifications.separation`](../Specifications/ProvedNote.lean#L39) | 888 | 10,400 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.uniformLower`](../Specifications/ProvedNote.lean#L45) | 1,546 | 16,070 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.uniform_lower`](../Accuracy/Optimal/Theorem.lean#L18) | 1,544 | 16,067 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.cost_lower`](../Accuracy/Optimal/Theorem.lean#L21) | 1,545 | 16,077 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.combine`](../Accuracy/Optimal/Join.lean#L76) | 6 | 90 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.of_experiments`](../Accuracy/Optimal/Consequences.lean#L18) | 377 | 3,951 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [Optimal](../Verification/Optimal.lean) · [OptimalModerate](../Verification/OptimalModerate.lean) · [OptimalPrecision](../Verification/OptimalPrecision.lean) · [Specifications](../Verification/Specifications.lean)
+
+**Other indexed dependencies reached in Lean**  [`Accuracy.Lower.Sharp.mixed_response_lower`](../Accuracy/Lower/Sharp/Theorem.lean#L110), [`Accuracy.Optimal.Moderate.Upper.Band.contradiction`](../Accuracy/Optimal/Moderate/Deep/Break.lean#L41), [`Accuracy.Optimal.Moderate.circuit_observations`](../Accuracy/Optimal/Moderate/Witness.lean#L38), [`Accuracy.Optimal.Moderate.estimate`](../Accuracy/Optimal/Moderate/Result.lean#L12), [`Accuracy.Optimal.Moments.record_estimate`](../Accuracy/Optimal/Moments/RecordEstimate.lean#L59), [`Accuracy.Optimal.Precision.directed_rows`](../Accuracy/Optimal/Precision/ActualRows.lean#L16), [`Accuracy.Optimal.Precision.estimate`](../Accuracy/Optimal/Precision/Result.lean#L8), [`Accuracy.Optimal.Precision.front_a_price`](../Accuracy/Optimal/Precision/FrontAResult.lean#L17), [`Accuracy.Optimal.Precision.head_price`](../Accuracy/Optimal/Precision/HeadResult.lean#L17), [`Accuracy.Optimal.Precision.link_rows_price`](../Accuracy/Optimal/Precision/LinkResult.lean#L17), [`Accuracy.Optimal.Precision.physical_costs`](../Accuracy/Optimal/Precision/PhysicalResult.lean#L29), [`Accuracy.Optimal.Precision.program_price`](../Accuracy/Optimal/Precision/Program/Result.lean#L69), [`Accuracy.Optimal.Precision.signed_rows`](../Accuracy/Optimal/Precision/SignedResult.lean#L15), [`Accuracy.Optimal.Precision.uniform_costs`](../Accuracy/Optimal/Precision/Uniform.lean#L31), [`Accuracy.Optimal.Shared.good_tail`](../Accuracy/Optimal/Shared/GoodTail.lean#L20), [`Paper.Lower.Reverse.reverse`](../Paper/Lower/Reverse/Theorem.lean#L83), [`Young.Bell.gram_bounds`](../QuantumSwitch/Young/Bell/Domain.lean#L24)
+
+**Related manuscript results**  [A.S5.11](#a-s5-11) · [A.S5.14](#a-s5-14) · [P.S3.4](#p-s3-4) · [A.S5.1](#a-s5-1) · [A.S6.1](#a-s6-1)
+
+<a id="a-s5-6"></a>
+
+## A.S5.6 · Retiring directions causally
+
+[PDF p. 53](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=53) · [accuracy-note.tex L4236](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L4236) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+Two private instruments keep the retained list below the prescribed row cutoff after each insertion. Retiring R sites at a time costs at most q/R retirements. Released tests obey an exponential occupation bound.
+
+The compression estimate controls the potential at a retirement. The routing law tracks the helper and test probabilities separately. The release estimate allows untouched spectators.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Shared.Auxiliary.retirement`](../Accuracy/Optimal/Shared/Auxiliary/Retirement.lean#L68) | 95 | 1,027 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.Auxiliary.Retirer.operating`](../Accuracy/Optimal/Shared/Auxiliary/Retirement.lean#L47) | 73 | 789 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.Auxiliary.Retirer.probabilities`](../Accuracy/Optimal/Shared/Auxiliary/RoutingLaw.lean#L40) | 59 | 589 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalAuxiliary](../Verification/OptimalAuxiliary.lean) · [OptimalSharedInstruments](../Verification/OptimalSharedInstruments.lean) · [OptimalShared](../Verification/OptimalShared.lean)
+
+**Related manuscript results**  [A.S5.7](#a-s5-7) · [A.S5.8](#a-s5-8) · [A.S5.10](#a-s5-10)
+
+<a id="a-s5-7"></a>
+
+## A.S5.7 · Collective measurement on polynomial representations
+
+[PDF p. 54](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=54) · [accuracy-note.tex L4365](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L4365) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+A measurement with positive matrix outcomes has the determinant-weighted Laplace transform in Eq. (185) for Hermitian H with ‖H‖ < 1. Its first moment gives the generator plus the scalar trace term, including for right translations on Haar polynomials.
+
+Construct the measurement from complex Gaussian coordinates. Prove the transform on tensor powers and pass to direct sums, invariant summands and the Haar polynomial space.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Shared.Auxiliary.collective`](../Accuracy/Optimal/Shared/Auxiliary/Measurement.lean#L25) | 38 | 299 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.Auxiliary.layers`](../Accuracy/Optimal/Shared/Auxiliary/Measurement.lean#L35) | 42 | 335 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.Auxiliary.summand`](../Accuracy/Optimal/Shared/Auxiliary/Measurement.lean#L39) | 42 | 346 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.Auxiliary.haar_collective`](../Accuracy/Optimal/Shared/Auxiliary/HaarMeasurement.lean#L51) | 69 | 647 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalAuxiliary](../Verification/OptimalAuxiliary.lean) · [OptimalSharedMoments](../Verification/OptimalSharedMoments.lean)
+
+**Related manuscript results**  [A.S5.6](#a-s5-6) · [A.S5.8](#a-s5-8) · [A.S5.12](#a-s5-12)
+
+<a id="a-s5-8"></a>
+
+## A.S5.8 · A common program measurement at an adaptive prefix
+
+[PDF p. 55](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=55) · [accuracy-note.tex L4440](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L4440) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+For the flagged Haar prefix with a fixed positive helper probability, one measurement controls both diagonal blocks for every u ≥ 1. Outside weight at most C exp(−c u R), the compression to the surviving directions has norm at most C u R.
+
+Use the same polynomial measurement on every output label. The copy branch with fixed helper probability pays for the tilt on the frame branch. A separate theorem applies the comparison to the physical circuit.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Program.program_bound`](../Accuracy/Optimal/Program/Result.lean#L37) | 158 | 1,534 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Program.actual_bound`](../Accuracy/Optimal/Program/Actual.lean#L23) | 237 | 2,407 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Program.simultaneous`](../Accuracy/Optimal/Program/Simultaneous.lean#L28) | 91 | 731 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Program.thresholds`](../Accuracy/Optimal/Program/Result.lean#L20) | 3 | 3 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalProgramBound](../Verification/OptimalProgramBound.lean) · [OptimalProgram](../Verification/OptimalProgram.lean) · [OptimalSharedInstruments](../Verification/OptimalSharedInstruments.lean)
+
+**Related manuscript results**  [A.S5.6](#a-s5-6) · [A.S5.7](#a-s5-7) · [A.S5.14](#a-s5-14)
+
+<a id="a-s5-9"></a>
+
+## A.S5.9 · Calibration after adaptive projections
+
+[PDF p. 56](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=56) · [accuracy-note.tex L4537](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L4537) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+For all sufficiently large k, eight unitaries including the identity work simultaneously for all product projections with factor codimensions at most c k. The coefficients can be chosen measurably and the product-vector error is O(1/√k).
+
+First prove uniform existence and correct a small defect. A closed constraint on the bounded coefficient set gives a Borel choice without selecting a new family of rotations for the observed projection.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Shared.Calibration.eight_measurable`](../Accuracy/Optimal/Shared/Calibration/Selection.lean#L40) | 96 | 782 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.Calibration.select_code`](../Accuracy/Optimal/Shared/Calibration/Selection.lean#L20) | 9 | 34 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalSharedCalibration](../Verification/OptimalSharedCalibration.lean) · [OptimalShared](../Verification/OptimalShared.lean)
+
+**Related manuscript results**  [A.S5.10](#a-s5-10) · [A.S5.14](#a-s5-14)
+
+<a id="a-s5-10"></a>
+
+## A.S5.10 · Bell tests with an outcome-dependent direction
+
+[PDF p. 59](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=59) · [accuracy-note.tex L4873](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L4873) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+For either orientation, the positive test and the mean squared transfer cost at most C(1 + L/k). Summing the transfer over an orthonormal basis costs at most C(k + L).
+
+The measurement may use all registers outside the released tests. Check the bounds at every cut, including a cut between the two calls of a padded round, and extend finite readouts to measurable instruments.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Directional.all_cuts`](../Accuracy/Optimal/Directional/AllCuts.lean#L40) | 323 | 3,161 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Directional.complete`](../Accuracy/Optimal/Directional/Complete.lean#L85) | 322 | 3,144 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Directional.directional`](../Accuracy/Optimal/Directional/Result.lean#L54) | 243 | 2,467 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Directional.directional_finite`](../Accuracy/Optimal/Directional/Result.lean#L30) | 237 | 2,441 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Outcome.integrate_measurable`](../Accuracy/Optimal/Outcome/Kraus.lean#L54) | 5 | 13 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalDirectional](../Verification/OptimalDirectional.lean) · [OptimalMeasurement](../Verification/OptimalMeasurement.lean) · [OptimalSigned](../Verification/OptimalSigned.lean)
+
+**Other indexed dependencies reached in Lean**  [`Accuracy.Optimal.Shared.Calibration.select_code`](../Accuracy/Optimal/Shared/Calibration/Selection.lean#L20)
+
+**Related manuscript results**  [A.S5.6](#a-s5-6) · [A.S5.9](#a-s5-9) · [A.S5.14](#a-s5-14)
+
+<a id="a-s5-11"></a>
+
+## A.S5.11 · Moderate query counts
+
+[PDF p. 60](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=60) · [accuracy-note.tex L5047](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L5047) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+For sufficiently large k with 8k ≤ d and every q ≥ M + N, put L = q/k². In the range 1 ≤ L ≤ c₀k, every adaptive simulator satisfies L³ε ≥ c₁.
+
+Use a rare final activation with probability 1/L. Trace the two chronological tests through the padded circuit and iterate the finite depth estimate. All thresholds are chosen before the simulator.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Moderate.estimate`](../Accuracy/Optimal/Moderate/Result.lean#L12) | 424 | 4,686 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Moderate.circuit_observations`](../Accuracy/Optimal/Moderate/Witness.lean#L38) | 408 | 4,569 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Moderate.Upper.Band.contradiction`](../Accuracy/Optimal/Moderate/Deep/Break.lean#L41) | 21 | 106 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalModerate](../Verification/OptimalModerate.lean) · [Optimal](../Verification/Optimal.lean)
+
+**Related manuscript results**  [A.S5.5](#a-s5-5) · [A.S5.6](#a-s5-6) · [A.S5.14](#a-s5-14)
+
+<a id="a-s5-12"></a>
+
+## A.S5.12 · Long moments and a measured derivative column
+
+[PDF p. 70](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=70) · [accuracy-note.tex L6091](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L6091) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+For sufficiently large k and z ≤ c/√(kL), the two generator powers applied to the prefix vector have norms at most Cᵐ and (CH)ᵐ for 1 ≤ m ≤ c′k. For L ≥ log²(2k), measurements independent of V_A outside the released tests give a column bound of C H² in either orientation.
+
+Use the full prefix, including the record pattern. Lean checks ordered products, a Gaussian moment recurrence, a separate 4m-th moment of the symbol, and integrability when the chosen unit vector depends on a continuous outcome.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Moments.long_moment`](../Accuracy/Optimal/Moments/LongMoment.lean#L20) | 335 | 3,283 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Moments.log_prefix_estimate`](../Accuracy/Optimal/Moments/PrefixEstimate.lean#L47) | 323 | 3,244 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Moments.record_estimate`](../Accuracy/Optimal/Moments/RecordEstimate.lean#L59) | 81 | 862 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Moments.Chain.DataBounds.word_symbol_moment`](../Accuracy/Optimal/Moments/Extra/Symbol.lean#L68) | 132 | 1,134 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.directed_rows`](../Accuracy/Optimal/Precision/ActualRows.lean#L16) | 485 | 5,086 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalMoments](../Verification/OptimalMoments.lean) · [OptimalSymbol](../Verification/OptimalSymbol.lean) · [OptimalDirected](../Verification/OptimalDirected.lean) · [OptimalMeasurement](../Verification/OptimalMeasurement.lean) · [OptimalSharedMoments](../Verification/OptimalSharedMoments.lean)
+
+**Other indexed dependencies reached in Lean**  [`Accuracy.Optimal.Outcome.integrate_measurable`](../Accuracy/Optimal/Outcome/Kraus.lean#L54)
+
+**Related manuscript results**  [A.S5.7](#a-s5-7) · [A.S5.10](#a-s5-10) · [A.S5.13](#a-s5-13) · [A.S5.14](#a-s5-14)
+
+<a id="a-s5-13"></a>
+
+## A.S5.13 · Commuting cutoffs and sector tails
+
+[PDF p. 71](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=71) · [accuracy-note.tex L6113](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L6113) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+At z ≤ c/√L the six observables commute. The number, first-row and quadratic sector estimates in Eq. (253) hold for sufficiently large t, with the second frame allowed for the D terms.
+
+Construct the first-row observable from its spectral projections. Check both frames and all prefixes, including intermediate cuts, and bound quadratic tails through powers on the polynomial space.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Sectors.spectral_sectors`](../Accuracy/Optimal/Sectors/Result.lean#L73) | 325 | 3,564 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Sectors.sectors`](../Accuracy/Optimal/Sectors/Result.lean#L54) | 319 | 3,502 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Shared.good_tail`](../Accuracy/Optimal/Shared/GoodTail.lean#L20) | 220 | 2,203 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalSectors](../Verification/OptimalSectors.lean) · [OptimalSharedMoments](../Verification/OptimalSharedMoments.lean) · [OptimalShared](../Verification/OptimalShared.lean)
+
+**Related manuscript results**  [A.S5.6](#a-s5-6) · [A.S5.12](#a-s5-12) · [A.S5.14](#a-s5-14)
+
+<a id="a-s5-14"></a>
+
+## A.S5.14 · Large query counts
+
+[PDF p. 78](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=78) · [accuracy-note.tex L6477](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L6477) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+There is an absolute K such that, for all sufficiently large k with 8K²k ≤ d, the following holds. For every q ≥ M + N and L = q/k² ≥ √k, every adaptive simulator satisfies (L³ + kL²)ε ≥ c.
+
+Compare both orders in one physical experiment. Keep the projection and the two private memories explicit. The uniform cost theorem discharges the row, insertion and endpoint estimates before the final contradiction.
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Accuracy.Optimal.Precision.estimate`](../Accuracy/Optimal/Precision/Result.lean#L8) | 1,009 | 10,315 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.physical_costs`](../Accuracy/Optimal/Precision/PhysicalResult.lean#L29) | 391 | 3,897 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.uniform_costs`](../Accuracy/Optimal/Precision/Uniform.lean#L31) | 838 | 8,156 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.program_price`](../Accuracy/Optimal/Precision/Program/Result.lean#L69) | 317 | 3,235 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.signed_rows`](../Accuracy/Optimal/Precision/SignedResult.lean#L15) | 365 | 3,550 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.head_price`](../Accuracy/Optimal/Precision/HeadResult.lean#L17) | 222 | 2,157 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.link_rows_price`](../Accuracy/Optimal/Precision/LinkResult.lean#L17) | 254 | 2,416 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.Precision.front_a_price`](../Accuracy/Optimal/Precision/FrontAResult.lean#L17) | 259 | 2,508 | `Classical.choice`, `Quot.sound`, `propext` |
+
+**Audit modules**  [OptimalPrecision](../Verification/OptimalPrecision.lean) · [OptimalDirected](../Verification/OptimalDirected.lean) · [OptimalEndpoints](../Verification/OptimalEndpoints.lean) · [OptimalProgram](../Verification/OptimalProgram.lean) · [OptimalSigned](../Verification/OptimalSigned.lean) · [OptimalShared](../Verification/OptimalShared.lean) · [Optimal](../Verification/Optimal.lean)
+
+**Other indexed dependencies reached in Lean**  [`Accuracy.Optimal.Moments.record_estimate`](../Accuracy/Optimal/Moments/RecordEstimate.lean#L59), [`Accuracy.Optimal.Precision.directed_rows`](../Accuracy/Optimal/Precision/ActualRows.lean#L16), [`Accuracy.Optimal.Shared.good_tail`](../Accuracy/Optimal/Shared/GoodTail.lean#L20)
+
+**Related manuscript results**  [A.S5.5](#a-s5-5) · [A.S5.8](#a-s5-8) · [A.S5.9](#a-s5-9) · [A.S5.10](#a-s5-10) · [A.S5.11](#a-s5-11) · [A.S5.12](#a-s5-12) · [A.S5.13](#a-s5-13)
+
+<a id="a-s6-1"></a>
+
+## A.S6.1 · Optimal costs and their ratio at every dimension
+
+[PDF p. 87](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=87) · [accuracy-note.tex L7388](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex#L7388) · [Proof guide](../Blueprint/ReviewOptimal.md)
+
+For every d ≥ 2 and 0 < ε ≤ 1/4, the switch costs Θ(d² ε⁻¹ᐟ³). A common dilation and the one-query restriction both cost Θ(d² ε⁻¹ᐟ²). The switch-to-dilation ratio is Θ(ε¹ᐟ⁶) at every dimension.
+
+Combine the constructive upper bound with S5.5. Prove finiteness of both costs and strict positivity of the denominator before taking the ratio. The earlier fixed-dimension and one-sided comparison statements are retained as separate checks.
+
+[Public statements](../Specifications/Note.lean) · [Comparator configuration](../ComparatorChallenges/note.json)
+
+| Checked witness | Modules | Declarations | Axioms |
+| --- | ---: | ---: | --- |
+| [`Specifications.optimalCost`](../Specifications/ProvedNote.lean#L47) | 1,732 | 18,363 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.pointwiseRatio`](../Specifications/ProvedNote.lean#L49) | 2,018 | 22,227 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.optimalSeparation`](../Specifications/ProvedNote.lean#L51) | 2,018 | 22,243 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Specifications.separation`](../Specifications/ProvedNote.lean#L40) | 888 | 10,400 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.optimal_cost`](../Accuracy/Optimal/Theorem.lean#L26) | 1,730 | 18,357 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.pointwise_ratio`](../Accuracy/Optimal/Theorem.lean#L34) | 2,016 | 22,217 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.supremum_bounds`](../Accuracy/Optimal/Theorem.lean#L40) | 2,016 | 22,222 | `Classical.choice`, `Quot.sound`, `propext` |
+| [`Accuracy.Optimal.supremum_ratio`](../Accuracy/Optimal/Theorem.lean#L52) | 2,016 | 22,223 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Separation.dilation_bounds`](../Accuracy/Separation/Bounds.lean#L34) | 526 | 6,036 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Separation.switch_bounds`](../Accuracy/Separation/Bounds.lean#L74) | 761 | 8,648 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Separation.fixed_dimension`](../Accuracy/Separation/Ratio.lean#L15) | 762 | 8,652 | `Classical.choice`, `Quot.sound`, `propext` |
 | [`Accuracy.Separation.uniform_ratio`](../Accuracy/Separation/Ratio.lean#L72) | 886 | 10,385 | `Classical.choice`, `Quot.sound`, `propext` |
 
-**Audit modules**  [Separation](../Verification/Separation.lean)
+**Audit modules**  [Optimal](../Verification/Optimal.lean) · [Separation](../Verification/Separation.lean) · [Specifications](../Verification/Specifications.lean)
 
-**Other indexed dependencies reached in Lean**  [`Accuracy.Lower.Frame.frame_bound`](../Accuracy/Lower/Frame/Result.lean#L14), [`Accuracy.Lower.Rare.rare_bound`](../Accuracy/Lower/Rare/Result.lean#L11), [`Accuracy.Lower.mixed_response_lower`](../Accuracy/Lower/QubitBound.lean#L126), [`Accuracy.OneQuery.circuit`](../Accuracy/OneQuery.lean#L30), [`Accuracy.OneQuery.uniform`](../Accuracy/OneQuery.lean#L67), [`Accuracy.Score.lower`](../Accuracy/Score/Lower.lean#L83), [`Accuracy.TwoSided.Q_bound`](../Accuracy/TwoSidedCorrection/Theorem.lean#L74), [`Paper.Lower.Reverse.reverse`](../Paper/Lower/Reverse/Theorem.lean#L83), [`Specifications.oneQuery`](../Specifications/ProvedNote.lean#L12), [`Young.Bell.gram_bounds`](../QuantumSwitch/Young/Bell/Domain.lean#L24)
+**Other indexed dependencies reached in Lean**  [`Accuracy.Lower.Frame.frame_bound`](../Accuracy/Lower/Frame/Result.lean#L14), [`Accuracy.Lower.Rare.rare_bound`](../Accuracy/Lower/Rare/Result.lean#L11), [`Accuracy.Lower.Sharp.mixed_response_lower`](../Accuracy/Lower/Sharp/Theorem.lean#L110), [`Accuracy.Lower.mixed_response_lower`](../Accuracy/Lower/QubitBound.lean#L126), [`Accuracy.OneQuery.circuit`](../Accuracy/OneQuery.lean#L30), [`Accuracy.OneQuery.uniform`](../Accuracy/OneQuery.lean#L67), [`Accuracy.Optimal.Moderate.Upper.Band.contradiction`](../Accuracy/Optimal/Moderate/Deep/Break.lean#L41), [`Accuracy.Optimal.Moderate.circuit_observations`](../Accuracy/Optimal/Moderate/Witness.lean#L38), [`Accuracy.Optimal.Moderate.estimate`](../Accuracy/Optimal/Moderate/Result.lean#L12), [`Accuracy.Optimal.Moments.record_estimate`](../Accuracy/Optimal/Moments/RecordEstimate.lean#L59), [`Accuracy.Optimal.Precision.directed_rows`](../Accuracy/Optimal/Precision/ActualRows.lean#L16), [`Accuracy.Optimal.Precision.estimate`](../Accuracy/Optimal/Precision/Result.lean#L8), [`Accuracy.Optimal.Precision.front_a_price`](../Accuracy/Optimal/Precision/FrontAResult.lean#L17), [`Accuracy.Optimal.Precision.head_price`](../Accuracy/Optimal/Precision/HeadResult.lean#L17), [`Accuracy.Optimal.Precision.link_rows_price`](../Accuracy/Optimal/Precision/LinkResult.lean#L17), [`Accuracy.Optimal.Precision.physical_costs`](../Accuracy/Optimal/Precision/PhysicalResult.lean#L29), [`Accuracy.Optimal.Precision.program_price`](../Accuracy/Optimal/Precision/Program/Result.lean#L69), [`Accuracy.Optimal.Precision.signed_rows`](../Accuracy/Optimal/Precision/SignedResult.lean#L15), [`Accuracy.Optimal.Precision.uniform_costs`](../Accuracy/Optimal/Precision/Uniform.lean#L31), [`Accuracy.Optimal.Shared.good_tail`](../Accuracy/Optimal/Shared/GoodTail.lean#L20), [`Accuracy.Optimal.combine`](../Accuracy/Optimal/Join.lean#L76), [`Accuracy.Optimal.of_experiments`](../Accuracy/Optimal/Consequences.lean#L18), [`Accuracy.Optimal.uniform_lower`](../Accuracy/Optimal/Theorem.lean#L18), [`Accuracy.Score.lower`](../Accuracy/Score/Lower.lean#L83), [`Accuracy.TwoSided.Q_bound`](../Accuracy/TwoSidedCorrection/Theorem.lean#L74), [`Paper.Lower.Reverse.reverse`](../Paper/Lower/Reverse/Theorem.lean#L83), [`Specifications.oneQuery`](../Specifications/ProvedNote.lean#L13), [`Young.Bell.gram_bounds`](../QuantumSwitch/Young/Bell/Domain.lean#L24)
 
-**Related manuscript results**  [A.S2.2](#a-s2-2) · [A.S4.1](#a-s4-1) · [A.S5.2](#a-s5-2) · [A.S5.3](#a-s5-3)
+**Related manuscript results**  [A.S2.2](#a-s2-2) · [A.S4.1](#a-s4-1) · [A.S5.5](#a-s5-5)

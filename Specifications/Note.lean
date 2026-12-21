@@ -4,7 +4,7 @@ import Accuracy.TwoSidedCorrection.FixedOrder
 import Mathlib.Analysis.Asymptotics.Defs
 
 /-!
-# Accuracy note, Draft 2, operational and asymptotic statements
+# Accuracy note, Drafts 2 and 3, operational and asymptotic statements
 
 The imports provide the model and the two schedule predicates. This file
 does not import the proofs of the bounds. Quantification over a register
@@ -84,7 +84,7 @@ local instance (d : Dimension) : NeZero d.val := ⟨by have := d.property; omega
 def sw (d : Dimension) (ε : ℝ) : ℝ := (Q (.dim d.val) ε).toNat
 def dil (d : Dimension) (ε : ℝ) : ℝ := (D (.dim d.val) ε).toNat
 
-/-- S6.1. Include finiteness explicitly so the convention for infinity in
+/-- Draft 2, S6.1. Include finiteness explicitly so the convention for infinity in
 the conversion to a natural number cannot affect any asymptotic statement. -/
 def separation : Prop :=
   oneQuery ∧
@@ -94,6 +94,33 @@ def separation : Prop :=
       ≤ sw d ε ∧ sw d ε ≤ C * (d.val : ℝ)^2 / ε^(1/3 : ℝ)) ∧
   (∀ d : Dimension, sw d =Θ[𝓝[>] (0 : ℝ)] fun ε => ε ^ (-1/3 : ℝ)) ∧
   ((fun ε => ⨆ d : Dimension, sw d ε / dil d ε) =O[𝓝[>] (0 : ℝ)]
+    fun ε => ε ^ (1/6 : ℝ))
+
+/-- S5.5. The total is the cost of the given adaptive circuit.
+The constant precedes both the integer dimension and the tolerance. -/
+def uniformLower : Prop :=
+  ∃ a : ℝ, 0 < a ∧ ∀ {d M N : ℕ} {ε : ℝ}, 2 ≤ d → 0 < ε → ε ≤ 1/4 →
+    ∀ c : SwitchCircuit (.dim d) M N, c.Simulates ε →
+      a * (d : ℝ)^6 ≤ ((M + N : ℕ) : ℝ)^3 * ε
+
+/-- S6.1, second line. The cost is finite and has matching bounds. -/
+def optimalCost : Prop :=
+  ∃ b C : ℝ, 0 < b ∧ 0 < C ∧ ∀ d : Dimension, ∀ ε : ℝ, 0 < ε → ε ≤ 1/4 →
+    Q (.dim d.val) ε ≠ ⊤ ∧
+    b * (d.val : ℝ)^2 / ε^(1/3 : ℝ) ≤ sw d ε ∧
+      sw d ε ≤ C * (d.val : ℝ)^2 / ε^(1/3 : ℝ)
+
+/-- S6.1, third line. The lower and upper bounds hold at each dimension.
+We check finiteness of both minima and strict positivity of the divisor. -/
+def pointwiseRatio : Prop :=
+  ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ d : Dimension, ∀ ε : ℝ, 0 < ε → ε ≤ 1/4 →
+    Q (.dim d.val) ε ≠ ⊤ ∧ D (.dim d.val) ε ≠ ⊤ ∧ 0 < dil d ε ∧
+    a * ε^(1/6 : ℝ) ≤ sw d ε / dil d ε ∧ sw d ε / dil d ε ≤ b * ε^(1/6 : ℝ)
+
+/-- S6.1 together with its consequence for the supremum over dimensions. -/
+def optimalSeparation : Prop :=
+  oneQuery ∧ optimalCost ∧ pointwiseRatio ∧
+  ((fun ε => ⨆ d : Dimension, sw d ε / dil d ε) =Θ[𝓝[>] (0 : ℝ)]
     fun ε => ε ^ (1/6 : ℝ))
 
 end QuantumSwitch.Specifications.Note

@@ -15,13 +15,13 @@
     },
     {
       "id": "A",
-      "edition": "Draft 2, 2026-12-17",
-      "source": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex",
+      "edition": "Draft 3, 2026-12-20",
+      "source": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex",
       "build": "Accuracy",
       "statements": "Specifications/Note.lean",
       "proofs": "Specifications/ProvedNote.lean",
       "comparison": "ComparatorChallenges/note.json",
-      "results": 14
+      "results": 24
     }
   ],
   "inventory": "Blueprint/sources.json",

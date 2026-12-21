@@ -44,7 +44,7 @@ jobs:
       - name: Build the Letter and Supplement
         shell: bash
         run: lake --no-cache build Paper 2>&1 | tee .lake/reports/paper.log
-      - name: Build Draft 2
+      - name: Build Draft 3
         shell: bash
         run: lake --no-cache build Accuracy 2>&1 | tee .lake/reports/accuracy.log
       - name: Audit every declaration and verify the source index

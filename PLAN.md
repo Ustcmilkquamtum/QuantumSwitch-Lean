@@ -1,15 +1,15 @@
 # Formalization protocol
 
 The project follows the [Letter and Supplement, v5](https://arxiv.org/abs/2611.10615v5)
-and [the accuracy note, Draft 2](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex).
-The [source inventory](Blueprint/sources.json) records an immutable target for each of the 37 statements.
+and [the accuracy note, Draft 3](https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex).
+The [source inventory](Blueprint/sources.json) records an immutable target for each of the 47 statements.
 
 ## Scope
 
 1. Model named physical queries, history-dependent instruments, the switch and the two-time dilation interface. Keep the reference system arbitrary.
 2. Prove the ABA exchange with one shared draw of the dilation. Use it to connect the two tasks.
 3. Prove the Letter's exact obstruction, construction, fixed-error lower bound, dimension consequences and applications. Include the supplementary lemmas.
-4. Prove the note's score estimates, query restrictions, two-sided construction, lower bounds, encoded-family limitation and separation. Check the domains and orders of all quantifiers.
+4. Prove the note's score estimates, query restrictions, two-sided construction, lower bounds, encoded-family limitation, the two budget regimes and the pointwise separation. Check the domains and orders of all quantifiers.
 5. Track where each step uses a dependency. Include a proof for each imported mathematical input outside the standard libraries.
 6. Check the results against the manuscripts and replay the kernel declarations from a fresh build. Publish the source, checks and evidence together.
 

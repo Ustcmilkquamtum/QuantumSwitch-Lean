@@ -18,6 +18,18 @@ MODELS = load("ComparatorChallenges/model.json")["targets"]
 AUDIT = ROOT / "Verification" / "TargetMap.lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
+# Selected transitive dependencies in this edition. This checks the recorded
+# proof route. Lean and Comparator check the statements independently.
+NOTE_PROOFS = {
+    "uniformLower": ("A.S5.5", ("Optimal.uniform_lower", "Optimal.Moderate.estimate",
+                                "Optimal.Precision.estimate")),
+    "optimalCost": ("A.S6.1", ("Optimal.optimal_cost", "Optimal.uniform_lower", "TwoSided.Q_bound")),
+    "pointwiseRatio": ("A.S6.1", ("Optimal.pointwise_ratio", "Separation.dilation_bounds",
+                                  "Optimal.uniform_lower")),
+    "optimalSeparation": ("A.S6.1", ("Optimal.optimal_cost", "Optimal.pointwise_ratio",
+                                     "Optimal.supremum_ratio")),
+}
+
 
 def declaration(witness):
     path = Path(*witness["module"].split(".")).with_suffix(".lean")
@@ -44,9 +56,9 @@ def witnesses():
 
 
 def validate():
-    if set(SOURCES["statements"]) != set(TARGETS) or len(TARGETS) != 37:
+    if set(SOURCES["statements"]) != set(TARGETS) or len(TARGETS) != 47:
         raise ValueError("source and result inventories disagree")
-    if sum(r["kind"] != "haarlemma" for r in SOURCES["statements"].values()) != 36:
+    if sum(r["kind"] != "haarlemma" for r in SOURCES["statements"].values()) != 46:
         raise ValueError("numbering changed")
     models = []
     for key, row in TARGETS.items():
@@ -63,10 +75,18 @@ def validate():
         for mod in row["audits"]:
             if not (ROOT / "Verification" / (mod + ".lean")).is_file():
                 raise ValueError(f"missing audit {mod} for {key}")
-        if spec := row.get("specification"):
-            models.append("QuantumSwitch.Specifications." + spec)
+        if "specification" in row or not isinstance(row.get("specifications", []), list):
+            raise ValueError(f"expected a list of public statements for {key}")
+        for spec in row.get("specifications", []):
+            name = "QuantumSwitch.Specifications." + spec
+            if name not in (MODELS[:4] if key[0] == "P" else MODELS[4:]):
+                raise ValueError(f"unknown or misplaced public statement for {key}")
+            models.append(name)
     if set(models) != set(MODELS) or len(models) != len(MODELS):
         raise ValueError("public statement is missing or repeated")
+    for spec, (key, _) in NOTE_PROOFS.items():
+        if spec not in TARGETS[key].get("specifications", []):
+            raise ValueError(f"misplaced public statement {spec} for {key}")
     for name, module in witnesses().items():
         if not re.fullmatch(r"[\w.]+", name) or not re.fullmatch(r"[\w.]+", module):
             raise ValueError(f"invalid identifier {name} or {module}")
@@ -102,6 +122,11 @@ def reports(log):
             raise ValueError(f"invalid closure size for {name}")
         if name in rec["uses"] or set(rec["uses"]) - expected.keys():
             raise ValueError(f"invalid dependency in {name}")
+    for spec, (_, required) in NOTE_PROOFS.items():
+        rec = result["QuantumSwitch.Specifications." + spec]
+        for dep in required:
+            if "QuantumSwitch.Accuracy." + dep not in rec["uses"]:
+                raise ValueError(f"missing proof dependency {dep} for {spec}")
     return dict(sorted(result.items()))
 
 

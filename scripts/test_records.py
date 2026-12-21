@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import audits
-from targets import ROOT, reports
+from targets import NOTE_PROOFS, ROOT, reports
 from receipts import read, comparator
 from replay.validate import validate
 
@@ -55,6 +55,13 @@ def audit_controls():
         ("a circular witness reference", dict(uses=[first["name"]]), "invalid dependency"),
     ):
         rejected(lambda: parse([dict(first, **entry), *others]), label, reason)
+
+    for spec, (_, required) in NOTE_PROOFS.items():
+        target = original["QuantumSwitch.Specifications." + spec]
+        for dep in required:
+            uses = [n for n in target["uses"] if n != "QuantumSwitch.Accuracy." + dep]
+            modified = [dict(r, uses=uses) if r is target else r for r in rows]
+            rejected(lambda: parse(modified), f"missing {dep} in {spec}", "missing proof dependency")
 
 
 def named_controls(log):

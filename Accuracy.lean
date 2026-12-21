@@ -8,7 +8,14 @@ import Accuracy.Cut.Violation
 import Accuracy.Erasure.Direct.Theorem
 import Accuracy.Lower.Encoded.KnownBudget
 import Accuracy.Lower.Past
-import Accuracy.Lower.Sharp.Theorem
+import Accuracy.Optimal.Directional.AllCuts
+import Accuracy.Optimal.Moments.Extra.Symbol
+import Accuracy.Optimal.Moments.LongMoment
+import Accuracy.Optimal.Program.Actual
+import Accuracy.Optimal.Sectors.Result
+import Accuracy.Optimal.Shared.Auxiliary.HaarMeasurement
+import Accuracy.Optimal.Shared.Auxiliary.RoutingLaw
+import Accuracy.Optimal.Theorem
 import Accuracy.Score.Polar.Physical
 import Accuracy.Score.Polar.Singular
 import Accuracy.Score.Wirtinger.Translation

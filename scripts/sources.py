@@ -17,8 +17,8 @@ LABEL = re.compile(r"\\label\{((?:thm|cor|lem|prop):[^}]+)\}")
 SOURCES = {
     "paper": {"url": "https://arxiv.org/src/2611.10615v5",
               "archiveSHA256": "678af72bcf8bc6b56a4fde0f330fbe7142f3ce485c1ef8180854d7fb88e7592b"},
-    "note": {"url": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex",
-             "gitBlob": "016e0de6b8b63d7e085ad7624793d4f372a89b21"},
+    "note": {"url": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex",
+             "gitBlob": "b920ae660d6c09fa58d92abfd35885bb46e42ea9"},
 }
 # Stable internal identifiers, independent of the order of files on disk.
 IDS = {
@@ -28,7 +28,8 @@ IDS = {
     "s4-approximate-simulation.tex": [f"P.S3.{i}" for i in range(1, 11)],
     "s4-applications.tex": ["P.S4.1"],
     "accuracy-note.tex": [f"A.S{s}.{i}" for s in [2, 3, 4] for i in range(1, (4 if s==4 else 2)+1)] +
-                         ["A.S5.1", "A.S5.2", "A.S5.3", "A.S5.Haar", "A.S5.4", "A.S6.1"],
+                         ["A.S5.1", "A.S5.2", "A.S5.3", "A.S5.Haar"] +
+                         [f"A.S5.{i}" for i in range(4, 15)] + ["A.S6.1"],
 }
 def digest(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()

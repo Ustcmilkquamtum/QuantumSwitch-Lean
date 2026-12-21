@@ -5,8 +5,8 @@
       "archiveSHA256": "678af72bcf8bc6b56a4fde0f330fbe7142f3ce485c1ef8180854d7fb88e7592b"
     },
     "note": {
-      "url": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/680d2b8a954161b2c81d67cceb33be5911af31be/docs/accuracy/accuracy-note.tex",
-      "gitBlob": "016e0de6b8b63d7e085ad7624793d4f372a89b21"
+      "url": "https://github.com/Ustcmilkquamtum/dilation-catalogue/blob/946f6d573e9d7e7892cde3c307066fe906d14ffe/docs/accuracy/draft-3/accuracy-note.tex",
+      "gitBlob": "b920ae660d6c09fa58d92abfd35885bb46e42ea9"
     }
   },
   "texSha256LF": {
@@ -29,7 +29,7 @@
     "s4-circuit-macros.tex": "d0cb85f023101a1f5b9c7dafe2b81ad9d33fcc8c419a75334fca2bd0203bcef2",
     "setup.tex": "b4277a10f74a6a275f321345f746f088f7b29ba612234b34df77f289bbe9a396",
     "supp.tex": "e921114a93e388aa735a3b95d4a4ba5d5899b1ad859175421a6db8f792032ef1",
-    "accuracy-note.tex": "119aaf50342a610b442e4e4e714f72d94ed293753c8a410fcc007d03c6b30d97"
+    "accuracy-note.tex": "8c1affe65874cb35585c8332fed270b67cdd9ef9825f121932c0a640fc541c93"
   },
   "statements": {
     "P.T2": {
@@ -195,101 +195,171 @@
     },
     "A.S2.1": {
       "file": "accuracy-note.tex",
-      "line": 345,
+      "line": 358,
       "kind": "lemma",
       "label": "lem:score",
       "sha256": "8b8d3783b3780983eeb0620adb0fdc6ad72371847dbef344b9c5a2f1168a9b74"
     },
     "A.S2.2": {
       "file": "accuracy-note.tex",
-      "line": 700,
+      "line": 713,
       "kind": "theorem",
       "label": "thm:one",
       "sha256": "e41c5dd9e41220aa551622ae48e8d9246b82b5b9c5a480ebb729a1952319483f"
     },
     "A.S3.1": {
       "file": "accuracy-note.tex",
-      "line": 849,
+      "line": 862,
       "kind": "theorem",
       "label": "thm:blocks",
       "sha256": "1d35f20387413fdfe80fb23ea343b27c22c3abfd080e72bf51ab806d625e8515"
     },
     "A.S3.2": {
       "file": "accuracy-note.tex",
-      "line": 1015,
+      "line": 1028,
       "kind": "theorem",
       "label": "thm:allocation",
       "sha256": "bdf9d5e408d7f4222cec0998dc715d45c1f6c7ff855bcd5728b7e4444cb2c0d5"
     },
     "A.S4.1": {
       "file": "accuracy-note.tex",
-      "line": 1252,
+      "line": 1265,
       "kind": "theorem",
       "label": "thm:two",
       "sha256": "d71af4faaf6c161c0308b1abbb7047c19ff4dc646e707b0d302078ce4ce302c7"
     },
     "A.S4.2": {
       "file": "accuracy-note.tex",
-      "line": 1340,
+      "line": 1353,
       "kind": "lemma",
       "label": "lem:two-port",
       "sha256": "58498507f384af63cef6a4d0131563397044ea0527afff62b2f7895d8adb6b97"
     },
     "A.S4.3": {
       "file": "accuracy-note.tex",
-      "line": 1592,
+      "line": 1605,
       "kind": "lemma",
       "label": "lem:two-products",
       "sha256": "8575f5ddb7e8e6697f30b90dfd4efd4b438b61ac752edafb5fb6bbd91f90e836"
     },
     "A.S4.4": {
       "file": "accuracy-note.tex",
-      "line": 2006,
+      "line": 2019,
       "kind": "lemma",
       "label": "lem:two-amplitude",
       "sha256": "573ff2d0eb68bda950d495cebf1709262d1d7d493b0c6870e35d090009bf651a"
     },
     "A.S5.1": {
       "file": "accuracy-note.tex",
-      "line": 2227,
+      "line": 2240,
       "kind": "lemma",
       "label": "lem:qubit",
       "sha256": "197a092db3a1a1f7d6560299988fa6a58627f98ac498a3e67bf957c811bb25a0"
     },
     "A.S5.2": {
       "file": "accuracy-note.tex",
-      "line": 2327,
+      "line": 2340,
       "kind": "theorem",
       "label": "thm:frame",
       "sha256": "c67cb57bfdeb3cd15e7b7c42ee8e32471de3165873c11b651f47f39d4c4bc426"
     },
     "A.S5.3": {
       "file": "accuracy-note.tex",
-      "line": 3071,
+      "line": 3084,
       "kind": "theorem",
       "label": "thm:rare",
       "sha256": "177c9092b85f16be9e9372fde1d06972ecc04270e9620ab9481d8681733613b6"
     },
     "A.S5.Haar": {
       "file": "accuracy-note.tex",
-      "line": 3413,
+      "line": 3426,
       "kind": "haarlemma",
       "label": null,
       "sha256": "f3314e18b601ca316d698bc2fe1638835883b092b6be86bf71f2d428d7098df8"
     },
     "A.S5.4": {
       "file": "accuracy-note.tex",
-      "line": 3921,
+      "line": 3934,
       "kind": "proposition",
       "label": "prop:rare-limitation",
       "sha256": "cfa7caa2a4c51ef2c37bcb656ce2721a8eff0fc04d8f002713db8063ac17e3e0"
     },
+    "A.S5.5": {
+      "file": "accuracy-note.tex",
+      "line": 4122,
+      "kind": "theorem",
+      "label": "thm:optimal",
+      "sha256": "91a7ead0574f6bcfe76761ae25cd47b2e0fa6f06d559e3582d8d8be61569265a"
+    },
+    "A.S5.6": {
+      "file": "accuracy-note.tex",
+      "line": 4236,
+      "kind": "lemma",
+      "label": "lem:retire",
+      "sha256": "c7827ad026064f88a0b1bb9e7a505122aa981df3ac615dc9276782b3d94c685d"
+    },
+    "A.S5.7": {
+      "file": "accuracy-note.tex",
+      "line": 4365,
+      "kind": "lemma",
+      "label": "lem:collective",
+      "sha256": "ca435e644d2f59e0eec9fe1dc4bca763cdb6ba928f4356a5cc79d64d832e74b5"
+    },
+    "A.S5.8": {
+      "file": "accuracy-note.tex",
+      "line": 4440,
+      "kind": "lemma",
+      "label": "lem:program",
+      "sha256": "61284b4860fd4a821f2a63fe9a79a7421c4066cc4f1058c957b205911476302d"
+    },
+    "A.S5.9": {
+      "file": "accuracy-note.tex",
+      "line": 4537,
+      "kind": "lemma",
+      "label": "lem:calibration",
+      "sha256": "5a7a0b53e5e698bf7f0649fde8779de93b064996bf6a6a3c5936781bdb3154f8"
+    },
+    "A.S5.10": {
+      "file": "accuracy-note.tex",
+      "line": 4873,
+      "kind": "lemma",
+      "label": "lem:directional",
+      "sha256": "9926c7f6abd48703fa4fd3609012d884b284432e9163973d9ebc7385c0033e61"
+    },
+    "A.S5.11": {
+      "file": "accuracy-note.tex",
+      "line": 5047,
+      "kind": "theorem",
+      "label": "thm:moderate",
+      "sha256": "0bbe70452b91ecd40c031fac8790e8f548df588c2af3b39bb7be1d2a5ef74e2b"
+    },
+    "A.S5.12": {
+      "file": "accuracy-note.tex",
+      "line": 6091,
+      "kind": "lemma",
+      "label": "lem:longmoment",
+      "sha256": "e21f3728288875afdd849fbbddcef5cfd39b0319bfd3b7e7ba727c58f30897ba"
+    },
+    "A.S5.13": {
+      "file": "accuracy-note.tex",
+      "line": 6113,
+      "kind": "lemma",
+      "label": "lem:sectors",
+      "sha256": "1586684867e3473dc0e8345be215c04dfc682db7a9a57d82da587f01ca3736f8"
+    },
+    "A.S5.14": {
+      "file": "accuracy-note.tex",
+      "line": 6477,
+      "kind": "theorem",
+      "label": "thm:precision",
+      "sha256": "b679c1fdf7c25d311bfbc3a8693ac65f1b4ea194844b0d16ee1dba638ee522f1"
+    },
     "A.S6.1": {
       "file": "accuracy-note.tex",
-      "line": 4109,
+      "line": 7388,
       "kind": "corollary",
       "label": "cor:separation",
-      "sha256": "20a96f50cc4782153b443e377c8847a812e99d5088f73f7afeabda75b81db9a9"
+      "sha256": "b7eceb8fb98e711f55e1fb917316022676ca87e84691193da2fec25dcaaaebad"
     }
   }
 }

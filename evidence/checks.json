@@ -1,7 +1,7 @@
 {
   "sources": {
-    "files": 1501,
-    "sha256LF": "459b51d96a2dace81358e06a3dffc5af03b39cbb432b236a15d698084023d079"
+    "files": 2758,
+    "sha256LF": "1b9e4f193b05f9e312061107e6661859646f94d5a3594b5faa395b244c96ae32"
   },
   "toolchain": "leanprover/lean4:v4.34.0",
   "results": {
@@ -11,16 +11,16 @@
       "importedProjectModules": 509
     },
     "Accuracy": {
-      "entries": 14,
-      "witnesses": 49,
-      "importedProjectModules": 1230
+      "entries": 24,
+      "witnesses": 98,
+      "importedProjectModules": 2469
     }
   },
-  "witnesses": 91,
-  "modules": 1427,
+  "witnesses": 140,
+  "modules": 2666,
   "namedChecks": {
-    "checks": 1483,
-    "distinctTheorems": 1379,
+    "checks": 2179,
+    "distinctTheorems": 2022,
     "byFile": {
       "Allocation": 61,
       "AllocationTests": 56,
@@ -53,6 +53,24 @@
       "Named": 56,
       "NullBranches": 16,
       "OneQuery": 26,
+      "Optimal": 16,
+      "OptimalAuxiliary": 37,
+      "OptimalDirected": 33,
+      "OptimalDirectional": 60,
+      "OptimalEndpoints": 36,
+      "OptimalMeasurement": 11,
+      "OptimalModerate": 49,
+      "OptimalMoments": 73,
+      "OptimalPrecision": 60,
+      "OptimalProgram": 40,
+      "OptimalProgramBound": 41,
+      "OptimalSectors": 60,
+      "OptimalShared": 19,
+      "OptimalSharedCalibration": 22,
+      "OptimalSharedInstruments": 18,
+      "OptimalSharedMoments": 16,
+      "OptimalSigned": 43,
+      "OptimalSymbol": 9,
       "OrdinaryABA": 7,
       "PaperSharp": 41,
       "Polar": 29,
@@ -71,8 +89,8 @@
       "SharpPositive": 7,
       "SharpQubit": 42,
       "SingleProvider": 4,
-      "Specifications": 12,
-      "TargetMap": 91,
+      "Specifications": 16,
+      "TargetMap": 140,
       "Threshold": 13,
       "TwoSided": 17,
       "TwoSidedLemmas": 13,
@@ -80,12 +98,12 @@
       "Young": 24
     }
   },
-  "logicalConstants": 20223,
-  "theoremDeclarations": 15529,
-  "compilerCompanions": 54,
-  "transitiveDeclarations": 91598,
-  "identicalRepeats": 148,
-  "projectRepeats": 147,
+  "logicalConstants": 36457,
+  "theoremDeclarations": 27427,
+  "compilerCompanions": 62,
+  "transitiveDeclarations": 108983,
+  "identicalRepeats": 266,
+  "projectRepeats": 265,
   "libraryMatches": {
     "QIT.ReferenceIsometry.mk.congr_simp": [
       [
@@ -104,11 +122,11 @@
     "propext"
   ],
   "lean4lean": {
-    "modules": 1427,
-    "logicalConstants": 20075,
-    "declarations": 19818,
-    "identicalRepeats": 148,
-    "compilerCompanions": 54
+    "modules": 2666,
+    "logicalConstants": 36191,
+    "declarations": 35556,
+    "identicalRepeats": 266,
+    "compilerCompanions": 62
   },
   "comparator": {
     "letter": [
@@ -125,7 +143,11 @@
       "QuantumSwitch.Specifications.mixed",
       "QuantumSwitch.Specifications.frame",
       "QuantumSwitch.Specifications.rare",
-      "QuantumSwitch.Specifications.separation"
+      "QuantumSwitch.Specifications.separation",
+      "QuantumSwitch.Specifications.uniformLower",
+      "QuantumSwitch.Specifications.optimalCost",
+      "QuantumSwitch.Specifications.pointwiseRatio",
+      "QuantumSwitch.Specifications.optimalSeparation"
     ]
   }
 }

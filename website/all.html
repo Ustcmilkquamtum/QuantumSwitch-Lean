@@ -1,14 +1,14 @@
   <div class="findings">
-    <a href="paper/index.html"><div><span class="caps">Paper &amp; Supplement · 23 results</span><h2>Fixed high accuracy</h2>
+    <a href="paper/index.html"><div><span class="caps">Paper &amp; Supplement · %%P_TOTAL%% results</span><h2>Fixed high accuracy</h2>
       <p>For fixed error strictly between 0 and 1/2, the optimal query count grows quadratically in the dimension.</p></div>
       <div class="formula" aria-label="Theta of d squared">Θ(<i>d</i><sup>2</sup>)</div></a>
-    <a href="accuracy/index.html"><div><span class="caps">AI research note · 14 results</span><h2>Fixed dimension</h2>
-      <p>At each fixed dimension of at least two, the switch cost grows as the inverse cube root of the error.</p></div>
-      <div class="formula" aria-label="Theta with constant depending on d, of epsilon to the negative one third">Θ<sub><i>d</i></sub>(<i>ε</i><sup>−1/3</sup>)</div></a>
+    <a href="accuracy/index.html"><div><span class="caps">AI research note · %%A_TOTAL%% results</span><h2>Dimension and error together</h2>
+      <p>Draft 3 gives matching bounds for the switch, uniformly for <i>d</i> ≥ 2 and 0 &lt; <i>ε</i> ≤ 1/4.</p></div>
+      <div class="formula" aria-label="Theta of d squared divided by the cube root of epsilon">Θ(<i>d</i><sup>2</sup><i>ε</i><sup>−1/3</sup>)</div></a>
   </div>
   <section class="credits" aria-label="Sources and scope">
     <div><h2>Who proved what?</h2>
-      <p><a href="https://arxiv.org/abs/2611.10615v5">Caisheng Cheng and Chenxu Li</a> worked out and verified the proofs of the paper. They posed the accuracy problem and directed the research. AI developed the derivations and wrote <a href="%%CAT%%accuracy/">Draft 2</a>. Its authors’ independent review was still in progress at publication.</p></div>
+      <p><a href="https://arxiv.org/abs/2611.10615v5">Caisheng Cheng and Chenxu Li</a> verified the proofs of the paper and take responsibility for their correctness. They also posed the accuracy problem and directed the research. AI developed the derivations and wrote <a href="%%CAT%%accuracy/">Draft 3</a>. The authors’ independent review of the note is ongoing.</p></div>
     <div><h2>What does a Lean check establish?</h2>
       <p>It establishes that each formal conclusion follows from its formal hypotheses. AI wrote the Lean code and compared the proof routes with both manuscripts. A check cannot certify the translation of mathematical prose or replace review by the authors.</p></div>
   </section>

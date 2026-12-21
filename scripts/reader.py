@@ -88,12 +88,14 @@ def row_html(key, row, records, blob, group, checks):
                   if len(labels) > 1 else "".join(labels))
     depends = ("These proofs use " + axiom_list + "." if labels
                else "These proofs use no axioms.")
-    if spec := row.get("specification"):
+    specs = row.get("specifications", [])
+    for spec in reversed(specs):
         module = "Letter" if key.startswith("P.") else "Note"
         path = f"Specifications/{module}.lean"
         file = (ROOT / path).read_text(encoding="utf-8")
         line = file.count("\n", 0, file.index("def " + spec + " : Prop")) + 1
-        audits.insert(0, href(blob + path + "#L" + str(line), "Compared statement"))
+        caption = "Compared statement" if len(specs) == 1 else "Compared · " + spec
+        audits.insert(0, href(blob + path + "#L" + str(line), caption))
     return f"""<details class="result" id="{anchor(key)}" data-key="{key}">
   <summary><span class="key">{number(key)}</span><span class="name">{escape(row['title'])}</span><span class="check"><span aria-hidden="true">✓</span> Lean checked</span></summary>
   <div class="detail-body">
@@ -141,33 +143,33 @@ class Check(HTMLParser):
 
 GROUPS = {
     "P": ("P · Letter and Supplement", "https://arxiv.org/abs/2611.10615v5", "arXiv v5 ↗"),
-    "A": ("A · Accuracy note", CAT + "accuracy/", "Draft 2 ↗")
+    "A": ("A · Accuracy note", CAT + "accuracy/", "Draft 3 ↗")
 }
 PAGES = {
     "": ("all", "Quantum switch proofs in Lean", "Formal verification",
          "How many calls to two unknown quantum channels does a circuit need to simulate their "
          "quantum switch? Explore the exact obstruction, the cost of approximation and the role of "
          "shared Stinespring dilations.",
-         "P refers to the Letter and Supplement. A refers to Draft 2."),
+         "P refers to the Letter and Supplement. A refers to Draft 3."),
     "P": ("paper", "The paper in Lean", "Letter and Supplemental Material · arXiv v5",
           "A circuit can approximate the quantum switch to any positive tolerance. "
           "Why is an exact simulation impossible, and how many queries does approximation cost?",
           "P identifies the Letter and Supplement. T and C denote the Letter’s theorems and corollaries."),
-    "A": ("accuracy", "The accuracy note in Lean", "AI-generated research note · Draft 2",
-          "At fixed high accuracy, simulation of the switch and access to a common dilation both "
-          "cost quadratically many queries. As the error tends to zero, the switch becomes less "
-          "expensive than the dilation.",
-          "A identifies Draft 2, including the unnumbered Haar lemma in Section S5.")
+    "A": ("accuracy", "The accuracy note in Lean", "AI-generated research note · Draft 3",
+          "What is the joint cost of increasing the dimension and reducing the error? "
+          "A new lower bound matches the three-batch switch circuit for every dimension "
+          "and allows adaptive choices of the next channel.",
+          "A identifies Draft 3, including the unnumbered Haar lemma in Section S5.")
 }
 
 
 def test_text(group, keys, checks, blob):
     total = len(keys)
     witnesses = {w["name"] for k in keys for w in items(k)}
-    compared = sum(1 for k in keys if TARGETS[k].get("specification"))
+    compared = sum(len(TARGETS[k].get("specifications", [])) for k in keys)
     matched = f"The index covers {total} results."
     if group == "A":
-        matched = "The index covers 13 numbered results and one unnumbered lemma."
+        matched = f"The index covers {total - 1} numbered results and one unnumbered lemma."
     accounting = ""
     if not group:
         per_source = [{w["name"] for k in keys if k.startswith(c + ".") for w in items(k)}
@@ -229,9 +231,11 @@ def render(revision, records, group, checks, run):
                       f'<div class="group-title"><h3 id="heading-{code}">{heading}</h3>'
                       f'{href(url, link)}</div>\n' + "\n".join(entries) + "\n</section>")
     template = (ASSETS / "template.html").read_text(encoding="utf-8")
+    counts = {c: sum(k.startswith(c + ".") for k in TARGETS) for c in GROUPS}
+    options = [("all", "All"), ("P", f"Paper · {counts['P']}"), ("A", f"Note · {counts['A']}")]
     filters = '<div class="tabs" role="group" aria-label="Filter by source">' + "".join(
         f'<button type="button" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{text}</button>'
-        for k, text in [("all", "All"), ("P", "Paper · 23"), ("A", "Note · 14")]) + "</div>"
+        for k, text in options) + "</div>"
     siblings = (href("../index.html", "All Lean results") +
                 (href("../paper/index.html", "Paper →") if group == "A"
                  else href("../accuracy/index.html", "Accuracy note →"))) if group else ""
@@ -245,7 +249,7 @@ def render(revision, records, group, checks, run):
     examples = "".join((ASSETS / (code + "-check.html")).read_text(encoding="utf-8")
                        for code in ("paper", "accuracy") if not group or key == code)
     subs = {"INTRO": (ASSETS / (key + ".html")).read_text(encoding="utf-8"),
-            "EXAMPLES": examples,
+            "EXAMPLES": examples, "P_TOTAL": str(counts["P"]), "A_TOTAL": str(counts["A"]),
             "STATEMENTS": statements,
             "STYLE": (ASSETS / "reader.css").read_text(encoding="utf-8"),
             "SCRIPT": (ASSETS / "reader.js").read_text(encoding="utf-8"),

@@ -9,7 +9,11 @@
     "QuantumSwitch.Specifications.mixed",
     "QuantumSwitch.Specifications.frame",
     "QuantumSwitch.Specifications.rare",
-    "QuantumSwitch.Specifications.separation"
+    "QuantumSwitch.Specifications.separation",
+    "QuantumSwitch.Specifications.uniformLower",
+    "QuantumSwitch.Specifications.optimalCost",
+    "QuantumSwitch.Specifications.pointwiseRatio",
+    "QuantumSwitch.Specifications.optimalSeparation"
   ],
   "permitted_axioms": [
     "propext",

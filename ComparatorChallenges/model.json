@@ -11,7 +11,11 @@
     "QuantumSwitch.Specifications.mixed",
     "QuantumSwitch.Specifications.frame",
     "QuantumSwitch.Specifications.rare",
-    "QuantumSwitch.Specifications.separation"
+    "QuantumSwitch.Specifications.separation",
+    "QuantumSwitch.Specifications.uniformLower",
+    "QuantumSwitch.Specifications.optimalCost",
+    "QuantumSwitch.Specifications.pointwiseRatio",
+    "QuantumSwitch.Specifications.optimalSeparation"
   ],
   "sha256LF": {
     "Accuracy/Cut/Order.lean": "cb5fdd6f85492dca12667d52b0a3d2867c34146a87af8f45fee7725d0727456b",
@@ -46,7 +50,7 @@
     "QuantumSwitch/Stinespring/Routing.lean": "b4faaed71e48f31b7f7cd82243c7d7ecf6d53146f6dec58066746d5d89aad3d7",
     "QuantumSwitch/Stinespring/Transfer.lean": "7c40f0c4267e0d419e457f49b10e20e5da685ad5f7c28f49c08ec9fec0652ff0",
     "Specifications/Letter.lean": "6fd5201cbb3e5bfb26cccdd9b0d01b46db971c5ff481a593ac2de455316f99fd",
-    "Specifications/Note.lean": "d7394c0bb43579d468688dfc83b9c8348e740fdd92bfadfe9f669a879514bd4e",
+    "Specifications/Note.lean": "377e26db83517570a58fd339332411d4c5ccc4f6f4982592baec10a43ac634ce",
     "lake-manifest.json": "5556ade657d4237e7c5c39160e03400770a01673d2f33cfcc950235c1ce07a8e",
     "lakefile.toml": "f7c1df2796cf2799503d8beb5af4eabfd71aadd8d9ac058be74ac2a94e67ee2e",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632"

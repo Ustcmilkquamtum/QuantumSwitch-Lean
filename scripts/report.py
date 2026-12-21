@@ -27,7 +27,7 @@ def reference(key):
 def items(key):
     row = TARGETS[key]
     result = list(row["witnesses"])
-    if spec := row.get("specification"):
+    for spec in reversed(row.get("specifications", [])):
         result.insert(0, {"name": "QuantumSwitch.Specifications." + spec,
                           "module": "Specifications.Proved" + ("Letter" if key[0] == "P" else "Note")})
     return result
@@ -40,13 +40,13 @@ def link(item, base=""):
 
 
 def group_title(key):
-    return "P · Letter and Supplement" if key == "P" else "A · Accuracy note, Draft 2"
+    return "P · Letter and Supplement" if key == "P" else "A · Accuracy note, Draft 3"
 
 
 def index():
     out = ["# Theorem index", "",
-        "P identifies the Letter and Supplement in arXiv v5. A identifies Draft 2 of the accuracy note. "
-        "The 36 numbered results and the unnumbered Haar lemma have individual entries. "
+        "P identifies the Letter and Supplement in arXiv v5. A identifies Draft 3 of the accuracy note. "
+        "The 46 numbered results and the unnumbered Haar lemma have individual entries. "
         "The descriptions below are short reading aids. Follow a PDF link for the complete statement.", "",
         "Each entry links the original page, a Lean declaration and its verification record. "
         "The [source inventory](Blueprint/sources.json) gives the source file, line and SHA-256 digest. "
@@ -89,9 +89,9 @@ def traces(records):
                     f"[PDF p. {row['page']}]({source(key)}) · {reference(key)} · "
                     f"[Proof guide](../Blueprint/{row['review']}.md)", "",
                     row["claim"], "", row["route"], ""])
-        if spec := row.get("specification"):
+        if row.get("specifications"):
             mod = "Letter" if key.startswith("P.") else "Note"
-            out.extend([f"[Public statement](../Specifications/{mod}.lean) · "
+            out.extend([f"[Public statements](../Specifications/{mod}.lean) · "
                         f"[Comparator configuration](../ComparatorChallenges/{mod.lower()}.json)", ""])
         out.extend(["| Checked witness | Modules | Declarations | Axioms |", "| --- | ---: | ---: | --- |"])
         used = set()

@@ -8,14 +8,19 @@ How many calls to two unknown quantum channels are needed to simulate their quan
 | Source | Results in the index | Read the statements | Read the proofs |
 | --- | ---: | --- | --- |
 | [Letter and Supplemental Material, arXiv v5](https://arxiv.org/abs/2611.10615v5) | 23 | [4 public statements](Specifications/Letter.lean) | [Letter](Specifications/ProvedLetter.lean) · [Paper library](Paper) |
-| [Accuracy research note, Draft 2](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/) | 14 | [8 public statements](Specifications/Note.lean) | [Note](Specifications/ProvedNote.lean) · [Accuracy library](Accuracy) |
+| [Accuracy research note, Draft 3](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/) | 24 | [12 public statements](Specifications/Note.lean) | [Note](Specifications/ProvedNote.lean) · [New lower bound](Accuracy/Optimal/README.md) |
 
 ## Results
 
 * **Exact simulation.** In dimension $d\ge 2$, no finite pair of query counts suffices. The obstruction allows the circuit to choose the next call from previous classical outcomes. The same obstruction rules out exact two-use access to a common dilation.
 * **Fixed error.** For $0<\varepsilon<1/2$ fixed, the optimal switch cost and the cost for the common Haar dilation are both $\Theta(d^2)$. Measuring the control reaches error $1/2$ with one query to each channel.
 * **High accuracy.** For $d\ge 2$ and $0<\varepsilon\le 1/4$, the common Haar dilation and the switch restricted to one query to the second channel cost $\Theta(d^2/\sqrt{\varepsilon})$, with absolute constants.
-* **Unrestricted switch.** The note proves a fixed-order upper bound $O(d^2\varepsilon^{-1/3})$ and a lower bound $\Omega(\max\{d^{4/3}\varepsilon^{-1/3},d^2\varepsilon^{-1/4}\})$. Thus the error exponent is exactly $1/3$ for each fixed dimension. The optimal joint dependence on $d$ and $\varepsilon$ remains open.
+* **Unrestricted switch.** For all $d\ge 2$ and $0<\varepsilon\le 1/4$ the optimal total is $\Theta(d^2\varepsilon^{-1/3})$. A fixed schedule of three batches attains the upper bound. The new [lower bound](Accuracy/Optimal/Theorem.lean) permits adaptive query order.
+* **Separation.** The ratio of the switch cost to the dilation cost is $\Theta(\varepsilon^{1/6})$ at each dimension. Both constants are uniform even if $d$ varies with $\varepsilon$.
+
+### Where the new lower bound enters
+
+[Theorem S5.5](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=51) puts a single positive constant before the choice of dimension, tolerance and adaptive circuit. It lower-bounds $(M+N)^3\varepsilon$ by $a d^6$. Read [the proof guide](Blueprint/ReviewOptimal.md) for the two experiments, [the expanded Lean types](Verification/Optimal.lean) for the actual circuit and [the final ratio](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf#page=87) for the consequence at the optima.
 
 The [model review](Blueprint/ReviewModel.md) explains named calls, references, adaptive schedules and interventions. The [theorem index](THEOREMS.md) links each source page to Lean code. The [dependency records](evidence/targets.md) list the proof declarations and axioms for each entry. [Proof differences](CORRECTIONS.md) identifies alternate calculations and additional checks.
 
@@ -34,20 +39,20 @@ The first two targets build the mathematical developments. The third imports bot
 
 ## What was checked
 
-The [source inventory](Blueprint/sources.json) fixes 36 numbered results and one unnumbered Haar lemma. The [dependency records](evidence/targets.json) cover 91 distinct proof declarations. The paper uses 43 and the note uses 49, with one shared Haar bound.
+The [source inventory](Blueprint/sources.json) fixes 46 numbered results and one unnumbered Haar lemma. The [dependency records](evidence/targets.json) cover 140 distinct proof declarations. The paper uses 43 and the note uses 98, with one shared Haar bound.
 
-The [verification summary](evidence/checks.json) covers 1,427 mathematical modules and 15,529 theorem declarations. The two checkers agree on 147 repeated declarations within the project and one theorem also present in the external libraries. The [named checks](evidence/audits.tsv) record the transitive axioms for 1,379 distinct theorems across 56 verification files. The [replay table](evidence/replay.tsv) reports each module separately.
+The [verification summary](evidence/checks.json) lists the kernel and Lean4Lean totals, including repeated declarations within the project and names shared with the external libraries. The [named checks](evidence/audits.tsv) record the transitive axioms for each tested theorem. The [replay table](evidence/replay.tsv) reports each proof module separately.
 
 Two examples illustrate the level of detail. [P.S3.4](Verification/PaperSharp.lean) tests the order of limits in the paper’s lower bound. [A.S2.1](Verification/ScorePhysical.lean) compares the theorem types of a [Gaussian proof](Blueprint/ScoreDirections.md) and a [smooth density proof](Blueprint/ScoreDensity.md). It also checks that the second derivation reaches the required estimates without appealing to the first lower bound.
 
-The separate Comparator check covers 12 public statements in this inventory. It uses the [same pinned model](ComparatorChallenges/model.json) on both sides. The project-wide audit accepts only `propext`, `Classical.choice` and `Quot.sound`. The replay driver uses Lean4Lean as a second checker on the project’s mathematical declarations, starting from the external libraries.
+The separate Comparator check covers 16 public statements in this inventory. It uses the [same pinned model](ComparatorChallenges/model.json) on both sides. The project-wide audit accepts only `propext`, `Classical.choice` and `Quot.sound`. The replay driver uses Lean4Lean as a second checker on the project’s mathematical declarations, starting from the external libraries.
 
 The kernel checks formal propositions and their proofs. Matching those propositions to the physical model and to each manuscript requires mathematical judgment. The [scope](GAPS.md), [protocol](PLAN.md) and [dependency notes](DEPENDENCIES.md) describe the boundaries of the checks.
 
 ## Sources and credit
 
-* Caisheng Cheng and Chenxu Li, [*Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible*](https://arxiv.org/abs/2611.10615v5), including the Supplement. The authors worked out and verified the proofs. The acknowledgments credit Astra for suggesting the hard family.
+* Caisheng Cheng and Chenxu Li, [*Simulating the quantum switch and Stinespring dilation with quantum circuits is too inefficient to be possible*](https://arxiv.org/abs/2611.10615v5), including the Supplement. The authors verified the proofs, guarantee their correctness and take responsibility for them. They provide Lean code as an extra safeguard and to help referees check the results. The acknowledgments credit Astra for suggesting the hard family.
 * Caisheng Cheng, [research note of 12 December 2026](https://ustcmilkquamtum.github.io/dilation-catalogue/optimality/). Please cite this note alongside the paper when using the fixed-accuracy argument.
-* [*Accuracy dependence of quantum switch simulation and Stinespring dilation*](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/), Draft 2 of 17 December 2026. Caisheng Cheng and Chenxu Li posed the problem and directed the research. AI developed the derivations and wrote the note. The authors' independent verification was in progress at publication.
+* [*Accuracy dependence of quantum switch simulation and Stinespring dilation*](https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/), Draft 3 of 20 December 2026. Caisheng Cheng and Chenxu Li posed the problem and directed the research. AI developed the derivations and wrote the note. The authors are still reviewing these derivations independently. The [verification record](evidence/checks.json) concerns the formal Lean proofs.
 
 AI produced the Lean formalization and the correspondence reviews in this repository. The authors' verification of the paper concerns the mathematical manuscript. No author endorsement of the Lean translation is implied.

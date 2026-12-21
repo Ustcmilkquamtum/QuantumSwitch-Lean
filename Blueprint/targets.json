@@ -9,11 +9,11 @@
     },
     "A": {
       "title": "Accuracy dependence of quantum switch simulation and Stinespring dilation",
-      "edition": "Draft 2, 17 December 2026",
-      "pages": 52,
-      "pdf": "https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/accuracy-note.pdf",
-      "blob": "60124af0f9f67526a3bf646a7fedd54f6809cd86",
-      "sha256": "d9a5268c32deab068dc5f3970e145e9870593a7120c65df75f7d261370252a90"
+      "edition": "Draft 3, 20 December 2026",
+      "pages": 88,
+      "pdf": "https://ustcmilkquamtum.github.io/dilation-catalogue/accuracy/draft-3/accuracy-note.pdf",
+      "blob": "4a71e181608b56fb60f82873fd0b31b86df0b524",
+      "sha256": "7f935881950dcf4aa7a0aea8251bcc5ff08c89607fecc9ae83858fdcc603abe1"
     }
   },
   "targets": {
@@ -36,7 +36,9 @@
       "related": [
         "P.S2.7"
       ],
-      "specification": "exactSwitch"
+      "specifications": [
+        "exactSwitch"
+      ]
     },
     "P.C1": {
       "page": 4,
@@ -63,7 +65,9 @@
         "P.T1",
         "P.S3.1"
       ],
-      "specification": "exactDilation"
+      "specifications": [
+        "exactDilation"
+      ]
     },
     "P.T2": {
       "page": 4,
@@ -91,7 +95,9 @@
         "P.S3.4",
         "P.S3.10"
       ],
-      "specification": "approximateSwitch"
+      "specifications": [
+        "approximateSwitch"
+      ]
     },
     "P.C2": {
       "page": 4,
@@ -113,7 +119,9 @@
       "related": [
         "P.S4.1"
       ],
-      "specification": "approximateDilation"
+      "specifications": [
+        "approximateDilation"
+      ]
     },
     "P.S2.1": {
       "page": 14,
@@ -650,7 +658,9 @@
         "P.S3.1",
         "P.S3.4"
       ],
-      "specification": "oneQuery"
+      "specifications": [
+        "oneQuery"
+      ]
     },
     "A.S3.1": {
       "page": 12,
@@ -676,7 +686,9 @@
         "A.S2.1",
         "P.S3.4"
       ],
-      "specification": "twoBlocks"
+      "specifications": [
+        "twoBlocks"
+      ]
     },
     "A.S3.2": {
       "page": 14,
@@ -705,7 +717,9 @@
         "P.S3.4",
         "A.S5.1"
       ],
-      "specification": "allocation"
+      "specifications": [
+        "allocation"
+      ]
     },
     "A.S4.1": {
       "page": 18,
@@ -732,7 +746,9 @@
         "A.S4.4",
         "P.S3.1"
       ],
-      "specification": "twoSided"
+      "specifications": [
+        "twoSided"
+      ]
     },
     "A.S4.2": {
       "page": 19,
@@ -821,7 +837,9 @@
       "related": [
         "P.S2.6"
       ],
-      "specification": "mixed"
+      "specifications": [
+        "mixed"
+      ]
     },
     "A.S5.2": {
       "page": 30,
@@ -842,9 +860,12 @@
       "related": [
         "A.S5.1",
         "P.S3.4",
-        "P.S3.7"
+        "P.S3.7",
+        "A.S5.5"
       ],
-      "specification": "frame"
+      "specifications": [
+        "frame"
+      ]
     },
     "A.S5.3": {
       "page": 39,
@@ -866,15 +887,18 @@
         "A.S5.2",
         "A.S5.Haar",
         "P.S3.7",
-        "P.S3.9"
+        "P.S3.9",
+        "A.S5.5"
       ],
-      "specification": "rare"
+      "specifications": [
+        "rare"
+      ]
     },
     "A.S5.Haar": {
       "page": 43,
       "title": "Multiplication by a conjugate entry",
       "claim": "The orthogonal residual has squared norm at most the coefficient mass divided by D − k. Shape projections use the stated content denominator.",
-      "route": "Both projections vanish off the one-box branches. The differential and tensor calculations treat the same shape projections. The vector estimate includes degree zero. The lemma is unnumbered in Draft 2.",
+      "route": "Both projections vanish off the one-box branches. The differential and tensor calculations treat the same shape projections. The vector estimate includes degree zero. The lemma is unnumbered in Draft 3.",
       "witnesses": [
         {
           "name": "QuantumSwitch.Haar.vector_projection",
@@ -927,12 +951,395 @@
       "review": "ReviewLower",
       "related": []
     },
-    "A.S6.1": {
+    "A.S5.5": {
       "page": 51,
-      "title": "Separation and the uniform ratio",
-      "claim": "At fixed dimension the optimal switch cost is Θ(ε⁻¹ᐟ³). The supremum over d ≥ 2 of the switch-to-dilation ratio is O(ε¹ᐟ⁶).",
-      "route": "The two joint lower bounds and the constructive upper bound remain distinct. Finite optima are proved before converting to real-valued costs.",
+      "title": "Uniform lower bound for the quantum switch",
+      "claim": "A single constant a > 0 gives (M + N)³ε ≥ a d⁶ for every adaptive switch simulator, every d ≥ 2 and 0 < ε ≤ 1/4.",
+      "route": "Pad the two-channel circuit, apply the overlapping estimates of S5.11 and S5.14, then recover the original cost M + N. The fixed-error and mixed-response bounds cover the endpoints of the reduction.",
       "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.uniform_lower",
+          "module": "Accuracy.Optimal.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.cost_lower",
+          "module": "Accuracy.Optimal.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.combine",
+          "module": "Accuracy.Optimal.Join"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.of_experiments",
+          "module": "Accuracy.Optimal.Consequences"
+        }
+      ],
+      "audits": [
+        "Optimal",
+        "OptimalModerate",
+        "OptimalPrecision",
+        "Specifications"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.11",
+        "A.S5.14",
+        "P.S3.4",
+        "A.S5.1",
+        "A.S6.1"
+      ],
+      "specifications": [
+        "uniformLower"
+      ]
+    },
+    "A.S5.6": {
+      "page": 53,
+      "title": "Retiring directions causally",
+      "claim": "Two private instruments keep the retained list below the prescribed row cutoff after each insertion. Retiring R sites at a time costs at most q/R retirements. Released tests obey an exponential occupation bound.",
+      "route": "The compression estimate controls the potential at a retirement. The routing law tracks the helper and test probabilities separately. The release estimate allows untouched spectators.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.retirement",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.Retirement"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.operating",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.Retirement"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.Retirer.probabilities",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.RoutingLaw"
+        }
+      ],
+      "audits": [
+        "OptimalAuxiliary",
+        "OptimalSharedInstruments",
+        "OptimalShared"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.7",
+        "A.S5.8",
+        "A.S5.10"
+      ]
+    },
+    "A.S5.7": {
+      "page": 54,
+      "title": "Collective measurement on polynomial representations",
+      "claim": "A measurement with positive matrix outcomes has the determinant-weighted Laplace transform in Eq. (185) for Hermitian H with ‖H‖ < 1. Its first moment gives the generator plus the scalar trace term, including for right translations on Haar polynomials.",
+      "route": "Construct the measurement from complex Gaussian coordinates. Prove the transform on tensor powers and pass to direct sums, invariant summands and the Haar polynomial space.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.collective",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.Measurement"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.layers",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.Measurement"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.summand",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.Measurement"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Auxiliary.haar_collective",
+          "module": "Accuracy.Optimal.Shared.Auxiliary.HaarMeasurement"
+        }
+      ],
+      "audits": [
+        "OptimalAuxiliary",
+        "OptimalSharedMoments"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.6",
+        "A.S5.8",
+        "A.S5.12"
+      ]
+    },
+    "A.S5.8": {
+      "page": 55,
+      "title": "A common program measurement at an adaptive prefix",
+      "claim": "For the flagged Haar prefix with a fixed positive helper probability, one measurement controls both diagonal blocks for every u ≥ 1. Outside weight at most C exp(−c u R), the compression to the surviving directions has norm at most C u R.",
+      "route": "Use the same polynomial measurement on every output label. The copy branch with fixed helper probability pays for the tilt on the frame branch. A separate theorem applies the comparison to the physical circuit.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Program.program_bound",
+          "module": "Accuracy.Optimal.Program.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Program.actual_bound",
+          "module": "Accuracy.Optimal.Program.Actual"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Program.simultaneous",
+          "module": "Accuracy.Optimal.Program.Simultaneous"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Program.thresholds",
+          "module": "Accuracy.Optimal.Program.Result"
+        }
+      ],
+      "audits": [
+        "OptimalProgramBound",
+        "OptimalProgram",
+        "OptimalSharedInstruments"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.6",
+        "A.S5.7",
+        "A.S5.14"
+      ]
+    },
+    "A.S5.9": {
+      "page": 56,
+      "title": "Calibration after adaptive projections",
+      "claim": "For all sufficiently large k, eight unitaries including the identity work simultaneously for all product projections with factor codimensions at most c k. The coefficients can be chosen measurably and the product-vector error is O(1/√k).",
+      "route": "First prove uniform existence and correct a small defect. A closed constraint on the bounded coefficient set gives a Borel choice without selecting a new family of rotations for the observed projection.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.eight_measurable",
+          "module": "Accuracy.Optimal.Shared.Calibration.Selection"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.Calibration.select_code",
+          "module": "Accuracy.Optimal.Shared.Calibration.Selection"
+        }
+      ],
+      "audits": [
+        "OptimalSharedCalibration",
+        "OptimalShared"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.10",
+        "A.S5.14"
+      ]
+    },
+    "A.S5.10": {
+      "page": 59,
+      "title": "Bell tests with an outcome-dependent direction",
+      "claim": "For either orientation, the positive test and the mean squared transfer cost at most C(1 + L/k). Summing the transfer over an orthonormal basis costs at most C(k + L).",
+      "route": "The measurement may use all registers outside the released tests. Check the bounds at every cut, including a cut between the two calls of a padded round, and extend finite readouts to measurable instruments.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Directional.all_cuts",
+          "module": "Accuracy.Optimal.Directional.AllCuts"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Directional.complete",
+          "module": "Accuracy.Optimal.Directional.Complete"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Directional.directional",
+          "module": "Accuracy.Optimal.Directional.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Directional.directional_finite",
+          "module": "Accuracy.Optimal.Directional.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Outcome.integrate_measurable",
+          "module": "Accuracy.Optimal.Outcome.Kraus"
+        }
+      ],
+      "audits": [
+        "OptimalDirectional",
+        "OptimalMeasurement",
+        "OptimalSigned"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.6",
+        "A.S5.9",
+        "A.S5.14"
+      ]
+    },
+    "A.S5.11": {
+      "page": 60,
+      "title": "Moderate query counts",
+      "claim": "For sufficiently large k with 8k ≤ d and every q ≥ M + N, put L = q/k². In the range 1 ≤ L ≤ c₀k, every adaptive simulator satisfies L³ε ≥ c₁.",
+      "route": "Use a rare final activation with probability 1/L. Trace the two chronological tests through the padded circuit and iterate the finite depth estimate. All thresholds are chosen before the simulator.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moderate.estimate",
+          "module": "Accuracy.Optimal.Moderate.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moderate.circuit_observations",
+          "module": "Accuracy.Optimal.Moderate.Witness"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moderate.Upper.Band.contradiction",
+          "module": "Accuracy.Optimal.Moderate.Deep.Break"
+        }
+      ],
+      "audits": [
+        "OptimalModerate",
+        "Optimal"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.5",
+        "A.S5.6",
+        "A.S5.14"
+      ]
+    },
+    "A.S5.12": {
+      "page": 70,
+      "title": "Long moments and a measured derivative column",
+      "claim": "For sufficiently large k and z ≤ c/√(kL), the two generator powers applied to the prefix vector have norms at most Cᵐ and (CH)ᵐ for 1 ≤ m ≤ c′k. For L ≥ log²(2k), measurements independent of V_A outside the released tests give a column bound of C H² in either orientation.",
+      "route": "Use the full prefix, including the record pattern. Lean checks ordered products, a Gaussian moment recurrence, a separate 4m-th moment of the symbol, and integrability when the chosen unit vector depends on a continuous outcome.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moments.long_moment",
+          "module": "Accuracy.Optimal.Moments.LongMoment"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moments.log_prefix_estimate",
+          "module": "Accuracy.Optimal.Moments.PrefixEstimate"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moments.record_estimate",
+          "module": "Accuracy.Optimal.Moments.RecordEstimate"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Moments.Chain.DataBounds.word_symbol_moment",
+          "module": "Accuracy.Optimal.Moments.Extra.Symbol"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.directed_rows",
+          "module": "Accuracy.Optimal.Precision.ActualRows"
+        }
+      ],
+      "audits": [
+        "OptimalMoments",
+        "OptimalSymbol",
+        "OptimalDirected",
+        "OptimalMeasurement",
+        "OptimalSharedMoments"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.7",
+        "A.S5.10",
+        "A.S5.13",
+        "A.S5.14"
+      ]
+    },
+    "A.S5.13": {
+      "page": 71,
+      "title": "Commuting cutoffs and sector tails",
+      "claim": "At z ≤ c/√L the six observables commute. The number, first-row and quadratic sector estimates in Eq. (253) hold for sufficiently large t, with the second frame allowed for the D terms.",
+      "route": "Construct the first-row observable from its spectral projections. Check both frames and all prefixes, including intermediate cuts, and bound quadratic tails through powers on the polynomial space.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Sectors.spectral_sectors",
+          "module": "Accuracy.Optimal.Sectors.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Sectors.sectors",
+          "module": "Accuracy.Optimal.Sectors.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Shared.good_tail",
+          "module": "Accuracy.Optimal.Shared.GoodTail"
+        }
+      ],
+      "audits": [
+        "OptimalSectors",
+        "OptimalSharedMoments",
+        "OptimalShared"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.6",
+        "A.S5.12",
+        "A.S5.14"
+      ]
+    },
+    "A.S5.14": {
+      "page": 78,
+      "title": "Large query counts",
+      "claim": "There is an absolute K such that, for all sufficiently large k with 8K²k ≤ d, the following holds. For every q ≥ M + N and L = q/k² ≥ √k, every adaptive simulator satisfies (L³ + kL²)ε ≥ c.",
+      "route": "Compare both orders in one physical experiment. Keep the projection and the two private memories explicit. The uniform cost theorem discharges the row, insertion and endpoint estimates before the final contradiction.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.estimate",
+          "module": "Accuracy.Optimal.Precision.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.physical_costs",
+          "module": "Accuracy.Optimal.Precision.PhysicalResult"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.uniform_costs",
+          "module": "Accuracy.Optimal.Precision.Uniform"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.program_price",
+          "module": "Accuracy.Optimal.Precision.Program.Result"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.signed_rows",
+          "module": "Accuracy.Optimal.Precision.SignedResult"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.head_price",
+          "module": "Accuracy.Optimal.Precision.HeadResult"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.link_rows_price",
+          "module": "Accuracy.Optimal.Precision.LinkResult"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.Precision.front_a_price",
+          "module": "Accuracy.Optimal.Precision.FrontAResult"
+        }
+      ],
+      "audits": [
+        "OptimalPrecision",
+        "OptimalDirected",
+        "OptimalEndpoints",
+        "OptimalProgram",
+        "OptimalSigned",
+        "OptimalShared",
+        "Optimal"
+      ],
+      "review": "ReviewOptimal",
+      "related": [
+        "A.S5.5",
+        "A.S5.8",
+        "A.S5.9",
+        "A.S5.10",
+        "A.S5.11",
+        "A.S5.12",
+        "A.S5.13"
+      ]
+    },
+    "A.S6.1": {
+      "page": 87,
+      "title": "Optimal costs and their ratio at every dimension",
+      "claim": "For every d ≥ 2 and 0 < ε ≤ 1/4, the switch costs Θ(d² ε⁻¹ᐟ³). A common dilation and the one-query restriction both cost Θ(d² ε⁻¹ᐟ²). The switch-to-dilation ratio is Θ(ε¹ᐟ⁶) at every dimension.",
+      "route": "Combine the constructive upper bound with S5.5. Prove finiteness of both costs and strict positivity of the denominator before taking the ratio. The earlier fixed-dimension and one-sided comparison statements are retained as separate checks.",
+      "witnesses": [
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.optimal_cost",
+          "module": "Accuracy.Optimal.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.pointwise_ratio",
+          "module": "Accuracy.Optimal.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.supremum_bounds",
+          "module": "Accuracy.Optimal.Theorem"
+        },
+        {
+          "name": "QuantumSwitch.Accuracy.Optimal.supremum_ratio",
+          "module": "Accuracy.Optimal.Theorem"
+        },
         {
           "name": "QuantumSwitch.Accuracy.Separation.dilation_bounds",
           "module": "Accuracy.Separation.Bounds"
@@ -951,16 +1358,22 @@
         }
       ],
       "audits": [
-        "Separation"
+        "Optimal",
+        "Separation",
+        "Specifications"
       ],
-      "review": "ReviewAccuracy",
+      "review": "ReviewOptimal",
       "related": [
         "A.S2.2",
         "A.S4.1",
-        "A.S5.2",
-        "A.S5.3"
+        "A.S5.5"
       ],
-      "specification": "separation"
+      "specifications": [
+        "optimalCost",
+        "pointwiseRatio",
+        "optimalSeparation",
+        "separation"
+      ]
     }
   }
 }
